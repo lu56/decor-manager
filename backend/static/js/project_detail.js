@@ -52,6 +52,8 @@ async function loadProjectDetail() {
         await renderStageTips();
         // D8.13: 装修档案汇总
         await renderArchiveSummaryCard();
+        // D9.2: 装修日记时间线
+        await renderDiaryTimeline();
     } catch (err) {
         hideLoading();
         app.innerHTML = `<div class="empty-state"><div class="empty-icon">⚠️</div><p>加载异常：${escapeHtml(err.message)}</p></div>`;
@@ -1254,4 +1256,86 @@ async function renderStageNavigationCard() {
             ${prepareHtml}
         </div>
     `;
+}
+
+// ============ D9.2: 装修日记时间线 ============
+
+async function renderDiaryTimeline() {
+    // 复用 dashboard/stats 中的 timeline 数据（来自 progress_summary.timeline）
+    var container = document.getElementById('diaryTimelineCard');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'diaryTimelineCard';
+        container.className = 'card';
+        // 插入到 stageListCard 之后
+        var stageList = document.getElementById('stageListCard');
+        if (stageList && stageList.nextSibling) {
+            stageList.parentNode.insertBefore(container, stageList.nextSibling);
+        } else if (stageList) {
+            stageList.parentNode.appendChild(container);
+        } else {
+            document.getElementById('app').appendChild(container);
+        }
+    }
+
+    try {
+        var dash = await API.getDashboardStats(_projectId);
+        var timeline = (dash.progress_summary && dash.progress_summary.timeline) || [];
+
+        if (timeline.length === 0) {
+            container.innerHTML = '<div class="card-header"><h2>📔 装修日记</h2></div><div class="card-body"><p style="color:var(--color-text-secondary);text-align:center;padding:var(--spacing-4)">暂无装修记录</p></div>';
+            return;
+        }
+
+        // 按日期分组渲染
+        var timelineHtml = timeline.map(function(day) {
+            var date = day.date || '';
+            var eventCount = day.event_count || 0;
+            var eventTitles = day.event_titles || [];
+            var imgCount = day.img_count || 0;
+            var expAmount = day.exp_amount || 0;
+            var issueCount = day.issue_count || 0;
+
+            // 日期标题 + 统计徽章
+            var badges = [];
+            if (eventCount > 0) badges.push('📋 ' + eventCount + ' 事件');
+            if (imgCount > 0) badges.push('📷 ' + imgCount + ' 张');
+            if (expAmount > 0) badges.push('💰 ¥' + Number(expAmount).toLocaleString());
+            if (issueCount > 0) badges.push('⚠️ ' + issueCount + ' 问题');
+
+            var badgeHtml = badges.length > 0
+                ? '<div style="display:flex;gap:var(--spacing-2);flex-wrap:wrap;margin-top:4px">' + badges.map(function(b) {
+                    return '<span style="font-size:var(--font-size-xs);background:var(--color-bg);padding:2px 8px;border-radius:12px;color:var(--color-text-secondary)">' + b + '</span>';
+                }).join('') + '</div>'
+                : '';
+
+            // 事件标题列表
+            var titlesHtml = eventTitles.length > 0
+                ? '<div style="margin-top:var(--spacing-1);padding-left:var(--spacing-2)">' + eventTitles.map(function(t) {
+                    return '<div style="font-size:var(--font-size-sm);color:var(--color-text);padding:2px 0">• ' + escapeHtml(t) + '</div>';
+                }).join('') + '</div>'
+                : '';
+
+            return '<div style="display:flex;gap:var(--spacing-3);padding:var(--spacing-3) 0;border-bottom:1px solid var(--color-border)">'
+                + '<div style="flex-shrink:0;width:100px;text-align:right">'
+                + '<div style="font-weight:600;font-size:var(--font-size-sm)">' + date + '</div>'
+                + badgeHtml
+                + '</div>'
+                + '<div style="width:2px;background:var(--color-border);position:relative">'
+                + '<div style="position:absolute;top:6px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--color-primary);border:2px solid #fff;box-shadow:0 0 0 1px var(--color-border)"></div>'
+                + '</div>'
+                + '<div style="flex:1;min-width:0">'
+                + titlesHtml
+                + '</div>'
+                + '</div>';
+        }).join('');
+
+        container.innerHTML = ''
+            + '<div class="card-header"><h2>📔 装修日记</h2><span style="font-size:var(--font-size-sm);color:var(--color-text-secondary)">' + timeline.length + ' 天记录</span></div>'
+            + '<div class="card-body" style="max-height:400px;overflow-y:auto">'
+            + timelineHtml
+            + '</div>';
+    } catch (e) {
+        container.innerHTML = '<div class="card-header"><h2>📔 装修日记</h2></div><div class="card-body"><p style="color:var(--color-text-secondary)">加载失败：' + escapeHtml(e.message) + '</p></div>';
+    }
 }

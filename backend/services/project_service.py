@@ -827,6 +827,9 @@ async def get_dashboard_stats(project_id: str) -> dict | None:
     # D9.1: 装修阶段导航
     stage_navigation = await get_stage_navigation(project_id)
 
+    # D9.2: 今日装修行动（复用 progress_summary + stage_navigation）
+    today_actions = _build_today_actions(progress_summary, stage_navigation)
+
     return {
         "issue_total": issue_total,
         "issue_closed": issue_closed,
@@ -871,6 +874,8 @@ async def get_dashboard_stats(project_id: str) -> dict | None:
         "archive_summary_text": archive_summary_text,
         # D9.1 新增字段
         "stage_navigation": stage_navigation,
+        # D9.2 新增字段
+        "today_actions": today_actions,
     }
 
 
@@ -1278,6 +1283,9 @@ async def get_dashboard_summary() -> dict:
         # D9.1: 首页装修路线导航（复用最近活跃项目）
         stage_navigation = await get_stage_navigation(str(recent_active_project["id"])) if recent_active_project else None
 
+        # D9.2: 首页今日行动（复用最近活跃项目的 progress_summary + stage_navigation）
+        today_actions = _build_today_actions(my_project_status, stage_navigation) if recent_active_project else []
+
         # 8. D8.9: 首页最近动态（跨项目最近事件+图片+费用+问题）
         recent_activity = await conn.fetch(f"""
             (
@@ -1348,6 +1356,8 @@ async def get_dashboard_summary() -> dict:
         "recent_activity": recent_activity_list,
         # D9.1 新增
         "stage_navigation": stage_navigation,
+        # D9.2 新增
+        "today_actions": today_actions,
     }
 
 
@@ -1730,3 +1740,75 @@ async def get_stage_navigation(project_id: str) -> dict | None:
         "next_stage": next_stage,
         "stages": stages_list,
     }
+
+
+# ------------------------------------------------------------------ #
+#  D9.2 装修执行行动中心 — 今日行动
+# ------------------------------------------------------------------ #
+
+def _build_today_actions(progress_summary: dict | None,
+                          stage_navigation: dict | None) -> list[dict]:
+    """
+    D9.2: 构建今日装修行动列表。
+
+    优先级规则：
+      P0: 延期任务（overdue）           — 必须立即处理
+      P1: 待验收任务（pending_inspection）— 尽快验收
+      P2: 7天内开始任务（upcoming_start）— 提前安排
+      P3: 下一阶段准备事项（next_stage_prep）— 提前准备
+
+    数据来源：复用 progress_summary.todo + stage_navigation.next_stage
+    返回：[{type, priority, title, detail, action, related_id}]
+    """
+    actions = []
+
+    # 从 todo 中提取 P0~P2
+    if progress_summary and progress_summary.get("todo"):
+        for item in progress_summary["todo"]:
+            todo_type = item.get("type", "")
+
+            if todo_type == "overdue":
+                actions.append({
+                    "type": "overdue",
+                    "priority": "P0",
+                    "title": item.get("title", ""),
+                    "detail": item.get("detail", ""),
+                    "action": "查看并处理",
+                    "related_id": "",
+                })
+            elif todo_type == "pending_inspection":
+                actions.append({
+                    "type": "pending_inspection",
+                    "priority": "P1",
+                    "title": item.get("title", ""),
+                    "detail": item.get("detail", ""),
+                    "action": "前往验收",
+                    "related_id": "",
+                })
+            elif todo_type == "upcoming_start":
+                actions.append({
+                    "type": "upcoming_start",
+                    "priority": "P2",
+                    "title": item.get("title", ""),
+                    "detail": item.get("detail", ""),
+                    "action": "确认准备",
+                    "related_id": item.get("planned_start", ""),
+                })
+
+    # P3: 下一阶段准备事项（从 stage_navigation.next_stage.prepare_items）
+    if stage_navigation and stage_navigation.get("next_stage"):
+        next_stage = stage_navigation["next_stage"]
+        prepare_items = next_stage.get("prepare_items", [])
+        if prepare_items:
+            # 汇总各类准备事项为一个行动项
+            item_count = sum(len(p.get("items", [])) for p in prepare_items)
+            actions.append({
+                "type": "next_stage_prep",
+                "priority": "P3",
+                "title": f"准备：{next_stage.get('name', '')}",
+                "detail": f"下一阶段需准备 {item_count} 项（材料/验收/确认）",
+                "action": "查看准备清单",
+                "related_id": next_stage.get("id", ""),
+            })
+
+    return actions

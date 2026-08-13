@@ -447,6 +447,7 @@ async function showTaskDetail(taskId) {
     ${inspectionHtml}
     ${knEntry ? `<div style="margin-top:var(--spacing-3)">${knEntry}</div>` : ''}
     ${renderCompletionChecklist(task)}
+    ${renderCompletionConfirm(task)}
                 </div>
                 <div class="modal-footer">
                     <button class="btn btn-outline" onclick="this.parentElement.parentElement.parentElement.parentElement.innerHTML=''">关闭</button>
@@ -559,4 +560,41 @@ function renderCompletionChecklist(task) {
             ${items}
         </div>
     `;
+}
+
+// ============ D9.2: 任务完成确认区域 ============
+
+function renderCompletionConfirm(task) {
+    // 仅展示，不修改数据库
+    var isCompleted = task.status === 'completed';
+    var hasImages = (task.image_count || 0) > 0;
+    var hasEvents = (task.event_count || 0) > 0;
+    var hasExpense = (task.expense_amount || 0) > 0;
+    var needInspection = task.status === 'pending_inspection' || (task.acceptance_criteria && !task.acceptance_status && task.status === 'completed');
+
+    function checkItem(label, ok, hint) {
+        var icon = ok ? '✅' : '⬜';
+        var color = ok ? 'var(--color-success)' : 'var(--color-text-secondary)';
+        return '<div style="display:flex;align-items:center;gap:var(--spacing-2);padding:var(--spacing-1) 0">'
+            + '<span style="font-size:16px">' + icon + '</span>'
+            + '<span style="color:' + color + '">' + escapeHtml(label) + '</span>'
+            + (hint ? '<span style="color:var(--color-text-secondary);font-size:var(--font-size-xs);margin-left:auto">' + escapeHtml(hint) + '</span>' : '')
+            + '</div>';
+    }
+
+    return '
+    <div style="margin-top:var(--spacing-3);padding:var(--spacing-3);background:var(--color-bg-secondary);border-radius:8px">
+        <div style="font-size:var(--font-size-sm);font-weight:600;margin-bottom:var(--spacing-2);color:var(--color-primary)">
+            🔍 完成确认
+        </div>
+        <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary);margin-bottom:var(--spacing-2)">
+            以下为任务完成状态展示（仅供参考，不修改数据）：
+        </div>
+        ' + checkItem('任务已完成', isCompleted, isCompleted ? '已完成' : '未完成')
+        + checkItem('已上传照片', hasImages, hasImages ? (task.image_count + ' 张') : '无照片')
+        + checkItem('已记录费用', hasExpense, hasExpense ? '¥' + Number(task.expense_amount).toLocaleString() : '无费用')
+        + checkItem('需要验收', needInspection, needInspection ? '待验收' : (task.acceptance_status ? '已通过' : '无需验收'))
+        + '
+    </div>
+    ';
 }

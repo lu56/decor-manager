@@ -302,3 +302,24 @@ const API = {
     getDashboardStats: (projectId) => api(`/api/projects/${projectId}/dashboard/stats`),
     getDashboardSummary: () => api('/api/dashboard/summary'),
 };
+
+// ============ D9.2: 版本号与GIT号 ============
+
+var APP_VERSION = 'v9.2';
+var GIT_HASH = 'cd6156a';
+
+// 自动在导航栏右侧注入版本号
+(function injectVersionBadge() {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', injectVersionBadge);
+        return;
+    }
+    var navRight = document.querySelector('.navbar-right');
+    if (navRight && !navRight.querySelector('.app-version-badge')) {
+        var badge = document.createElement('span');
+        badge.className = 'app-version-badge';
+        badge.style.cssText = 'font-size:11px;color:var(--color-text-secondary);margin-right:8px;opacity:0.7;white-space:nowrap';
+        badge.textContent = APP_VERSION + ' (' + GIT_HASH + ')';
+        navRight.insertBefore(badge, navRight.firstChild);
+    }
+})();

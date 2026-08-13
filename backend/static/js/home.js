@@ -45,7 +45,7 @@ async function loadDashboard() {
 // ============ 档案汇总统计 ============
 
 async function loadArchiveStats(projects) {
-    const empty = { events: 0, images: 0, materials: 0, expenseAmount: 0, eventByMonth: {}, projectHealth: [], automation: null, pendingIssueCount: 0, highRiskProjects: [], overdueIssueTotal: 0, myProjectStatus: null, recentActivity: [], stage_navigation: null };
+    const empty = { events: 0, images: 0, materials: 0, expenseAmount: 0, eventByMonth: {}, projectHealth: [], automation: null, pendingIssueCount: 0, highRiskProjects: [], overdueIssueTotal: 0, myProjectStatus: null, recentActivity: [], stage_navigation: null, today_actions: [] };
     if (projects.length === 0) return empty;
     try {
         // D8.6: 优先使用 dashboard/summary API
@@ -69,6 +69,8 @@ async function loadArchiveStats(projects) {
                 recentActivity: summary.recent_activity || [],
                 // D9.1 新增
                 stage_navigation: summary.stage_navigation || null,
+                // D9.2 新增
+                today_actions: summary.today_actions || [],
             };
         }
         // Fallback: 逐项目查询（保持向后兼容）
@@ -146,9 +148,10 @@ function renderDashboardPage(projects, archiveStats) {
         new Date(b.created_at) - new Date(a.created_at)
     ).slice(0, 5);
 
-    // D8.13/D9.1: 首页重新定位为"我的装修首页"
-    // 1. 当前装修状态 2. 今日关注 3. 装修路线 4. 最近动态 5. 装修档案入口
+    // D9.2: 首页重新定位为"装修执行行动中心"
+    // 1. 当前装修状态 2. 今日行动 3. 今日关注 4. 装修路线 5. 最近动态 6. 装修档案入口
     return renderMyProjectStatus(archiveStats)
+        + renderTodayActions(archiveStats)  // D9.2: 今日装修行动
         + renderTodayFocus(archiveStats)  // D8.12: 今日装修关注
         + renderStageNavigation(archiveStats)  // D9.1: 装修路线
         + renderRecentActivity(archiveStats)
@@ -798,6 +801,46 @@ function renderStageNavigation(archiveStats) {
                 </div>
             </div>
             ' + prepareHtml + '
+        </div>
+    </div>
+    ';
+}
+
+// ============ D9.2: 今日装修行动 ============
+
+function renderTodayActions(archiveStats) {
+    var actions = archiveStats.today_actions || [];
+    if (actions.length === 0) return '';
+
+    // 优先级配置
+    var priorityConfig = {
+        'P0': { label: '必须处理', color: '#ef4444', bg: '#fef2f2', icon: '🔴' },
+        'P1': { label: '尽快验收', color: '#f59e0b', bg: '#fffbeb', icon: '🔍' },
+        'P2': { label: '即将开始', color: '#3b82f6', bg: '#eff6ff', icon: '⏰' },
+        'P3': { label: '提前准备', color: '#10b981', bg: '#ecfdf5', icon: '📋' },
+    };
+
+    var itemsHtml = actions.map(function(a) {
+        var cfg = priorityConfig[a.priority] || priorityConfig['P3'];
+        return '<div style="display:flex;align-items:center;gap:var(--spacing-3);padding:var(--spacing-3);border-radius:var(--radius-sm);background:' + cfg.bg + ';margin-bottom:var(--spacing-2)">'
+            + '<span style="font-size:20px">' + cfg.icon + '</span>'
+            + '<div style="flex:1;min-width:0">'
+            + '<div style="font-weight:600;color:' + cfg.color + ';font-size:var(--font-size-sm)">' + cfg.label + '</div>'
+            + '<div style="font-weight:500;margin-top:2px">' + escapeHtml(a.title || '') + '</div>'
+            + '<div style="color:var(--color-text-secondary);font-size:var(--font-size-sm);margin-top:2px">' + escapeHtml(a.detail || '') + '</div>'
+            + '</div>'
+            + '<span style="color:' + cfg.color + ';font-size:var(--font-size-sm);white-space:nowrap;font-weight:500">' + escapeHtml(a.action || '') + '</span>'
+            + '</div>';
+    }).join('');
+
+    return '
+    <div class="card" style="border-left:3px solid var(--color-danger)">
+        <div class="card-header">
+            <h3 class="card-title">🎯 今日装修行动</h3>
+            <span style="font-size:var(--font-size-sm);color:var(--color-text-secondary)">' + actions.length + ' 项待处理</span>
+        </div>
+        <div class="card-body">
+            ' + itemsHtml + '
         </div>
     </div>
     ';
