@@ -95,7 +95,7 @@ const TASK_STATUS_FILTERS = [
     { value: 'paused', label: '暂停' },
     { value: 'pending_inspection', label: '待验收' },
     { value: 'in_rework', label: '整改中' },
-    { value: 'completed', label: '完成' },
+    { value: 'completed', label: '已完成' },
 ];
 
 function renderToolbar() {
@@ -154,7 +154,7 @@ function renderTaskList() {
     if (list.length === 0) {
         card.innerHTML = `
             <div class="card-header"><h2>任务列表</h2></div>
-            <div class="card-body"><div class="empty-state"><p>${_allTasks.length > 0 ? '没有匹配的任务' : '暂无任务'}</p></div></div>
+            <div class="card-body"><div class="empty-state-enhanced"><div class="empty-icon">${_allTasks.length > 0 ? '🔍' : '📋'}</div><div class="empty-title">${_allTasks.length > 0 ? '没有匹配的任务' : '暂无任务'}</div><div class="empty-desc">${_allTasks.length > 0 ? '尝试调整筛选条件' : '任务将在设置装修阶段后自动生成'}</div></div></div>
         `;
         return;
     }
@@ -252,16 +252,18 @@ async function handleStart(taskId) {
     if (result) {
         showSuccess('任务已启动');
         await loadStageTasks();
+    } else {
+        showError('启动任务失败，请重试');
     }
 }
 
 async function handlePause(taskId) {
-    const reason = prompt('请输入暂停原因：');
-    if (!reason) return;
+    const result = await showInputDialog('暂停任务', '请输入暂停原因', '例如：等待材料到场');
+    if (!result) return;
     showLoading();
-    const result = await API.pauseTask(taskId, { pause_reason: reason });
+    const res = await API.pauseTask(taskId, { pause_reason: result.value });
     hideLoading();
-    if (result) {
+    if (res) {
         showSuccess('任务已暂停');
         await loadStageTasks();
     }
@@ -274,28 +276,30 @@ async function handleResume(taskId) {
     if (result) {
         showSuccess('任务已恢复');
         await loadStageTasks();
+    } else {
+        showError('恢复任务失败，请重试');
     }
 }
 
 async function handleSubmit(taskId) {
-    const summary = prompt('请输入执行摘要：');
-    if (!summary) return;
+    const result = await showInputDialog('提交验收', '请输入执行摘要', '描述本次任务完成情况');
+    if (!result) return;
     showLoading();
-    const result = await API.submitTask(taskId, { execution_summary: summary });
+    const res = await API.submitTask(taskId, { execution_summary: result.value });
     hideLoading();
-    if (result) {
+    if (res) {
         showSuccess('已提交验收');
         await loadStageTasks();
     }
 }
 
 async function handleResubmit(taskId) {
-    const summary = prompt('请输入整改执行摘要：');
-    if (!summary) return;
+    const result = await showInputDialog('整改重新提交', '请输入整改执行摘要', '描述本次整改完成情况');
+    if (!result) return;
     showLoading();
-    const result = await API.resubmitTask(taskId, { execution_summary: summary });
+    const res = await API.resubmitTask(taskId, { execution_summary: result.value });
     hideLoading();
-    if (result) {
+    if (res) {
         showSuccess('已重新提交验收');
         await loadStageTasks();
     }
@@ -409,45 +413,59 @@ async function showTaskDetail(taskId) {
                     <button class="modal-close" onclick="this.parentElement.parentElement.parentElement.innerHTML=''">×</button>
                 </div>
                 <div class="modal-body">
-                    <!-- 基本信息 -->
-                    <div class="info-grid" style="margin-bottom:var(--spacing-3)">
-                        <div class="info-item"><div class="info-label">状态</div><div class="info-value">${statusHtml} ${acceptanceStatus}</div></div>
-                        <div class="info-item"><div class="info-label">负责人</div><div class="info-value">${responsible}</div></div>
-                        <div class="info-item"><div class="info-label">计划开始</div><div class="info-value">${plannedStart}</div></div>
-                        <div class="info-item"><div class="info-label">计划完成</div><div class="info-value">${plannedEnd}</div></div>
-                        ${completedAt ? `<div class="info-item"><div class="info-label">完成时间</div><div class="info-value">${completedAt}</div></div>` : ''}
+                    <!-- D9.4: 分层1 — 核心状态（是否完成？） -->
+                    <div class="task-detail-section">
+                        <div class="task-status-highlight" style="background:var(--${task.status === 'completed' ? 'status-completed' : task.status === 'in_progress' ? 'status-processing' : task.status === 'pending_inspection' ? 'status-pending' : 'color-bg-secondary'});color:var(--${task.status === 'completed' ? 'status-completed' : task.status === 'in_progress' ? 'status-processing' : task.status === 'pending_inspection' ? 'status-pending' : 'color-text'})">
+                            ${statusHtml} ${acceptanceStatus}
+                        </div>
+                        <div style="margin-top:var(--spacing-3);display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--spacing-3)">
+                            <div><span style="font-size:var(--font-size-xs);color:var(--color-text-secondary)">负责人</span><div style="font-weight:600">${responsible}</div></div>
+                            <div><span style="font-size:var(--font-size-xs);color:var(--color-text-secondary)">计划开始</span><div style="font-weight:500">${plannedStart}</div></div>
+                            <div><span style="font-size:var(--font-size-xs);color:var(--color-text-secondary)">计划完成</span><div style="font-weight:500">${plannedEnd}</div></div>
+                        </div>
+                        ${completedAt ? '<div style="margin-top:var(--spacing-2);font-size:var(--font-size-sm);color:var(--color-success);font-weight:600">✅ 完成时间：' + completedAt + '</div>' : ''}
                     </div>
 
-                    <!-- 资源统计 -->
-                    <div class="stat-grid" style="margin-bottom:var(--spacing-3)">
-                        <div class="stat-card" style="cursor:pointer" onclick="window.location.href='/pages/gallery.html?id=${_projectId}&task_id=${taskId}'">
-                            <div class="stat-label">关联图片</div>
-                            <div class="stat-value" style="font-size:var(--font-size-lg)">📷 ${imgCount}</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-label">关联事件</div>
-                            <div class="stat-value" style="font-size:var(--font-size-lg)">📋 ${evtCount}</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-label">关联费用</div>
-                            <div class="stat-value" style="font-size:var(--font-size-lg)">💰 ¥${Number(expAmount).toLocaleString()}</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-label">操作日志</div>
-                            <div class="stat-value" style="font-size:var(--font-size-lg)">📝 ${logCount}</div>
+                    <!-- D9.4: 分层2 — 资源统计 -->
+                    <div class="task-detail-section">
+                        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--spacing-2);text-align:center">
+                            <div class="stat-card" style="cursor:pointer;padding:var(--spacing-2)" onclick="window.location.href='/pages/gallery.html?id=${_projectId}&task_id=${taskId}'">
+                                <div style="font-size:var(--font-size-lg)">📷</div>
+                                <div style="font-weight:700;font-size:var(--font-size-sm)">${imgCount}</div>
+                                <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary)">图片</div>
+                            </div>
+                            <div class="stat-card" style="padding:var(--spacing-2)">
+                                <div style="font-size:var(--font-size-lg)">📋</div>
+                                <div style="font-weight:700;font-size:var(--font-size-sm)">${evtCount}</div>
+                                <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary)">事件</div>
+                            </div>
+                            <div class="stat-card" style="padding:var(--spacing-2)">
+                                <div style="font-size:var(--font-size-lg)">💰</div>
+                                <div style="font-weight:700;font-size:var(--font-size-sm)">¥${Number(expAmount).toLocaleString()}</div>
+                                <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary)">费用</div>
+                            </div>
+                            <div class="stat-card" style="padding:var(--spacing-2)">
+                                <div style="font-size:var(--font-size-lg)">📝</div>
+                                <div style="font-weight:700;font-size:var(--font-size-sm)">${logCount}</div>
+                                <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary)">日志</div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- 执行记录 -->
-                    <div style="margin-bottom:var(--spacing-3)">
-                        <div style="font-size:var(--font-size-sm);font-weight:600;margin-bottom:var(--spacing-2);color:var(--color-primary)">📝 执行记录</div>
+                    <!-- D9.4: 分层3 — 执行记录 -->
+                    <div class="task-detail-section">
+                        <div class="task-detail-section-title">📝 执行记录</div>
                         ${recordsHtml}
                     </div>
 
     ${inspectionHtml}
-    ${knEntry ? `<div style="margin-top:var(--spacing-3)">${knEntry}</div>` : ''}
-    ${renderCompletionChecklist(task)}
-    ${renderCompletionConfirm(task)}
+    ${knEntry ? '<div style="margin-top:var(--spacing-3)">' + knEntry + '</div>' : ''}
+
+                    <!-- D9.4: 分层4 — 完成检查 -->
+                    <div class="task-detail-section">
+                        ${renderCompletionChecklist(task)}
+                        ${renderCompletionConfirm(task)}
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button class="btn btn-outline" onclick="this.parentElement.parentElement.parentElement.parentElement.innerHTML=''">关闭</button>
@@ -582,7 +600,7 @@ function renderCompletionConfirm(task) {
             + '</div>';
     }
 
-    return '
+    return `
     <div style="margin-top:var(--spacing-3);padding:var(--spacing-3);background:var(--color-bg-secondary);border-radius:8px">
         <div style="font-size:var(--font-size-sm);font-weight:600;margin-bottom:var(--spacing-2);color:var(--color-primary)">
             🔍 完成确认
@@ -590,11 +608,10 @@ function renderCompletionConfirm(task) {
         <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary);margin-bottom:var(--spacing-2)">
             以下为任务完成状态展示（仅供参考，不修改数据）：
         </div>
-        ' + checkItem('任务已完成', isCompleted, isCompleted ? '已完成' : '未完成')
-        + checkItem('已上传照片', hasImages, hasImages ? (task.image_count + ' 张') : '无照片')
-        + checkItem('已记录费用', hasExpense, hasExpense ? '¥' + Number(task.expense_amount).toLocaleString() : '无费用')
-        + checkItem('需要验收', needInspection, needInspection ? '待验收' : (task.acceptance_status ? '已通过' : '无需验收'))
-        + '
+        ${checkItem('任务已完成', isCompleted, isCompleted ? '已完成' : '未完成')}
+        ${checkItem('已上传照片', hasImages, hasImages ? (task.image_count + ' 张') : '无照片')}
+        ${checkItem('已记录费用', hasExpense, hasExpense ? '¥' + Number(task.expense_amount).toLocaleString() : '无费用')}
+        ${checkItem('需要验收', needInspection, needInspection ? '待验收' : (task.acceptance_status ? '已通过' : '无需验收'))}
     </div>
-    ';
+    `;
 }

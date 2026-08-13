@@ -6,10 +6,13 @@ main.py - FastAPI 应用入口
 """
 
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+import logging
+from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from config import settings
 from database import init_pool, close_pool
@@ -32,6 +35,25 @@ app = FastAPI(
     version=settings.APP_VERSION,
     lifespan=lifespan,
 )
+
+# D9.5: 统一422校验错误格式（FastAPI默认格式不符合{code,msg,data}规范）
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    errors = exc.errors()
+    msg = "; ".join([f"{e.get('loc', [])} {e.get('msg', '')}" for e in errors])
+    return JSONResponse(
+        status_code=422,
+        content={"code": 2002, "msg": f"参数校验失败: {msg}", "data": None}
+    )
+
+# D9.5: 统一500错误格式
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    logging.error(f"Unhandled exception: {exc}", exc_info=True)
+    return JSONResponse(
+        status_code=500,
+        content={"code": 5001, "msg": "服务器内部错误", "data": None}
+    )
 
 # 中间件
 app.add_middleware(

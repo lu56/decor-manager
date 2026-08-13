@@ -1,4 +1,4 @@
-/**
+﻿/**
  * event.js - 装修事件时间线 (D8.2)
  * 对应页面：pages/event.html
  * 职责：事件时间线展示、事件CRUD、事件详情弹窗（含关联图片/材料/费用统计+跳转）
@@ -40,13 +40,13 @@ async function renderProjectSelector() {
     hideLoading();
 
     if (!data) {
-        app.innerHTML = '<div class="empty-state"><div class="empty-icon">⚠️</div><p>加载失败</p></div>';
+        app.innerHTML = '<div class="empty-state-enhanced"><div class="empty-icon">⚠️</div><div class="empty-title">加载失败</div><div class="empty-desc">请检查网络后重试</div><button class="btn btn-outline" onclick="location.reload()">重新加载</button></div>';
         return;
     }
 
     const projects = data.list || [];
     if (projects.length === 0) {
-        app.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><p>暂无项目</p><a href="/pages/project.html" class="btn btn-primary">新建项目</a></div>';
+        app.innerHTML = '<div class="empty-state-enhanced"><div class="empty-icon">📋</div><div class="empty-title">暂无项目</div><div class="empty-desc">请先创建一个装修项目</div><a href="/pages/project.html" class="btn btn-primary">创建项目</a></div>';
         return;
     }
 
@@ -80,7 +80,7 @@ async function renderEventPage() {
     const project = await API.getProject(_projectId);
     if (!project) {
         hideLoading();
-        app.innerHTML = '<div class="empty-state"><div class="empty-icon">⚠️</div><p>项目不存在</p><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
+        app.innerHTML = '<div class="empty-state-enhanced"><div class="empty-icon">⚠️</div><div class="empty-title">项目不存在</div><div class="empty-desc">该项目可能已被删除</div><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
         return;
     }
 
@@ -148,9 +148,11 @@ function renderTypeChips() {
 function renderTimeline() {
     if (_allEvents.length === 0) {
         return `
-            <div class="empty-state">
+            <div class="empty-state-enhanced">
                 <div class="empty-icon">📋</div>
-                <p>暂无事件记录，点击「新建事件」添加</p>
+                <div class="empty-title">暂无事件记录</div>
+                <div class="empty-desc">点击「新建事件」添加装修过程中的重要节点</div>
+                <button class="btn btn-primary" onclick="openCreateModal()">+ 新建事件</button>
             </div>
         `;
     }

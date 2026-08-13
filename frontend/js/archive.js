@@ -1,4 +1,4 @@
-/**
+﻿/**
  * archive.js - 装修档案首页 (D8.1 + D8.5.3 融合 + D8.7 双色趋势图)
  * 对应页面：pages/archive.html
  * 职责：选择项目 → 展示档案统计（图片/事件/材料/费用）→ 入口跳转
@@ -48,7 +48,7 @@ async function renderProjectSelector() {
             <div class="empty-state">
                 <div class="empty-icon">📁</div>
                 <p>暂无项目，请先创建项目</p>
-                <a href="/pages/project.html" class="btn btn-primary">新建项目</a>
+                <a href="/pages/project.html" class="btn btn-primary">创建项目</a>
             </div>
         `;
         return;

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * material.js - 材料档案管理 (D8.3)
  * 对应页面：pages/material.html
  * 职责：材料列表/统计/筛选、材料CRUD弹窗、关联事件选择
@@ -56,7 +56,7 @@ async function renderProjectSelector() {
 
     const projects = data.list || [];
     if (projects.length === 0) {
-        app.innerHTML = '<div class="empty-state"><div class="empty-icon">🧱</div><p>暂无项目</p><a href="/pages/project.html" class="btn btn-primary">新建项目</a></div>';
+        app.innerHTML = '<div class="empty-state"><div class="empty-icon">🧱</div><p>暂无项目</p><a href="/pages/project.html" class="btn btn-primary">创建项目</a></div>';
         return;
     }
 

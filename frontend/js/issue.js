@@ -2,7 +2,7 @@
  * issue.js - 问题闭环页逻辑（D6.5 增强：详情弹窗 + 状态时间线）
  * 对应页面：pages/issue.html
  * 职责：Issue列表 + 筛选 + 状态流转操作 + 新建问题 + 详情弹窗 + 时间线
- * URL参数：?project_id=xxx
+ * URL参数：?id=xxx 或 ?project_id=xxx
  * Issue状态流转：pending → in_rework → pending_review → closed
  */
 
@@ -11,10 +11,10 @@ let _projectId = null;
 document.addEventListener('DOMContentLoaded', async () => {
     checkAuth();
     highlightNav();
-    _projectId = getQueryParam('project_id');
+    _projectId = getQueryParam('project_id') || getQueryParam('id');
     if (!_projectId) {
         document.getElementById('app').innerHTML =
-            '<div class="empty-state"><div class="empty-icon">⚠️</div><p>缺少项目ID参数</p><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
+            '<div class="empty-state-enhanced"><div class="empty-icon">⚠️</div><div class="empty-title">缺少项目参数</div><div class="empty-desc">请从首页或项目详情进入</div><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
         return;
     }
     buildBreadcrumb();
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 function buildBreadcrumb() {
     renderBreadcrumb([
         { label: '首页', href: '/pages/index.html' },
-        { label: '问题管理', href: `/pages/issue.html?project_id=${_projectId}` },
+        { label: '问题管理', href: `/pages/issue.html?id=${_projectId}` },
     ]);
 }
 
@@ -43,7 +43,7 @@ async function loadIssues(filters = {}) {
         }
     } catch (err) {
         hideLoading();
-        document.getElementById('app').innerHTML = `<div class="empty-state"><div class="empty-icon">⚠️</div><p>加载异常：${escapeHtml(err.message)}</p></div>`;
+        document.getElementById('app').innerHTML = '<div class="empty-state-enhanced"><div class="empty-icon">⚠️</div><div class="empty-title">加载失败</div><div class="empty-desc">请检查网络后重试</div><button class="btn btn-outline" onclick="loadIssues()">重新加载</button></div>';
     }
 }
 
@@ -92,7 +92,7 @@ function renderIssueList(issues, total) {
     if (issues.length === 0) {
         card.innerHTML = `
             <div class="card-header"><h2>问题列表</h2><span style="color:var(--color-text-secondary);font-size:var(--font-size-sm)">共 0 条</span></div>
-            <div class="card-body"><div class="empty-state"><p>暂无问题记录</p></div></div>
+            <div class="card-body"><div class="empty-state-enhanced"><div class="empty-icon">🔍</div><div class="empty-title">暂无问题记录</div><div class="empty-desc">装修过程中发现问题可在此记录和追踪</div><button class="btn btn-primary" onclick="showCreateForm()">+ 新建问题</button></div></div>
         `;
         return;
     }
@@ -299,23 +299,21 @@ function closeIssueDetail() {
 // ============ 操作处理 ============
 
 async function handleAssign(issueId) {
-    const plan = prompt('请输入整改计划：');
-    if (!plan) return;
-    const person = prompt('请输入整改负责人：');
-    if (!person) return;
+    const result = await showInputDialog('指派整改', '请输入整改计划', '描述整改方案和措施', '请输入整改负责人', '例如：张师傅');
+    if (!result) return;
     showLoading();
-    const result = await API.assignIssue(issueId, { rectification_plan: plan, responsible_person: person });
+    const res = await API.assignIssue(issueId, { rectification_plan: result.value, responsible_person: result.value2 });
     hideLoading();
-    if (result) { showSuccess('已指派整改'); await loadIssues(); }
+    if (res) { showSuccess('已指派整改'); await loadIssues(); }
 }
 
 async function handleSubmitReview(issueId) {
-    const content = prompt('请输入提交说明：');
-    if (!content) return;
+    const result = await showInputDialog('提交复核', '请输入提交说明', '描述整改完成情况');
+    if (!result) return;
     showLoading();
-    const result = await API.submitIssueReview(issueId, { content, operator: '业主' });
+    const res = await API.submitIssueReview(issueId, { content: result.value, operator: '业主' });
     hideLoading();
-    if (result) { showSuccess('已提交复核'); await loadIssues(); }
+    if (res) { showSuccess('已提交复核'); await loadIssues(); }
 }
 
 async function handleApprove(issueId) {
@@ -326,12 +324,12 @@ async function handleApprove(issueId) {
 }
 
 async function handleReject(issueId) {
-    const content = prompt('请输入驳回说明：');
-    if (!content) return;
+    const result = await showInputDialog('驳回整改', '请输入驳回说明', '描述驳回原因和要求');
+    if (!result) return;
     showLoading();
-    const result = await API.rejectIssue(issueId, { content, operator: '业主' });
+    const res = await API.rejectIssue(issueId, { content: result.value, operator: '业主' });
     hideLoading();
-    if (result) { showSuccess('已驳回，退回整改'); await loadIssues(); }
+    if (res) { showSuccess('已驳回，退回整改'); await loadIssues(); }
 }
 
 // ============ 新建 Issue 表单 ============

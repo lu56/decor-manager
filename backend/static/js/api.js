@@ -41,13 +41,15 @@ function showError(msg) {
         bar.id = 'error-bar';
         bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;' +
             'background:#ef4444;color:#fff;padding:12px 24px;text-align:center;' +
-            'font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;';
+            'font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;cursor:pointer;';
+        bar.title = '点击关闭';
+        bar.addEventListener('click', function() { bar.style.display = 'none'; });
         document.body.prepend(bar);
     }
     bar.textContent = msg;
     bar.style.display = 'block';
     clearTimeout(bar._timer);
-    bar._timer = setTimeout(() => { bar.style.display = 'none'; }, 3000);
+    bar._timer = setTimeout(() => { bar.style.display = 'none'; }, 5000);
 }
 
 /**
@@ -163,10 +165,23 @@ function formatDateTime(dt) {
     return formatDate(dt) + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 }
 
-/** 项目状态文本 */
+/** 项目状态文本（D9.5: 统一状态名称） */
 function statusText(status) {
-    const map = { preparing: '筹备中', in_progress: '施工中', completed: '已完工', paused: '已暂停' };
+    const map = { preparing: '筹备中', in_progress: '进行中', completed: '已完成', paused: '已暂停' };
     return map[status] || status || '';
+}
+
+/** 任务状态文本（D9.5: 统一状态名称） */
+function taskStatusText(status) {
+    const map = { not_started: '待开始', in_progress: '进行中', paused: '已暂停', pending_inspection: '待验收', in_rework: '整改中', completed: '已完成', skipped: '已跳过' };
+    return map[status] || status || '';
+}
+
+/** 统一金额格式化（D9.5: ¥千分位+2位小数） */
+function formatMoney(amount) {
+    var n = Number(amount);
+    if (isNaN(n)) return '¥0.00';
+    return '¥' + n.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 /** 项目状态徽章 */
@@ -212,6 +227,73 @@ function renderBreadcrumb(items) {
         const link = item.href ? `<a href="${item.href}">${item.label}</a>` : `<span>${item.label}</span>`;
         return sep + link;
     }).join('')}</nav>`;
+}
+
+/** 安全数值：防止 NaN/undefined/null */
+function safeNumber(val, defaultVal) {
+    if (val === undefined || val === null || val === '') return defaultVal || 0;
+    var n = Number(val);
+    return isNaN(n) ? (defaultVal || 0) : n;
+}
+
+/**
+ * 通用输入对话框（替代原生 prompt）
+ * @param {string} title - 对话框标题
+ * @param {string} label - 输入框标签
+ * @param {string} placeholder - 输入框占位文本
+ * @param {string} textareaLabel2 - （可选）第二个输入框标签
+ * @param {string} placeholder2 - （可选）第二个输入框占位文本
+ * @returns {Promise<object|null>} - 返回 {value, value2} 或 null（取消）
+ */
+function showInputDialog(title, label, placeholder, textareaLabel2, placeholder2) {
+    return new Promise((resolve) => {
+        const overlay = document.createElement('div');
+        overlay.className = 'modal-overlay';
+        overlay.style.cssText = 'display:flex;align-items:center;justify-content:center;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:9999';
+
+        overlay.innerHTML = `
+            <div class="card" style="width:90%;max-width:480px;background:var(--color-bg);border-radius:var(--radius-md);box-shadow:0 8px 32px rgba(0,0,0,0.2)">
+                <div class="card-header">
+                    <h3 style="margin:0">${escapeHtml(title)}</h3>
+                </div>
+                <div class="card-body">
+                    <div style="margin-bottom:var(--spacing-3)">
+                        <label style="display:block;font-size:var(--font-size-sm);color:var(--color-text-secondary);margin-bottom:var(--spacing-1)">${escapeHtml(label)}</label>
+                        <textarea id="dialogInput1" style="width:100%;min-height:80px;padding:var(--spacing-2);border:1px solid var(--color-border);border-radius:var(--radius);font-size:var(--font-size);resize:vertical;box-sizing:border-box" placeholder="${escapeHtml(placeholder || '')}"></textarea>
+                    </div>
+                    ${textareaLabel2 ? `
+                    <div style="margin-bottom:var(--spacing-3)">
+                        <label style="display:block;font-size:var(--font-size-sm);color:var(--color-text-secondary);margin-bottom:var(--spacing-1)">${escapeHtml(textareaLabel2)}</label>
+                        <input id="dialogInput2" type="text" style="width:100%;padding:var(--spacing-2);border:1px solid var(--color-border);border-radius:var(--radius);font-size:var(--font-size);box-sizing:border-box" placeholder="${escapeHtml(placeholder2 || '')}" />
+                    </div>
+                    ` : ''}
+                    <div style="display:flex;gap:var(--spacing-2);justify-content:flex-end">
+                        <button class="btn btn-secondary" id="dialogCancel" style="padding:var(--spacing-2) var(--spacing-4)">取消</button>
+                        <button class="btn btn-primary" id="dialogConfirm" style="padding:var(--spacing-2) var(--spacing-4)">确认</button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const close = (result) => {
+            overlay.remove();
+            resolve(result);
+        };
+
+        const confirm = () => {
+            const val1 = document.getElementById('dialogInput1').value.trim();
+            const val2 = textareaLabel2 ? document.getElementById('dialogInput2').value.trim() : '';
+            if (!val1) return;
+            close(textareaLabel2 ? { value: val1, value2: val2 } : { value: val1 });
+        };
+
+        document.getElementById('dialogCancel').onclick = () => close(null);
+        document.getElementById('dialogConfirm').onclick = confirm;
+        overlay.onclick = (e) => { if (e.target === overlay) close(null); };
+
+        document.body.appendChild(overlay);
+        setTimeout(() => document.getElementById('dialogInput1').focus(), 50);
+    });
 }
 
 // ============ API 接口对象 ============
@@ -303,22 +385,21 @@ const API = {
     getDashboardSummary: () => api('/api/dashboard/summary'),
 };
 
-// ============ D9.2: 版本号与GIT号 ============
+// ============ D9.2+D9.4: 版本号与GIT号（弱化显示） ============
 
-var APP_VERSION = 'v9.2';
-var GIT_HASH = '7a2dc69';
+var APP_VERSION = 'v1.0';
+var GIT_HASH = 'd10.1';
 
-// 自动在导航栏右侧注入版本号
+// 自动在导航栏右侧注入版本号（D9.4: 弱化显示，不抢占视觉）
 (function injectVersionBadge() {
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', injectVersionBadge);
         return;
     }
     var navRight = document.querySelector('.navbar-right');
-    if (navRight && !navRight.querySelector('.app-version-badge')) {
+    if (navRight && !navRight.querySelector('.version-badge')) {
         var badge = document.createElement('span');
-        badge.className = 'app-version-badge';
-        badge.style.cssText = 'font-size:11px;color:var(--color-text-secondary);margin-right:8px;opacity:0.7;white-space:nowrap';
+        badge.className = 'version-badge';
         badge.textContent = APP_VERSION + ' (' + GIT_HASH + ')';
         navRight.insertBefore(badge, navRight.firstChild);
     }

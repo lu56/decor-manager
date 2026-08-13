@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     _projectId = getQueryParam('id');
     if (!_projectId) {
         document.getElementById('app').innerHTML =
-            '<div class="empty-state"><div class="empty-icon">⚠️</div><p>缺少项目ID参数</p><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
+            '<div class="empty-state-enhanced"><div class="empty-icon">⚠️</div><div class="empty-title">缺少项目ID参数</div><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
         return;
     }
     await loadProjectDetail();
@@ -27,7 +27,7 @@ async function loadProjectDetail() {
         hideLoading();
 
         if (!data) {
-            app.innerHTML = '<div class="empty-state"><div class="empty-icon">⚠️</div><p>项目不存在或加载失败</p><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
+            app.innerHTML = '<div class="empty-state-enhanced"><div class="empty-icon">⚠️</div><div class="empty-title">项目不存在或加载失败</div><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
             return;
         }
 
@@ -54,9 +54,11 @@ async function loadProjectDetail() {
         await renderArchiveSummaryCard();
         // D9.2: 装修日记时间线
         await renderDiaryTimeline();
+        // D9.3: 装修总结报告入口
+        await renderArchiveReportCard();
     } catch (err) {
         hideLoading();
-        app.innerHTML = `<div class="empty-state"><div class="empty-icon">⚠️</div><p>加载异常：${escapeHtml(err.message)}</p></div>`;
+        app.innerHTML = '<div class="empty-state-enhanced"><div class="empty-icon">⚠️</div><div class="empty-title">加载异常</div><div class="empty-desc">页面数据加载失败，请刷新重试</div><button class="btn btn-primary" onclick="location.reload()">刷新页面</button></div>';
     }
 }
 
@@ -187,7 +189,7 @@ async function renderResourceCockpit() {
     const issueRate = dash.issue_rate || 0;
     const checkRate = dash.check_rate || 0;
     const healthScore = dash.health_score || 0;
-    const pendingIssueCount = dash.issue_total - dash.issue_closed || 0;
+    const pendingIssueCount = (dash.issue_total || 0) - (dash.issue_closed || 0);
 
     // 健康度颜色
     const healthColor = healthScore > 80 ? 'var(--color-success)' :
@@ -356,8 +358,8 @@ function renderCurrentStage(p) {
                     <div class="info-value">${escapeHtml(cs.name)}</div>
                 </div>
                 <div class="info-item">
-                    <div class="info-label">模板ID</div>
-                    <div class="info-value">${escapeHtml(cs.template_id)}</div>
+                    <div class="info-label">完成进度</div>
+                    <div class="info-value">${cs.progress || 0}%</div>
                 </div>
             </div>
             <div style="margin-top:var(--spacing-3)">
@@ -925,8 +927,7 @@ async function renderStageTips() {
     if (!container) {
         container = document.createElement('div');
         container.id = 'stageTipsCard';
-        container.className = 'card';
-        // 插入到 knowledgeRecommendationCard 之后
+        container.className = 'card collapsible';
         const knCard = document.getElementById('knowledgeRecommendationCard');
         if (knCard && knCard.nextSibling) {
             knCard.parentNode.insertBefore(container, knCard.nextSibling);
@@ -1019,7 +1020,7 @@ async function renderArchiveSummaryCard() {
     if (!container) {
         container = document.createElement('div');
         container.id = 'archiveSummaryCard';
-        container.className = 'card';
+        container.className = 'card collapsible collapsed';
         const prevCard = document.getElementById('stageTipsCard');
         if (prevCard && prevCard.nextSibling) {
             prevCard.parentNode.insertBefore(container, prevCard.nextSibling);
@@ -1145,8 +1146,7 @@ async function renderStageNavigationCard() {
     if (!container) {
         container = document.createElement('div');
         container.id = 'stageNavCard';
-        container.className = 'card';
-        // 插入到 projectInfoCard 之后
+        container.className = 'card collapsible';
         const infoCard = document.getElementById('projectInfoCard');
         if (infoCard && infoCard.nextSibling) {
             infoCard.parentNode.insertBefore(container, infoCard.nextSibling);
@@ -1183,7 +1183,7 @@ async function renderStageNavigationCard() {
         const color = statusColor[s.status] || 'var(--color-text-secondary)';
         const highlightStyle = isCurrent ? 'border:2px solid var(--color-primary);background:var(--color-primary)' : 'border:1px solid var(--color-border);background:var(--color-bg)';
 
-        return `<div style="flex:1;text-align:center;min-width:70px;cursor:pointer" onclick="window.location.href='/pages/plan.html?id=${_projectId}&stage=${s.id}'" title="${escapeHtml(s.name)}">
+        return `<div style="flex:1;text-align:center;min-width:70px;cursor:pointer" onclick="window.location.href='/pages/plan.html?stage_id=${s.id}&project_id=${_projectId}'" title="${escapeHtml(s.name)}">
             <div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;${highlightStyle}">
                 <span style="font-size:14px">${icon}</span>
             </div>
@@ -1266,7 +1266,7 @@ async function renderDiaryTimeline() {
     if (!container) {
         container = document.createElement('div');
         container.id = 'diaryTimelineCard';
-        container.className = 'card';
+        container.className = 'card collapsible collapsed';
         // 插入到 stageListCard 之后
         var stageList = document.getElementById('stageListCard');
         if (stageList && stageList.nextSibling) {
@@ -1339,3 +1339,98 @@ async function renderDiaryTimeline() {
         container.innerHTML = '<div class="card-header"><h2>📔 装修日记</h2></div><div class="card-body"><p style="color:var(--color-text-secondary)">加载失败：' + escapeHtml(e.message) + '</p></div>';
     }
 }
+
+// ============ D9.3: 装修总结报告入口 ============
+
+async function renderArchiveReportCard() {
+    var container = document.getElementById('archiveReportCard');
+    if (!container) {
+        container = document.createElement('div');
+        container.className = 'card collapsible';
+        var diaryCard = document.getElementById('diaryTimelineCard');
+        if (diaryCard && diaryCard.nextSibling) {
+            diaryCard.parentNode.insertBefore(container, diaryCard.nextSibling);
+        } else if (diaryCard) {
+            diaryCard.parentNode.appendChild(container);
+        }
+    }
+
+    try {
+        var dash = await API.getDashboardStats(_projectId).catch(function () { return null; });
+        if (!dash || !dash.archive_report) {
+            container.innerHTML = '';
+            return;
+        }
+
+        var report = dash.archive_report;
+        var duration = report.duration || {};
+        var expense = report.expense || {};
+        var experience = report.experience || [];
+        var days = duration.days || 0;
+        var totalAmount = expense.total_amount || 0;
+        container.innerHTML = ''
+            + '<div class="card-header">'
+            + '  <h2>📊 装修总结报告</h2>'
+            + '  <a href="/pages/archive_report.html?id=' + _projectId + '" style="font-size:var(--font-size-sm);color:var(--color-primary);text-decoration:none">查看完整报告 &rarr;</a>'
+            + '</div>'
+            + '<div class="card-body">'
+            + '  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--spacing-4);text-align:center">'
+            + '    <div class="stat-card">'
+            + '      <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary)">装修天数</div>'
+            + '      <div style="font-size:var(--font-size-xl);font-weight:700;color:var(--color-primary)">' + days + ' 天</div>'
+            + '    </div>'
+            + '    <div class="stat-card">'
+            + '      <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary)">总费用</div>'
+            + '      <div style="font-size:var(--font-size-xl);font-weight:700;color:var(--color-warning)">' + formatMoney(totalAmount) + '</div>'
+            + '    </div>'
+            + '    <div class="stat-card">'
+            + '      <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary)">经验总结</div>'
+            + '      <div style="font-size:var(--font-size-xl);font-weight:700;color:var(--color-success)">' + experience.length + ' 条</div>'
+            + '    </div>'
+            + '  </div>'
+            + '</div>';
+    } catch (e) {
+        container.innerHTML = '';
+    }
+}
+
+// ============ D9.4: 折叠卡片与交互优化 ============
+
+// 折叠/展开卡片
+function toggleCardCollapse(cardId) {
+    var card = document.getElementById(cardId);
+    if (!card) return;
+    card.classList.toggle('collapsed');
+    // 记住折叠状态
+    try {
+        var key = 'card_collapsed_' + cardId;
+        if (card.classList.contains('collapsed')) {
+            localStorage.setItem(key, '1');
+        } else {
+            localStorage.removeItem(key);
+        }
+    } catch (e) {}
+}
+
+// 初始化卡片折叠状态（页面加载后调用）
+function initCardCollapse() {
+    var collapsibleCards = document.querySelectorAll('.card.collapsible');
+    collapsibleCards.forEach(function(card) {
+        var id = card.id;
+        if (!id) return;
+        // 恢复记忆状态
+        try {
+            if (localStorage.getItem('card_collapsed_' + id) === '1') {
+                card.classList.add('collapsed');
+            }
+        } catch (e) {}
+        // 绑定点击
+        var header = card.querySelector('.card-header');
+        if (header && !header.getAttribute('onclick')) {
+            header.setAttribute('onclick', 'toggleCardCollapse(\'' + id + '\')');
+        }
+    });
+}
+
+// 在 loadProjectDetail 末尾调用初始化
+var _origLoadProjectDetail = loadProjectDetail;

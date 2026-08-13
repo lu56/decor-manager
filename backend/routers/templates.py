@@ -19,8 +19,11 @@ async def get_stage_templates():
     查询全部阶段模板列表
     返回13条阶段信息，含 task_count
     """
-    stages = await get_stage_list()
-    return success(data={"list": stages, "total": len(stages)})
+    try:
+        stages = await get_stage_list()
+        return success(data={"list": stages, "total": len(stages)})
+    except Exception as e:
+        return error(ErrorCode.DATABASE_ERROR, f"查询阶段模板失败: {str(e)}", http_status=500)
 
 
 @router.get("/stages/{stage_template_id}")
@@ -31,10 +34,13 @@ async def get_stage_detail_route(stage_template_id: str):
     - 任务列表
     - 每个任务含 checklist_count
     """
-    detail = await get_stage_detail(stage_template_id)
-    if detail is None:
-        return error(
-            ErrorCode.RECORD_NOT_FOUND,
-            f"阶段模板不存在: {stage_template_id}",
-        )
-    return success(data=detail)
+    try:
+        detail = await get_stage_detail(stage_template_id)
+        if detail is None:
+            return error(
+                ErrorCode.RECORD_NOT_FOUND,
+                f"阶段模板不存在: {stage_template_id}",
+            )
+        return success(data=detail)
+    except Exception as e:
+        return error(ErrorCode.DATABASE_ERROR, f"查询阶段模板详情失败: {str(e)}", http_status=500)

@@ -11,11 +11,12 @@
         <a class="navbar-brand" href="/pages/index.html">装修管家</a>
         <div class="navbar-links">
             <a href="/pages/index.html" data-nav="index">首页</a>
-            <a href="/pages/project.html" data-nav="project">新建项目</a>
+            <a href="/pages/project.html" data-nav="project">创建项目</a>
             <a href="/pages/archive.html" data-nav="archive">装修档案</a>
             <a href="/pages/event.html" data-nav="event">事件档案</a>
             <a href="/pages/material.html" data-nav="material">材料档案</a>
             <a href="/pages/expense.html" data-nav="expense">费用档案</a>
+            <a href="/pages/about.html" data-nav="about" style="font-size:var(--font-size-sm)">关于</a>
         </div>
         <div class="navbar-right">
             <button class="btn-logout" onclick="doLogout()">退出</button>
@@ -25,8 +26,8 @@
         <div class="breadcrumb" id="breadcrumb"></div>
         <div id="projectInfoCard" class="card"></div>
         <div id="houseInfoCard" class="card"></div>
-        <div id="resourceCockpitCard" class="card"></div>
-        <div id="riskAnalysisCard" class="card"></div>
+        <div id="resourceCockpitCard" class="card collapsible collapsed"></div>
+        <div id="riskAnalysisCard" class="card collapsible collapsed"></div>
         <div id="progressCard" class="card"></div>
         <div id="timelineCard" class="card"></div>
         <div id="currentStageCard" class="card"></div>

@@ -7,6 +7,8 @@ services/project_service.py - 项目管理 + 实例化引擎
 
 import json
 import uuid
+import logging
+import asyncio
 from datetime import date, datetime
 
 import asyncpg
@@ -781,10 +783,9 @@ async def get_dashboard_stats(project_id: str) -> dict | None:
             if cs_name:
                 tips_result = get_stage_tips(cs_name)
                 stage_tips = tips_result.get("tips", [])
-    except Exception:
-        pass
-
-    # D8.12: 今日装修关注（从 progress_summary.todo 中提取关键项）
+    except Exception as e:
+        logging.warning(f"get_stage_tips failed: {e}")
+    # 从 progress_summary.todo 中提取关键项
     today_focus = []
     try:
         if progress_summary and progress_summary.get("todo"):
@@ -798,7 +799,8 @@ async def get_dashboard_stats(project_id: str) -> dict | None:
                 })
         # 限制最多8条
         today_focus = today_focus[:8]
-    except Exception:
+    except Exception as e:
+        logging.warning(f"today_focus failed: {e}")
         pass
 
     # D8.13: 装修档案汇总
@@ -810,7 +812,8 @@ async def get_dashboard_stats(project_id: str) -> dict | None:
         from services.expense_service import get_expense_stats
         exp_stats = await get_expense_stats(project_id)
         expense_summary = exp_stats.get("by_category", [])
-    except Exception:
+    except Exception as e:
+        logging.warning(f"expense_summary failed: {e}")
         pass
 
     # D8.13: 图片按阶段归档（复用 image_service）
@@ -818,7 +821,8 @@ async def get_dashboard_stats(project_id: str) -> dict | None:
     try:
         from services.image_service import get_image_archive
         image_archive = await get_image_archive(project_id)
-    except Exception:
+    except Exception as e:
+        logging.warning(f"image_archive failed: {e}")
         pass
 
     # D8.13: 装修经验总结（规则引擎）
@@ -829,6 +833,11 @@ async def get_dashboard_stats(project_id: str) -> dict | None:
 
     # D9.2: 今日装修行动（复用 progress_summary + stage_navigation）
     today_actions = _build_today_actions(progress_summary, stage_navigation)
+
+    # D9.3: 装修总结报告（复用 archive_summary + expense_summary + image_archive + progress_summary）
+    expense_report = _build_expense_report(expense_summary)
+    experience = _generate_experience_summary(archive_summary, expense_summary, progress_summary)
+    archive_report = _build_archive_report(archive_summary, expense_summary, image_archive, progress_summary, expense_report, experience)
 
     return {
         "issue_total": issue_total,
@@ -876,6 +885,8 @@ async def get_dashboard_stats(project_id: str) -> dict | None:
         "stage_navigation": stage_navigation,
         # D9.2 新增字段
         "today_actions": today_actions,
+        # D9.3 新增字段
+        "archive_report": archive_report,
     }
 
 
@@ -1202,31 +1213,33 @@ async def get_dashboard_summary() -> dict:
         auto_coverage_sum = round(auto_count_sum / total_ev * 100) if total_ev > 0 else 0
 
         # 4. 各项目健康度摘要（D8.7: 增加 risk_level）
-        projects = await conn.fetch(f"""
-            SELECT id, name FROM {_P}.projects ORDER BY created_at DESC
+        # D9.5: N+1 优化 — 改为单条聚合 SQL，避免循环内逐项目查询
+        health_rows = await conn.fetch(f"""
+            SELECT
+                p.id AS pid,
+                p.name AS pname,
+                COUNT(DISTINCT i.id) AS it,
+                COUNT(DISTINCT i.id) FILTER (WHERE i.status = 'closed') AS ic,
+                COUNT(DISTINCT cr.id) AS ct,
+                COUNT(DISTINCT cr.id) FILTER (WHERE cr.result = 'pass') AS cp,
+                COUNT(DISTINCT ti.id) AS tt,
+                COUNT(DISTINCT ia.id) AS ti_img,
+                COUNT(DISTINCT e.id) FILTER (WHERE e.task_id IS NOT NULL) AS ti_ev
+            FROM {_P}.projects p
+            LEFT JOIN {_P}.issues i ON i.project_id = p.id
+            LEFT JOIN {_P}.checklist_results cr
+                JOIN {_P}.task_instances ti2 ON ti2.id = cr.task_instance_id
+                ON ti2.project_id = p.id
+            LEFT JOIN {_P}.task_instances ti ON ti.project_id = p.id
+            LEFT JOIN {_P}.image_assets ia ON ia.task_id = ti.id
+            LEFT JOIN {_P}.events e ON e.project_id = p.id
+            GROUP BY p.id, p.name
+            ORDER BY p.created_at DESC
         """)
 
         project_health = []
-        for p in projects:
-            pid = p["id"]
-            row = await conn.fetchrow(f"""
-                SELECT
-                    (SELECT COUNT(*) FROM {_P}.issues WHERE project_id = $1) AS it,
-                    (SELECT COUNT(*) FROM {_P}.issues WHERE project_id = $1 AND status = 'closed') AS ic,
-                    (SELECT COUNT(*) FROM {_P}.checklist_results cr
-                     JOIN {_P}.task_instances ti ON ti.id = cr.task_instance_id
-                     WHERE ti.project_id = $1) AS ct,
-                    (SELECT COUNT(*) FILTER (WHERE cr.result = 'pass') FROM {_P}.checklist_results cr
-                     JOIN {_P}.task_instances ti ON ti.id = cr.task_instance_id
-                     WHERE ti.project_id = $1) AS cp,
-                    (SELECT COUNT(*) FROM {_P}.task_instances WHERE project_id = $1) AS tt,
-                    (SELECT COUNT(DISTINCT ia.task_id) FROM {_P}.image_assets ia
-                     JOIN {_P}.task_instances ti ON ti.id = ia.task_id
-                     WHERE ti.project_id = $1) AS ti_img,
-                    (SELECT COUNT(DISTINCT e.task_id) FROM {_P}.events e
-                     WHERE e.project_id = $1 AND e.task_id IS NOT NULL) AS ti_ev
-            """, pid)
-
+        for row in health_rows:
+            pid = row["pid"]
             it, ic = row["it"], row["ic"]
             ct, cp = row["ct"], row["cp"]
             tt = row["tt"]
@@ -1246,7 +1259,7 @@ async def get_dashboard_summary() -> dict:
 
             project_health.append({
                 "id": str(pid),
-                "name": p["name"],
+                "name": row["pname"],
                 "health_score": hs,
                 "risk_level": risk_level,
             })
@@ -1274,14 +1287,17 @@ async def get_dashboard_summary() -> dict:
             LIMIT 1
         """)
         my_project_status = None
+        stage_navigation = None
         if recent_active_project:
-            my_project_status = await get_progress_summary(str(recent_active_project["id"]))
+            pid_str = str(recent_active_project["id"])
+            # D10.0: 并行调用两个独立子函数，各自管理连接
+            my_project_status, stage_navigation = await asyncio.gather(
+                get_progress_summary(pid_str),
+                get_stage_navigation(pid_str)
+            )
             if my_project_status:
-                my_project_status["project_id"] = str(recent_active_project["id"])
+                my_project_status["project_id"] = pid_str
                 my_project_status["project_name"] = recent_active_project["name"]
-
-        # D9.1: 首页装修路线导航（复用最近活跃项目）
-        stage_navigation = await get_stage_navigation(str(recent_active_project["id"])) if recent_active_project else None
 
         # D9.2: 首页今日行动（复用最近活跃项目的 progress_summary + stage_navigation）
         today_actions = _build_today_actions(my_project_status, stage_navigation) if recent_active_project else []
@@ -1812,3 +1828,155 @@ def _build_today_actions(progress_summary: dict | None,
             })
 
     return actions
+
+
+# ------------------------------------------------------------------ #
+#  D9.3 装修复盘与成果沉淀
+# ------------------------------------------------------------------ #
+
+def _build_expense_report(expense_summary: list) -> dict:
+    """
+    D9.3: 费用总结增强
+
+    基于 expense_summary（by_category 列表）生成费用报告：
+    - total_amount: 总费用
+    - max_category: 最大支出分类 {name, amount}
+    - top5: TOP5 费用分类 [{category, amount, percent}]
+    """
+    if not expense_summary:
+        return {
+            "total_amount": 0,
+            "max_category": None,
+            "top5": [],
+        }
+
+    total_amount = sum(item.get("total_amount", 0) for item in expense_summary)
+
+    # 最大支出分类
+    max_category = None
+    if expense_summary:
+        top = expense_summary[0]  # by_category 已按金额降序
+        max_category = {
+            "name": top.get("category", ""),
+            "amount": top.get("total_amount", 0),
+        }
+
+    # TOP5 费用分类
+    top5 = []
+    for item in expense_summary[:5]:
+        amt = item.get("total_amount", 0)
+        pct = round(amt / total_amount * 100) if total_amount > 0 else 0
+        top5.append({
+            "category": item.get("category", ""),
+            "amount": amt,
+            "percent": pct,
+        })
+
+    return {
+        "total_amount": round(total_amount, 2),
+        "max_category": max_category,
+        "top5": top5,
+    }
+
+
+def _generate_experience_summary(archive_data: dict | None, expense_summary: list, progress_summary: dict | None) -> list:
+    """
+    D9.3: 装修经验总结（规则引擎，禁止调用 AI 接口）
+
+    基于：周期、问题、超期任务、阶段耗时、费用分类
+    生成经验文本列表
+    """
+    if not archive_data:
+        return []
+
+    parts = []
+    duration = archive_data.get("duration", {})
+    progress = archive_data.get("progress", {})
+    issue = archive_data.get("issue", {})
+
+    days = duration.get("days", 0)
+    stage_total = progress.get("stage_total", 0)
+    stage_completed = progress.get("stage_completed", 0)
+    task_total = progress.get("task_total", 0)
+    task_completed = progress.get("task_completed", 0)
+
+    # 1. 周期经验
+    if days > 0 and stage_completed > 0:
+        avg_days = round(days / stage_completed)
+        if avg_days > 30:
+            parts.append(f"装修耗时较长，平均每阶段 {avg_days} 天，建议后续项目预留更充足的工期缓冲")
+        elif avg_days > 14:
+            parts.append(f"装修节奏适中，平均每阶段 {avg_days} 天，节奏合理可参考")
+        else:
+            parts.append(f"装修进度较快，平均每阶段仅 {avg_days} 天，执行力强")
+
+    # 2. 问题经验
+    issue_total = issue.get("total", 0)
+    issue_closed = issue.get("closed", 0)
+    if issue_total > 5:
+        parts.append(f"共遇到 {issue_total} 个问题，建议装修前做好充分调研和预案")
+    elif issue_total > 0:
+        parts.append(f"共遇到 {issue_total} 个问题，问题可控，处理及时")
+
+    # 3. 超期任务经验
+    if progress_summary and progress_summary.get("todo"):
+        overdue_count = sum(1 for t in progress_summary["todo"] if t.get("type") == "overdue")
+        if overdue_count > 0:
+            parts.append(f"有 {overdue_count} 项任务超期，建议合理安排工期，避免前后工序冲突")
+
+    # 4. 费用经验
+    if expense_summary:
+        total_amount = sum(item.get("total_amount", 0) for item in expense_summary)
+        if total_amount > 0 and len(expense_summary) >= 2:
+            top_cat = expense_summary[0].get("category", "")
+            top_pct = round(expense_summary[0].get("total_amount", 0) / total_amount * 100)
+            parts.append(f"最大支出为{top_cat}（占比{top_pct}%），建议提前规划大额支出预算")
+
+    # 5. 进度完成度经验
+    if task_total > 0:
+        completion_rate = round(task_completed / task_total * 100)
+        if completion_rate >= 100:
+            parts.append("所有任务均已完成，装修执行到位")
+        elif completion_rate >= 80:
+            parts.append(f"任务完成率{completion_rate}%，大部分工作已落地")
+        elif completion_rate >= 50:
+            parts.append(f"任务完成率{completion_rate}%，仍需持续推进")
+
+    # 6. 阶段完成度经验
+    if stage_total > 0 and stage_completed < stage_total:
+        remain = stage_total - stage_completed
+        parts.append(f"还有 {remain} 个阶段未完成，建议按顺序推进避免返工")
+
+    return parts
+
+
+def _build_archive_report(
+    archive_summary: dict | None,
+    expense_summary: list,
+    image_archive: list,
+    progress_summary: dict | None,
+    expense_report: dict,
+    experience: list,
+) -> dict:
+    """
+    D9.3: 装修总结报告
+
+    整合已有数据，生成完整装修总结报告
+    """
+    # 基础数据（复用 archive_summary）
+    duration = archive_summary.get("duration", {}) if archive_summary else {}
+    progress = archive_summary.get("progress", {}) if archive_summary else {}
+    resource = archive_summary.get("resource", {}) if archive_summary else {}
+    issue = archive_summary.get("issue", {}) if archive_summary else {}
+
+    return {
+        "duration": duration,
+        "progress": progress,
+        "resource": resource,
+        "issue": issue,
+        "expense": expense_report,
+        "experience": experience,
+        # 便捷统计
+        "image_stage_count": len(image_archive) if image_archive else 0,
+        "expense_category_count": len(expense_summary) if expense_summary else 0,
+    }

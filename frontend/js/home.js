@@ -148,12 +148,12 @@ function renderDashboardPage(projects, archiveStats) {
         new Date(b.created_at) - new Date(a.created_at)
     ).slice(0, 5);
 
-    // D9.2: 首页重新定位为"装修执行行动中心"
-    // 1. 当前装修状态 2. 今日行动 3. 今日关注 4. 装修路线 5. 最近动态 6. 装修档案入口
+    // D9.4: 首页产品化改造 — 行动优先，降低信息干扰
+    // 1. 当前装修状态 2. 今日行动（最高优先级）3. 装修路线 4. 今日关注→装修提醒 5. 最近动态 6. 装修档案入口 7. 统计
     return renderMyProjectStatus(archiveStats)
-        + renderTodayActions(archiveStats)  // D9.2: 今日装修行动
-        + renderTodayFocus(archiveStats)  // D8.12: 今日装修关注
+        + renderTodayActions(archiveStats)  // D9.2: 今日装修行动（首屏核心）
         + renderStageNavigation(archiveStats)  // D9.1: 装修路线
+        + renderTodayFocus(archiveStats)  // D8.12: 装修提醒（降级为提醒）
         + renderRecentActivity(archiveStats)
         + renderArchiveEntrance(archiveStats)  // D8.13: 装修档案入口
         + renderStatsHTML(stats, archiveStats)
@@ -200,7 +200,7 @@ function renderAllProjects(projects) {
         <div class="card">
             <div class="card-header">
                 <h2>全部项目</h2>
-                <a href="/pages/project.html" class="btn btn-primary">+ 新建项目</a>
+                <a href="/pages/project.html" class="btn btn-primary">+ 创建项目</a>
             </div>
             <div class="card-body">
                 <table>
@@ -222,11 +222,19 @@ function renderAllProjects(projects) {
 
 function renderEmptyState() {
     return `
-        <div class="card">
-            <div class="empty-state">
-                <div class="empty-icon">🏠</div>
-                <p>暂无装修项目</p>
-                <a href="/pages/project.html" class="btn btn-primary">+ 新建项目</a>
+        <div class="card" style="text-align:center;padding:var(--spacing-8) var(--spacing-6)">
+            <div style="font-size:64px;margin-bottom:var(--spacing-4)">🏠</div>
+            <h2 style="font-size:var(--font-size-xl);color:var(--color-text);margin-bottom:var(--spacing-2)">欢迎使用装修数字管家</h2>
+            <p style="color:var(--color-text-secondary);margin-bottom:var(--spacing-6);max-width:400px;margin-left:auto;margin-right:auto">
+                从创建装修项目开始，记录您的装修全过程
+            </p>
+            <div style="display:flex;flex-direction:column;gap:var(--spacing-3);max-width:320px;margin:0 auto">
+                <a href="/pages/project.html" class="btn btn-primary" style="justify-content:center;font-size:var(--font-size-lg);padding:var(--spacing-3) var(--spacing-4)">
+                    1. 创建装修项目
+                </a>
+                <span style="color:var(--color-text-secondary);font-size:var(--font-size-sm)">设置项目名称、装修类型和计划时间</span>
+                <span style="color:var(--color-text-secondary);font-size:var(--font-size-sm);margin-top:var(--spacing-2)">2. 设置装修阶段</span>
+                <span style="color:var(--color-text-secondary);font-size:var(--font-size-sm)">3. 开始记录装修过程</span>
             </div>
         </div>
     `;
@@ -235,9 +243,10 @@ function renderEmptyState() {
 function renderErrorState(msg) {
     return `
         <div class="card">
-            <div class="empty-state">
+            <div class="empty-state-enhanced">
                 <div class="empty-icon">⚠️</div>
-                <p>${escapeHtml(msg)}</p>
+                <div class="empty-title">加载失败</div>
+                <div class="empty-desc">${escapeHtml(msg)}</div>
                 <button class="btn btn-outline" onclick="loadDashboard()">重新加载</button>
             </div>
         </div>
@@ -252,9 +261,9 @@ function renderEventTrendCard(archiveStats) {
 
     if (months.length === 0) return '';
 
-    const maxCount = Math.max(...months.map(m => byMonth[m]), 1);
+    const maxCount = Math.max(...months.map(m => safeNumber(byMonth[m], 0)), 1);
     const bars = months.map(m => {
-        const count = byMonth[m];
+        const count = safeNumber(byMonth[m], 0);
         const pct = Math.round(count / maxCount * 100);
         const label = m.slice(5);
         return `
@@ -698,7 +707,14 @@ function renderArchiveEntrance(archiveStats) {
             <h3 class="card-title">📦 装修档案</h3>
         </div>
         <div class="card-body">
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--spacing-3)">
+            <div class="archive-entrance-grid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:var(--spacing-3)">
+                <a href="/pages/archive_report.html?id=${pid}" style="text-decoration:none;color:inherit">
+                    <div class="stat-card" style="text-align:center;cursor:pointer;transition:box-shadow .2s;border:2px solid var(--color-primary)">
+                        <div style="font-size:28px;margin-bottom:4px">📊</div>
+                        <div style="font-weight:600;color:var(--color-primary)">装修总结</div>
+                        <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary);margin-top:4px">复盘与成果沉淀</div>
+                    </div>
+                </a>
                 <a href="/pages/archive.html?id=${pid}" style="text-decoration:none;color:inherit">
                     <div class="stat-card" style="text-align:center;cursor:pointer;transition:box-shadow .2s">
                         <div style="font-size:28px;margin-bottom:4px">📋</div>
@@ -725,6 +741,13 @@ function renderArchiveEntrance(archiveStats) {
                         <div style="font-size:28px;margin-bottom:4px">📝</div>
                         <div style="font-weight:600">事件记录</div>
                         <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary);margin-top:4px">施工日志与问题</div>
+                    </div>
+                </a>
+                <a href="/pages/issue.html?id=${pid}" style="text-decoration:none;color:inherit">
+                    <div class="stat-card" style="text-align:center;cursor:pointer;transition:box-shadow .2s;border:2px solid var(--color-warning)">
+                        <div style="font-size:28px;margin-bottom:4px">🔧</div>
+                        <div style="font-weight:600;color:var(--color-warning)">问题管理</div>
+                        <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary);margin-top:4px">缺陷闭环跟踪</div>
                     </div>
                 </a>
             </div>
@@ -788,60 +811,50 @@ function renderStageNavigation(archiveStats) {
             + '</div>';
     }
 
-    return '
+    return `
     <div class="card">
         <div class="card-header">
             <h3 class="card-title">🗺️ 我的装修路线</h3>
         </div>
         <div class="card-body">
             <div style="position:relative;padding:var(--spacing-2) 0">
-                ' + connector + '
+                ${connector}
                 <div style="display:flex;gap:4px;position:relative;z-index:1;overflow-x:auto;padding-bottom:4px">
-                    ' + stagesHtml + '
+                    ${stagesHtml}
                 </div>
             </div>
-            ' + prepareHtml + '
+            ${prepareHtml}
         </div>
     </div>
-    ';
+    `;
 }
 
-// ============ D9.2: 今日装修行动 ============
+// ============ D9.2+D9.4: 今日装修行动（产品化升级） ============
 
 function renderTodayActions(archiveStats) {
     var actions = archiveStats.today_actions || [];
     if (actions.length === 0) return '';
 
-    // 优先级配置
-    var priorityConfig = {
-        'P0': { label: '必须处理', color: '#ef4444', bg: '#fef2f2', icon: '🔴' },
-        'P1': { label: '尽快验收', color: '#f59e0b', bg: '#fffbeb', icon: '🔍' },
-        'P2': { label: '即将开始', color: '#3b82f6', bg: '#eff6ff', icon: '⏰' },
-        'P3': { label: '提前准备', color: '#10b981', bg: '#ecfdf5', icon: '📋' },
-    };
-
     var itemsHtml = actions.map(function(a) {
-        var cfg = priorityConfig[a.priority] || priorityConfig['P3'];
-        return '<div style="display:flex;align-items:center;gap:var(--spacing-3);padding:var(--spacing-3);border-radius:var(--radius-sm);background:' + cfg.bg + ';margin-bottom:var(--spacing-2)">'
-            + '<span style="font-size:20px">' + cfg.icon + '</span>'
+        return '<div class="action-card action-card-' + a.priority + '">'
+            + '<span class="action-priority action-priority-' + a.priority + '">' + a.priority + '</span>'
             + '<div style="flex:1;min-width:0">'
-            + '<div style="font-weight:600;color:' + cfg.color + ';font-size:var(--font-size-sm)">' + cfg.label + '</div>'
-            + '<div style="font-weight:500;margin-top:2px">' + escapeHtml(a.title || '') + '</div>'
+            + '<div style="font-weight:600">' + escapeHtml(a.title || '') + '</div>'
             + '<div style="color:var(--color-text-secondary);font-size:var(--font-size-sm);margin-top:2px">' + escapeHtml(a.detail || '') + '</div>'
             + '</div>'
-            + '<span style="color:' + cfg.color + ';font-size:var(--font-size-sm);white-space:nowrap;font-weight:500">' + escapeHtml(a.action || '') + '</span>'
+            + '<span style="color:var(--color-text-secondary);font-size:var(--font-size-sm);white-space:nowrap;font-weight:500">' + escapeHtml(a.action || '') + '</span>'
             + '</div>';
     }).join('');
 
-    return '
+    return `
     <div class="card" style="border-left:3px solid var(--color-danger)">
         <div class="card-header">
             <h3 class="card-title">🎯 今日装修行动</h3>
-            <span style="font-size:var(--font-size-sm);color:var(--color-text-secondary)">' + actions.length + ' 项待处理</span>
+            <span style="font-size:var(--font-size-sm);color:var(--color-text-secondary)">${actions.length} 项待处理</span>
         </div>
         <div class="card-body">
-            ' + itemsHtml + '
+            ${itemsHtml}
         </div>
     </div>
-    ';
+    `;
 }

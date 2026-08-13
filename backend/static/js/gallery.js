@@ -1,4 +1,4 @@
-/**
+﻿/**
  * gallery.js - 图片浏览页逻辑 (D8.1)
  * 对应页面：pages/gallery.html
  * 职责：上传图片、按分类筛选、时间排序、图片网格浏览、详情弹窗（含关联事件+跳转）、删除
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     _projectId = getQueryParam('id');
     if (!_projectId) {
         document.getElementById('app').innerHTML =
-            '<div class="empty-state"><div class="empty-icon">⚠️</div><p>缺少项目ID参数</p><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
+            '<div class="empty-state-enhanced"><div class="empty-icon">⚠️</div><div class="empty-title">缺少项目ID参数</div><div class="empty-desc">请从项目页面进入图片档案</div><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
         return;
     }
     await loadGallery();
@@ -41,7 +41,7 @@ async function loadGallery() {
     const project = await API.getProject(_projectId);
     if (!project) {
         hideLoading();
-        app.innerHTML = '<div class="empty-state"><div class="empty-icon">⚠️</div><p>项目不存在或加载失败</p><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
+        app.innerHTML = '<div class="empty-state-enhanced"><div class="empty-icon">⚠️</div><div class="empty-title">项目不存在或加载失败</div><div class="empty-desc">请确认项目信息后重试</div><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
         return;
     }
 
@@ -78,7 +78,7 @@ function renderPage(project) {
             <div class="filter-chips" id="categoryChips">
                 ${renderCategoryChips()}
             </div>
-            <p style="margin-top:var(--spacing-3);font-size:var(--font-size-sm);color:var(--color-text-secondary)">
+            <p id="galleryCount" style="margin-top:var(--spacing-3);font-size:var(--font-size-sm);color:var(--color-text-secondary)">
                 共 ${_allImages.length} 张图片
             </p>
         </div>
@@ -105,9 +105,11 @@ function renderCategoryChips() {
 function renderImageGrid() {
     if (_allImages.length === 0) {
         return `
-            <div class="empty-state">
+            <div class="empty-state-enhanced">
                 <div class="empty-icon">📷</div>
-                <p>暂无图片，点击「上传图片」添加</p>
+                <div class="empty-title">暂未上传装修照片</div>
+                <div class="empty-desc">记录施工过程，方便以后复盘</div>
+                <button class="btn btn-primary" onclick="openUploadModal()">+ 上传照片</button>
             </div>
         `;
     }
@@ -312,6 +314,20 @@ async function doUpload() {
         return;
     }
 
+    // D9.5: 文件大小校验（20MB）
+    const MAX_FILE_SIZE = 20 * 1024 * 1024;
+    if (file.size > MAX_FILE_SIZE) {
+        showError('文件大小不能超过 20MB，当前 ' + (file.size / 1024 / 1024).toFixed(1) + 'MB');
+        return;
+    }
+
+    // D9.5: 文件类型校验
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/bmp', 'image/heic'];
+    if (!ALLOWED_TYPES.includes(file.type)) {
+        showError('仅支持 JPG/PNG/WebP/GIF/BMP/HEIC 格式');
+        return;
+    }
+
     const category = document.getElementById('uploadCategory').value;
     const subCategory = document.getElementById('uploadSubCategory').value.trim() || undefined;
     const description = document.getElementById('uploadDescription').value.trim() || undefined;
@@ -354,7 +370,7 @@ async function doUpload() {
         document.getElementById('imageGridContainer').innerHTML = renderImageGrid();
 
         // 更新图片数量
-        const countEl = document.querySelector('.card p');
+        const countEl = document.getElementById('galleryCount');
         if (countEl) countEl.textContent = `共 ${_allImages.length} 张图片`;
 
     } catch (err) {
@@ -480,7 +496,7 @@ async function doDeleteImage(imageId) {
         hideLoading();
         document.getElementById('imageGridContainer').innerHTML = renderImageGrid();
 
-        const countEl = document.querySelector('.card p');
+        const countEl = document.getElementById('galleryCount');
         if (countEl) countEl.textContent = `共 ${_allImages.length} 张图片`;
     }
 }

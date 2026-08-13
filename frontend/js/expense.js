@@ -1,4 +1,4 @@
-/**
+﻿/**
  * expense.js - 费用档案管理 (D8.4)
  * 对应页面：pages/expense.html
  * 职责：费用列表/统计/筛选，费用CRUD弹窗，关联事件+材料选择
@@ -51,13 +51,13 @@ async function renderProjectSelector() {
     hideLoading();
 
     if (!data) {
-        app.innerHTML = '<div class="empty-state"><div class="empty-icon">⚠️</div><p>加载失败</p></div>';
+        app.innerHTML = '<div class="empty-state-enhanced"><div class="empty-icon">⚠️</div><div class="empty-title">加载失败</div><div class="empty-desc">请刷新重试</div></div>';
         return;
     }
 
     const projects = data.list || [];
     if (projects.length === 0) {
-        app.innerHTML = '<div class="empty-state"><div class="empty-icon">💰</div><p>暂无项目</p><a href="/pages/project.html" class="btn btn-primary">新建项目</a></div>';
+        app.innerHTML = '<div class="empty-state-enhanced"><div class="empty-icon">💰</div><div class="empty-title">还没有装修项目</div><div class="empty-desc">创建你的第一个装修计划</div><a href="/pages/project.html" class="btn btn-primary">创建项目</a></div>';
         return;
     }
 
@@ -91,7 +91,7 @@ async function renderExpensePage() {
     const project = await API.getProject(_projectId);
     if (!project) {
         hideLoading();
-        app.innerHTML = '<div class="empty-state"><div class="empty-icon">⚠️</div><p>项目不存在</p><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
+        app.innerHTML = '<div class="empty-state-enhanced"><div class="empty-icon">⚠️</div><div class="empty-title">项目不存在</div><div class="empty-desc">请确认项目信息后重试</div><a href="/pages/index.html" class="btn btn-primary">返回首页</a></div>';
         return;
     }
 
@@ -151,7 +151,7 @@ function renderPage(project) {
                 <div class="filter-chips" id="statusChips" style="margin-bottom:var(--spacing-2)">
                     ${renderStatusChips()}
                 </div>
-                <p style="margin-top:var(--spacing-3);font-size:var(--font-size-sm);color:var(--color-text-secondary)">
+                <p id="expenseCount" style="margin-top:var(--spacing-3);font-size:var(--font-size-sm);color:var(--color-text-secondary)">
                     共 ${_allExpenses.length} 项费用
                 </p>
             </div>
@@ -306,8 +306,8 @@ function refreshTable() {
     if (statusEl) statusEl.innerHTML = renderStatusChips();
     const tableEl = document.getElementById('tableContainer');
     if (tableEl) tableEl.innerHTML = renderExpenseTable();
-    const countEls = document.querySelectorAll('.card-body p');
-    if (countEls.length > 0) countEls[0].textContent = `共 ${_allExpenses.length} 项费用`;
+    const countEl = document.getElementById('expenseCount');
+    if (countEl) countEl.textContent = `共 ${_allExpenses.length} 项费用`;
 }
 
 // ============ 费用列表表格 ============
@@ -315,9 +315,11 @@ function refreshTable() {
 function renderExpenseTable() {
     if (_allExpenses.length === 0) {
         return `
-            <div class="empty-state">
+            <div class="empty-state-enhanced">
                 <div class="empty-icon">💰</div>
-                <p>暂无费用记录，点击「新增费用」添加</p>
+                <div class="empty-title">暂无费用记录</div>
+                <div class="empty-desc">记录每笔装修支出，掌握资金去向</div>
+                <button class="btn btn-primary" onclick="openCreateModal()">+ 录入费用</button>
             </div>
         `;
     }
@@ -504,6 +506,7 @@ async function doSave() {
     if (!amountStr) { showError('请输入金额'); return; }
     const amount = parseFloat(amountStr);
     if (isNaN(amount) || amount < 0) { showError('金额必须 >= 0'); return; }
+    if (amount > 99999999) { showError('金额不能超过 99,999,999 元'); return; }
 
     const status = document.getElementById('formStatus').value;
     const paymentDate = document.getElementById('formPaymentDate').value || undefined;
@@ -550,7 +553,7 @@ async function doSave() {
 // ============ 删除 ============
 
 async function doDelete(expenseId) {
-    if (!confirm('确定删除此费用记录吗？')) return;
+    if (!confirm('确定删除此费用记录吗？删除后无法恢复。')) return;
 
     const result = await API.deleteExpense(expenseId);
     if (result !== null) {
