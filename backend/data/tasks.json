@@ -1,0 +1,1442 @@
+[
+  {
+    "id": "T-S01-001",
+    "stage_template_id": "S01",
+    "name": "证件核验",
+    "execution_content": "核对《住宅质量保证书》《住宅使用说明书》《竣工验收备案表》三证是否齐全，确认开发商交付手续合规",
+    "acceptance_criteria": "三证齐全且信息与购房合同一致",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S01-002",
+    "stage_template_id": "S01",
+    "name": "房屋实测",
+    "execution_content": "使用激光测距仪逐间实测套内面积、层高，与购房合同约定数据比对，记录偏差",
+    "acceptance_criteria": "实测数据记录完整，面积误差≤3%，层高偏差≤10mm",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S01-003",
+    "stage_template_id": "S01",
+    "name": "空鼓检查",
+    "execution_content": "使用空鼓锤逐一敲击所有墙面和地面，标记空鼓区域并记录面积和位置",
+    "acceptance_criteria": "空鼓面积≤400cm²且每间≤2处，全部空鼓位置已标记",
+    "prerequisites": [],
+    "checklist_template_ids": [
+      "C-S01-003-01"
+    ],
+    "knowledge_ids": [
+      "KN-0001"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S01-004",
+    "stage_template_id": "S01",
+    "name": "渗漏检查",
+    "execution_content": "目视检查顶面有无水渍霉斑，对门窗做淋水试验30分钟检查内侧有无渗水",
+    "acceptance_criteria": "顶面无水渍霉斑，门窗内侧无渗水",
+    "prerequisites": [],
+    "checklist_template_ids": [
+      "C-S01-004-01",
+      "C-S01-004-02"
+    ],
+    "knowledge_ids": [
+      "KN-0002",
+      "KN-0003"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 4
+  },
+  {
+    "id": "T-S01-005",
+    "stage_template_id": "S01",
+    "name": "水电基础检查",
+    "execution_content": "逐个水口放水检查出水通畅性，逐回路通电测试，弱电箱逐路信号测试",
+    "acceptance_criteria": "水管出水通畅无堵塞，各回路通电正常，弱电信号正常",
+    "prerequisites": [],
+    "checklist_template_ids": [
+      "C-S01-005-01",
+      "C-S01-005-02",
+      "C-S01-005-03"
+    ],
+    "knowledge_ids": [
+      "KN-0004",
+      "KN-0005",
+      "KN-0006"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 5
+  },
+  {
+    "id": "T-S01-006",
+    "stage_template_id": "S01",
+    "name": "门窗检查",
+    "execution_content": "逐扇开关推拉检查开合顺畅度，A4纸夹闭测试门窗密封性",
+    "acceptance_criteria": "开合顺畅无卡顿异响，纸张夹紧不滑落",
+    "prerequisites": [],
+    "checklist_template_ids": [
+      "C-S01-006-01",
+      "C-S01-006-02"
+    ],
+    "knowledge_ids": [
+      "KN-0007",
+      "KN-0008"
+    ],
+    "risk_level": "medium",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 6
+  },
+  {
+    "id": "T-S01-007",
+    "stage_template_id": "S01",
+    "name": "问题登记与整改",
+    "execution_content": "汇总验房发现的空鼓、渗漏、门窗等问题，填写验房问题清单，提交开发商整改并跟踪整改结果",
+    "acceptance_criteria": "所有验房问题已登记，开发商整改确认书已签署",
+    "prerequisites": [
+      "T-S01-003"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": true,
+    "sort_order": 7
+  },
+  {
+    "id": "T-S02-001",
+    "stage_template_id": "S02",
+    "name": "需求梳理",
+    "execution_content": "与业主沟通家庭人口、生活习惯、收纳需求、特殊需求（老人/儿童/宠物），输出需求清单",
+    "acceptance_criteria": "需求清单经业主签字确认，覆盖功能/收纳/风格/特殊需求全部维度",
+    "prerequisites": [
+      "T-S01-007"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S02-002",
+    "stage_template_id": "S02",
+    "name": "量房出图",
+    "execution_content": "精确测量房屋各房间尺寸，输出原始结构图，标注管井、梁位、承重墙",
+    "acceptance_criteria": "实测与合同面积误差≤3%，各点层高偏差≤10mm，原始结构图已完成",
+    "prerequisites": [
+      "T-S02-001"
+    ],
+    "checklist_template_ids": [
+      "C-S02-002-01",
+      "C-S02-002-02"
+    ],
+    "knowledge_ids": [
+      "KN-0010",
+      "KN-0011"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S02-003",
+    "stage_template_id": "S02",
+    "name": "方案设计",
+    "execution_content": "根据需求清单和量房数据，设计平面布局方案、动线规划、功能分区，输出2~3套备选方案供业主选择",
+    "acceptance_criteria": "平面布局方案经业主确认，动线合理，功能分区满足需求",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S02-004",
+    "stage_template_id": "S02",
+    "name": "风格定位",
+    "execution_content": "与业主确定装修风格（现代/简约/新中式/轻奢等），确定色彩方案和材质倾向",
+    "acceptance_criteria": "风格定位经业主确认，色彩方案和材质倾向已记录",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "low",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 4
+  },
+  {
+    "id": "T-S02-005",
+    "stage_template_id": "S02",
+    "name": "施工图设计",
+    "execution_content": "根据确认的方案设计全套施工图纸，包括建筑图、水电图、吊顶图、立面图、节点大样图",
+    "acceptance_criteria": "建筑/水电/吊顶/立面图齐全，水电图标注清晰、数量与需求一致",
+    "prerequisites": [
+      "T-S02-002"
+    ],
+    "checklist_template_ids": [
+      "C-S02-005-01",
+      "C-S02-005-02"
+    ],
+    "knowledge_ids": [
+      "KN-0012",
+      "KN-0013"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 5
+  },
+  {
+    "id": "T-S02-006",
+    "stage_template_id": "S02",
+    "name": "预算编制",
+    "execution_content": "根据施工图纸编制装修预算明细，逐项列明材料/人工/辅材费用，标注品牌规格",
+    "acceptance_criteria": "预算无漏项、无模糊报价，覆盖全部施工项",
+    "prerequisites": [
+      "T-S02-005"
+    ],
+    "checklist_template_ids": [
+      "C-S02-006-01"
+    ],
+    "knowledge_ids": [
+      "KN-0014"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 6
+  },
+  {
+    "id": "T-S02-007",
+    "stage_template_id": "S02",
+    "name": "方案确认",
+    "execution_content": "业主与设计师共同审核施工图和预算，确认最终方案并签字",
+    "acceptance_criteria": "施工图纸和预算经业主签字确认",
+    "prerequisites": [
+      "T-S02-006"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": true,
+    "sort_order": 7
+  },
+  {
+    "id": "T-S03-001",
+    "stage_template_id": "S03",
+    "name": "物业手续",
+    "execution_content": "办理装修许可证，缴纳装修押金，确认物业装修管理规定和施工时间限制",
+    "acceptance_criteria": "装修许可证已办理，押金已缴纳，施工时间限制已确认",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "low",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S03-002",
+    "stage_template_id": "S03",
+    "name": "施工方确认",
+    "execution_content": "与装修公司/工长签约，确认施工合同，明确工期/付款/增项/质保条款",
+    "acceptance_criteria": "合同关键条款无遗漏，双方签字盖章",
+    "prerequisites": [
+      "T-S02-007"
+    ],
+    "checklist_template_ids": [
+      "C-S03-002-01"
+    ],
+    "knowledge_ids": [
+      "KN-0020"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S03-003",
+    "stage_template_id": "S03",
+    "name": "材料预定",
+    "execution_content": "根据施工进度计划下单长周期主材（瓷砖、地板、门窗、橱柜等），确认到货时间",
+    "acceptance_criteria": "主材采购清单完整，关键节点材料提前到货",
+    "prerequisites": [
+      "T-S03-002"
+    ],
+    "checklist_template_ids": [
+      "C-S03-003-01"
+    ],
+    "knowledge_ids": [
+      "KN-0021"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S03-004",
+    "stage_template_id": "S03",
+    "name": "保护工程",
+    "execution_content": "对公共区域（楼道、电梯）和户内成品（门窗、地漏、燃气表）进行保护",
+    "acceptance_criteria": "公共区域和户内成品均已做好保护",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 4
+  },
+  {
+    "id": "T-S03-005",
+    "stage_template_id": "S03",
+    "name": "施工交底",
+    "execution_content": "设计师、工长、业主现场交底，确认方案细节、施工范围、特殊要求，三方签字",
+    "acceptance_criteria": "设计师/工长/业主三方签字确认",
+    "prerequisites": [
+      "T-S03-001",
+      "T-S03-002",
+      "T-S03-003"
+    ],
+    "checklist_template_ids": [
+      "C-S03-005-01"
+    ],
+    "knowledge_ids": [
+      "KN-0022"
+    ],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 5
+  },
+  {
+    "id": "T-S03-006",
+    "stage_template_id": "S03",
+    "name": "工期排定",
+    "execution_content": "制定施工进度计划表，排定13个阶段的起止日期和里程碑节点",
+    "acceptance_criteria": "13个阶段全部排期，里程碑节点已标注",
+    "prerequisites": [
+      "T-S03-005"
+    ],
+    "checklist_template_ids": [
+      "C-S03-006-01"
+    ],
+    "knowledge_ids": [
+      "KN-0023"
+    ],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 6
+  },
+  {
+    "id": "T-S04-001",
+    "stage_template_id": "S04",
+    "name": "拆除交底",
+    "execution_content": "对照结构图现场标注承重墙（禁止拆除），确认拆除范围和顺序",
+    "acceptance_criteria": "承重墙全部标注禁止拆除，拆除范围与图纸一致",
+    "prerequisites": [
+      "T-S03-001",
+      "T-S03-005"
+    ],
+    "checklist_template_ids": [
+      "C-S04-001-01"
+    ],
+    "knowledge_ids": [
+      "KN-0030"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S04-002",
+    "stage_template_id": "S04",
+    "name": "墙体拆除",
+    "execution_content": "按照交底确认的范围拆除非承重墙和旧装修层，拆除过程中检查隐藏管线",
+    "acceptance_criteria": "拆除范围与图纸一致，无误拆承重墙",
+    "prerequisites": [
+      "T-S04-001"
+    ],
+    "checklist_template_ids": [
+      "C-S04-002-01"
+    ],
+    "knowledge_ids": [
+      "KN-0031"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S04-003",
+    "stage_template_id": "S04",
+    "name": "墙体砌筑",
+    "execution_content": "根据设计方案砌筑新建隔墙，控制垂直度和平整度",
+    "acceptance_criteria": "新砌墙垂直度偏差≤3mm，结构稳固",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S04-004",
+    "stage_template_id": "S04",
+    "name": "垃圾清运",
+    "execution_content": "将拆除产生的建筑垃圾装袋清运出场，清理现场",
+    "acceptance_criteria": "拆除垃圾全部清运，现场整洁",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "low",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 4
+  },
+  {
+    "id": "T-S04-005",
+    "stage_template_id": "S04",
+    "name": "结构检查",
+    "execution_content": "拆改完成后检查梁柱墙体有无新增裂缝，检查新砌墙垂直度",
+    "acceptance_criteria": "无新增结构裂缝，新砌墙垂直度偏差≤3mm",
+    "prerequisites": [],
+    "checklist_template_ids": [
+      "C-S04-005-01",
+      "C-S04-005-02"
+    ],
+    "knowledge_ids": [
+      "KN-0032",
+      "KN-0033"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 5
+  },
+  {
+    "id": "T-S05-001",
+    "stage_template_id": "S05",
+    "name": "弹线定位",
+    "execution_content": "根据水电施工图弹线定位管线路径，标注开槽位置和宽度",
+    "acceptance_criteria": "弹线与水电图一致，定位准确无遗漏",
+    "prerequisites": [
+      "T-S04-002",
+      "T-S04-003",
+      "T-S04-005"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S05-002",
+    "stage_template_id": "S05",
+    "name": "开槽布管",
+    "execution_content": "按弹线位置墙面地面开槽，铺设线管和水管，控制强弱电管间距≥300mm",
+    "acceptance_criteria": "强弱电管间距≥300mm（交接处≥100mm），管路固定牢固",
+    "prerequisites": [
+      "T-S05-001"
+    ],
+    "checklist_template_ids": [
+      "C-S05-002-01"
+    ],
+    "knowledge_ids": [
+      "KN-0050"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S05-003",
+    "stage_template_id": "S05",
+    "name": "穿线",
+    "execution_content": "电线穿管，弱电单独走管，控制穿线率≤40%，预留足够长度",
+    "acceptance_criteria": "穿线率≤40%，弱电单独走管，线头预留长度充足",
+    "prerequisites": [
+      "T-S05-002"
+    ],
+    "checklist_template_ids": [
+      "C-S05-003-01"
+    ],
+    "knowledge_ids": [
+      "KN-0051"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S05-004",
+    "stage_template_id": "S05",
+    "name": "水管安装",
+    "execution_content": "安装冷热水管，预留接口，控制冷热水管间距≥100mm",
+    "acceptance_criteria": "冷热水管间距≥100mm，接口牢固无渗漏",
+    "prerequisites": [
+      "T-S05-002"
+    ],
+    "checklist_template_ids": [
+      "C-S05-004-01"
+    ],
+    "knowledge_ids": [
+      "KN-0052"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 4
+  },
+  {
+    "id": "T-S05-005",
+    "stage_template_id": "S05",
+    "name": "水管打压测试",
+    "execution_content": "封堵所有水管出水口，连接打压泵注水排气，加压至0.8MPa保压30分钟，业主到场共同验收",
+    "acceptance_criteria": "保压30分钟压降≤0.05MPa，各接头无渗漏无变形",
+    "prerequisites": [
+      "T-S05-004"
+    ],
+    "checklist_template_ids": [
+      "C-S05-005-01",
+      "C-S05-005-02"
+    ],
+    "knowledge_ids": [
+      "KN-0053",
+      "KN-0054"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 5
+  },
+  {
+    "id": "T-S05-006",
+    "stage_template_id": "S05",
+    "name": "电路检测",
+    "execution_content": "逐回路万用表通断测试，兆欧表测绝缘电阻，核查线径与用途匹配",
+    "acceptance_criteria": "全部回路导通，绝缘电阻≥0.5MΩ，线径与用途匹配",
+    "prerequisites": [
+      "T-S05-003"
+    ],
+    "checklist_template_ids": [
+      "C-S05-006-01",
+      "C-S05-006-02",
+      "C-S05-006-03"
+    ],
+    "knowledge_ids": [
+      "KN-0055",
+      "KN-0056",
+      "KN-0057"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 6
+  },
+  {
+    "id": "T-S05-007",
+    "stage_template_id": "S05",
+    "name": "水电验收",
+    "execution_content": "业主与施工方共同验收水电工程，拍照存档水电路实际走向，绘制竣工图",
+    "acceptance_criteria": "水电路竣工图照片+图纸双重留存，打压和电路检测全部合格",
+    "prerequisites": [
+      "T-S05-005",
+      "T-S05-006"
+    ],
+    "checklist_template_ids": [
+      "C-S05-007-01"
+    ],
+    "knowledge_ids": [
+      "KN-0058"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": true,
+    "sort_order": 7
+  },
+  {
+    "id": "T-S06-001",
+    "stage_template_id": "S06",
+    "name": "基层处理",
+    "execution_content": "清理涉水区域基层，修补裂缝，管根做圆弧抹弧处理",
+    "acceptance_criteria": "基层平整度偏差≤3mm无起砂，管根圆弧过渡无直角",
+    "prerequisites": [
+      "T-S05-007"
+    ],
+    "checklist_template_ids": [
+      "C-S06-001-01",
+      "C-S06-001-02"
+    ],
+    "knowledge_ids": [
+      "KN-0060",
+      "KN-0061"
+    ],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S06-002",
+    "stage_template_id": "S06",
+    "name": "防水涂料施工",
+    "execution_content": "第一遍防水涂料涂刷，干燥后第二遍涂刷，总厚度≥1.5mm，卫生间淋浴区防水高度≥1.8m",
+    "acceptance_criteria": "涂刷≥2遍总厚度≥1.5mm，淋浴区≥1.8m其他≥0.3m",
+    "prerequisites": [
+      "T-S06-001"
+    ],
+    "checklist_template_ids": [
+      "C-S06-002-01",
+      "C-S06-002-02"
+    ],
+    "knowledge_ids": [
+      "KN-0062",
+      "KN-0063"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S06-003",
+    "stage_template_id": "S06",
+    "name": "附加层施工",
+    "execution_content": "管根、地漏、阴阳角等节点部位加强处理，涂刷附加防水层",
+    "acceptance_criteria": "附加层完整覆盖管根/地漏/阴阳角全部节点",
+    "prerequisites": [
+      "T-S06-002"
+    ],
+    "checklist_template_ids": [
+      "C-S06-003-01"
+    ],
+    "knowledge_ids": [
+      "KN-0064"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S06-004",
+    "stage_template_id": "S06",
+    "name": "闭水试验",
+    "execution_content": "蓄水24~48小时，检查楼下天花板有无渗漏，记录水位变化",
+    "acceptance_criteria": "蓄水≥24小时，楼下无渗漏、水位无明显下降",
+    "prerequisites": [
+      "T-S06-003"
+    ],
+    "checklist_template_ids": [
+      "C-S06-004-01",
+      "C-S06-004-02"
+    ],
+    "knowledge_ids": [
+      "KN-0065",
+      "KN-0066"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 4
+  },
+  {
+    "id": "T-S06-005",
+    "stage_template_id": "S06",
+    "name": "防水验收",
+    "execution_content": "业主与施工方共同验收闭水试验结果，拍照存档",
+    "acceptance_criteria": "闭水试验合格，防水验收报告经业主签字",
+    "prerequisites": [
+      "T-S06-004"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": true,
+    "sort_order": 5
+  },
+  {
+    "id": "T-S07-001",
+    "stage_template_id": "S07",
+    "name": "基层找平",
+    "execution_content": "墙面地面找平处理，为瓷砖铺贴提供合格基层",
+    "acceptance_criteria": "基层平整坚实，无空鼓起砂",
+    "prerequisites": [
+      "T-S06-005"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S07-002",
+    "stage_template_id": "S07",
+    "name": "排砖设计",
+    "execution_content": "根据瓷砖规格和房间尺寸设计排版方案，确定起铺点和拼花方式",
+    "acceptance_criteria": "排版方案经业主确认，起铺点和拼花方式已确定",
+    "prerequisites": [
+      "T-S07-001"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S07-003",
+    "stage_template_id": "S07",
+    "name": "墙砖铺贴",
+    "execution_content": "按排版方案铺贴墙面瓷砖，控制平整度和缝隙",
+    "acceptance_criteria": "空鼓率≤5%无大面积空鼓，平整度偏差≤2mm",
+    "prerequisites": [
+      "T-S07-002"
+    ],
+    "checklist_template_ids": [
+      "C-S07-003-01",
+      "C-S07-003-02"
+    ],
+    "knowledge_ids": [
+      "KN-0070",
+      "KN-0071"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S07-004",
+    "stage_template_id": "S07",
+    "name": "地砖铺贴",
+    "execution_content": "按排版方案铺贴地面瓷砖，控制平整度、坡度（尤其卫生间）和阴阳角方正",
+    "acceptance_criteria": "空鼓率≤5%，平整度偏差≤2mm，地漏坡度排水通畅无积水，阴阳角偏差≤3mm",
+    "prerequisites": [
+      "T-S07-003"
+    ],
+    "checklist_template_ids": [
+      "C-S07-004-01",
+      "C-S07-004-02",
+      "C-S07-004-03",
+      "C-S07-004-04"
+    ],
+    "knowledge_ids": [
+      "KN-0072",
+      "KN-0073",
+      "KN-0074",
+      "KN-0075"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 4
+  },
+  {
+    "id": "T-S07-005",
+    "stage_template_id": "S07",
+    "name": "美缝预留",
+    "execution_content": "铺贴时预留缝隙宽度，清理缝隙内水泥砂浆，为后续美缝做准备",
+    "acceptance_criteria": "缝隙均匀一致偏差≤0.5mm，缝隙内无残留砂浆",
+    "prerequisites": [
+      "T-S07-004"
+    ],
+    "checklist_template_ids": [
+      "C-S07-005-01"
+    ],
+    "knowledge_ids": [
+      "KN-0076"
+    ],
+    "risk_level": "low",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 5
+  },
+  {
+    "id": "T-S07-006",
+    "stage_template_id": "S07",
+    "name": "泥瓦验收",
+    "execution_content": "业主与施工方共同验收泥瓦工程，空鼓锤检测、靠尺检测平整度、泼水试验检测坡度",
+    "acceptance_criteria": "空鼓率/平整度/坡度/阴阳角全部达标，验收报告经业主签字",
+    "prerequisites": [
+      "T-S07-005"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": true,
+    "sort_order": 6
+  },
+  {
+    "id": "T-S08-001",
+    "stage_template_id": "S08",
+    "name": "吊顶施工",
+    "execution_content": "客厅、餐厅、卫生间吊顶龙骨安装与石膏板封面，控制龙骨间距和稳固性",
+    "acceptance_criteria": "龙骨无松动无晃动，平整度偏差≤2mm，石膏板接缝V形槽处理螺钉沉头",
+    "prerequisites": [],
+    "checklist_template_ids": [
+      "C-S08-001-01",
+      "C-S08-001-02",
+      "C-S08-001-03"
+    ],
+    "knowledge_ids": [
+      "KN-0080",
+      "KN-0081",
+      "KN-0082"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S08-002",
+    "stage_template_id": "S08",
+    "name": "隔墙施工",
+    "execution_content": "木龙骨或轻钢龙骨隔墙安装，封面处理",
+    "acceptance_criteria": "隔墙稳固平整，龙骨间距符合规范",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S08-003",
+    "stage_template_id": "S08",
+    "name": "背景墙施工",
+    "execution_content": "电视背景墙、床头背景墙基层制作",
+    "acceptance_criteria": "基层平整牢固，尺寸与设计图一致",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "low",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S08-004",
+    "stage_template_id": "S08",
+    "name": "现场柜体",
+    "execution_content": "现场制作柜体（如有），安装柜门调整铰链",
+    "acceptance_criteria": "柜体垂直度偏差≤2mm，柜门开合顺畅门缝均匀",
+    "prerequisites": [],
+    "checklist_template_ids": [
+      "C-S08-004-01",
+      "C-S08-004-02"
+    ],
+    "knowledge_ids": [
+      "KN-0083",
+      "KN-0084"
+    ],
+    "risk_level": "medium",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 4
+  },
+  {
+    "id": "T-S08-005",
+    "stage_template_id": "S08",
+    "name": "线条收口",
+    "execution_content": "安装踢脚线、顶角线、收口条，处理木作与其他材质交接处",
+    "acceptance_criteria": "线条安装平直牢固，收口整洁无缝隙",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "low",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 5
+  },
+  {
+    "id": "T-S08-006",
+    "stage_template_id": "S08",
+    "name": "木工验收",
+    "execution_content": "业主与施工方共同验收木工工程，检查尺寸、平整度、稳固性、接缝处理",
+    "acceptance_criteria": "尺寸/平整度/稳固性/接缝全部达标，验收报告经业主签字",
+    "prerequisites": [
+      "T-S08-001"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 6
+  },
+  {
+    "id": "T-S09-001",
+    "stage_template_id": "S09",
+    "name": "基层处理",
+    "execution_content": "清理墙面，修补钉眼、接缝，处理石膏板接缝",
+    "acceptance_criteria": "墙面清洁无浮灰，钉眼接缝已修补",
+    "prerequisites": [
+      "T-S07-006",
+      "T-S08-006"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S09-002",
+    "stage_template_id": "S09",
+    "name": "石膏找平",
+    "execution_content": "石膏板接缝处理，阴阳角找直，局部石膏找平",
+    "acceptance_criteria": "阴阳角平直，接缝处平整无台阶",
+    "prerequisites": [
+      "T-S09-001"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S09-003",
+    "stage_template_id": "S09",
+    "name": "腻子施工",
+    "execution_content": "两至三遍腻子批刮，打磨平整，侧光检查无波浪纹",
+    "acceptance_criteria": "腻子平整度无明显波浪纹无大面积阴影，阴阳角方正偏差≤2mm",
+    "prerequisites": [
+      "T-S09-002"
+    ],
+    "checklist_template_ids": [
+      "C-S09-003-01",
+      "C-S09-003-02"
+    ],
+    "knowledge_ids": [
+      "KN-0090",
+      "KN-0091"
+    ],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S09-004",
+    "stage_template_id": "S09",
+    "name": "底漆涂刷",
+    "execution_content": "涂刷抗碱底漆一遍，确保覆盖均匀",
+    "acceptance_criteria": "底漆涂刷均匀无漏刷",
+    "prerequisites": [
+      "T-S09-003"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "low",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 4
+  },
+  {
+    "id": "T-S09-005",
+    "stage_template_id": "S09",
+    "name": "面漆涂刷",
+    "execution_content": "面漆两遍涂刷，检查色差和刷痕，全墙检查有无裂纹",
+    "acceptance_criteria": "色泽均匀无明显色差，无流挂无明显刷痕，无裂纹",
+    "prerequisites": [
+      "T-S09-004"
+    ],
+    "checklist_template_ids": [
+      "C-S09-005-01",
+      "C-S09-005-02",
+      "C-S09-005-03"
+    ],
+    "knowledge_ids": [
+      "KN-0092",
+      "KN-0093",
+      "KN-0094"
+    ],
+    "risk_level": "low",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 5
+  },
+  {
+    "id": "T-S09-006",
+    "stage_template_id": "S09",
+    "name": "油漆验收",
+    "execution_content": "业主与施工方共同验收油漆工程，侧光检查平整度、目视检查色差和裂纹",
+    "acceptance_criteria": "平整度/色差/刷痕/裂纹全部达标，验收报告经业主签字",
+    "prerequisites": [
+      "T-S09-005"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": true,
+    "sort_order": 6
+  },
+  {
+    "id": "T-S10-001",
+    "stage_template_id": "S10",
+    "name": "开关插座安装",
+    "execution_content": "安装开关插座面板，逐个通电测试，相位仪检测接线极性",
+    "acceptance_criteria": "全部通电接线正确，左零右火上地极性正确",
+    "prerequisites": [
+      "T-S09-006"
+    ],
+    "checklist_template_ids": [
+      "C-S10-001-01",
+      "C-S10-001-02"
+    ],
+    "knowledge_ids": [
+      "KN-0100",
+      "KN-0101"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S10-002",
+    "stage_template_id": "S10",
+    "name": "灯具安装",
+    "execution_content": "安装吊灯、筒灯、灯带，逐灯开关测试",
+    "acceptance_criteria": "灯具安装稳固无松动，全部亮灯开关对应正确",
+    "prerequisites": [
+      "T-S09-006"
+    ],
+    "checklist_template_ids": [
+      "C-S10-002-01",
+      "C-S10-002-02"
+    ],
+    "knowledge_ids": [
+      "KN-0102",
+      "KN-0103"
+    ],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S10-003",
+    "stage_template_id": "S10",
+    "name": "洁具安装",
+    "execution_content": "安装马桶、花洒、水龙头、洗手盆，逐个放水检查排水和密封",
+    "acceptance_criteria": "马桶安装稳固底座密封，排水通畅无渗漏，花洒出水正常无滴漏",
+    "prerequisites": [
+      "T-S09-006"
+    ],
+    "checklist_template_ids": [
+      "C-S10-003-01",
+      "C-S10-003-02",
+      "C-S10-003-03"
+    ],
+    "knowledge_ids": [
+      "KN-0104",
+      "KN-0105",
+      "KN-0106"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S10-004",
+    "stage_template_id": "S10",
+    "name": "五金安装",
+    "execution_content": "安装门锁、合页、拉手、毛巾架等五金件",
+    "acceptance_criteria": "五金件安装牢固，开合顺畅",
+    "prerequisites": [
+      "T-S09-006"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "low",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 4
+  },
+  {
+    "id": "T-S10-005",
+    "stage_template_id": "S10",
+    "name": "门窗套安装",
+    "execution_content": "安装门窗套、窗帘盒，调整缝隙和垂直度",
+    "acceptance_criteria": "门窗套安装牢固平直，缝隙均匀",
+    "prerequisites": [
+      "T-S09-006"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 5
+  },
+  {
+    "id": "T-S10-006",
+    "stage_template_id": "S10",
+    "name": "橱柜安装",
+    "execution_content": "整体橱柜安装与调试，检查稳固性和门板对齐",
+    "acceptance_criteria": "橱柜安装稳固无晃动，门板缝隙均匀开关顺畅",
+    "prerequisites": [
+      "T-S09-006"
+    ],
+    "checklist_template_ids": [
+      "C-S10-006-01",
+      "C-S10-006-02"
+    ],
+    "knowledge_ids": [
+      "KN-0107",
+      "KN-0108"
+    ],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 6
+  },
+  {
+    "id": "T-S10-007",
+    "stage_template_id": "S10",
+    "name": "卫浴集成",
+    "execution_content": "安装浴霸、干湿分离隔断等卫浴集成设备",
+    "acceptance_criteria": "浴霸通电正常，隔断安装牢固密封",
+    "prerequisites": [
+      "T-S09-006"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 7
+  },
+  {
+    "id": "T-S10-008",
+    "stage_template_id": "S10",
+    "name": "安装验收",
+    "execution_content": "逐项通电通水测试验收，收集设备保修卡归档",
+    "acceptance_criteria": "所有安装项通电通水测试合格，保修卡已收集，验收报告经业主签字",
+    "prerequisites": [
+      "T-S10-001",
+      "T-S10-002",
+      "T-S10-003",
+      "T-S10-006"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": true,
+    "sort_order": 8
+  },
+  {
+    "id": "T-S11-001",
+    "stage_template_id": "S11",
+    "name": "家具入场",
+    "execution_content": "沙发、床、餐桌、衣柜等家具搬入摆放，测量核对家具与预留空间尺寸",
+    "acceptance_criteria": "家具尺寸匹配预留空间不影响动线",
+    "prerequisites": [
+      "T-S10-008"
+    ],
+    "checklist_template_ids": [
+      "C-S11-001-01"
+    ],
+    "knowledge_ids": [
+      "KN-0110"
+    ],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S11-002",
+    "stage_template_id": "S11",
+    "name": "家电安装",
+    "execution_content": "冰箱、洗衣机、空调、电视等安装调试，核对插座/管口与设备接口，逐台通电测试",
+    "acceptance_criteria": "接口匹配无转接风险，全部家电正常运行",
+    "prerequisites": [
+      "T-S11-001"
+    ],
+    "checklist_template_ids": [
+      "C-S11-002-01",
+      "C-S11-002-02"
+    ],
+    "knowledge_ids": [
+      "KN-0111",
+      "KN-0112"
+    ],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S11-003",
+    "stage_template_id": "S11",
+    "name": "尺寸核对",
+    "execution_content": "全面核对家具与预留空间尺寸，确认进出路线无阻碍",
+    "acceptance_criteria": "所有家具尺寸匹配，进出路线畅通",
+    "prerequisites": [
+      "T-S11-002"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S11-004",
+    "stage_template_id": "S11",
+    "name": "软装搭配",
+    "execution_content": "窗帘、地毯、装饰画等软装布置",
+    "acceptance_criteria": "软装布置完成，整体风格协调",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "low",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 4
+  },
+  {
+    "id": "T-S11-005",
+    "stage_template_id": "S11",
+    "name": "通风启动",
+    "execution_content": "开启通风除味，如需甲醛治理或新风系统则同步启动，委托第三方CMA机构检测甲醛",
+    "acceptance_criteria": "甲醛≤0.08mg/m³（室内空气）",
+    "prerequisites": [
+      "T-S11-003"
+    ],
+    "checklist_template_ids": [
+      "C-S11-005-01"
+    ],
+    "knowledge_ids": [
+      "KN-0113"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 5
+  },
+  {
+    "id": "T-S12-001",
+    "stage_template_id": "S12",
+    "name": "开荒保洁",
+    "execution_content": "全屋深度清洁，去除装修残留，逐间检查窗槽/缝隙/角落",
+    "acceptance_criteria": "无胶痕/灰尘/油漆残留",
+    "prerequisites": [
+      "T-S11-005"
+    ],
+    "checklist_template_ids": [
+      "C-S12-001-01"
+    ],
+    "knowledge_ids": [
+      "KN-0120"
+    ],
+    "risk_level": "low",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S12-002",
+    "stage_template_id": "S12",
+    "name": "甲醛检测",
+    "execution_content": "委托第三方CMA机构检测室内空气质量，审核检测报告",
+    "acceptance_criteria": "甲醛/苯/TVOC全部达标",
+    "prerequisites": [
+      "T-S12-001"
+    ],
+    "checklist_template_ids": [
+      "C-S12-002-01"
+    ],
+    "knowledge_ids": [
+      "KN-0121"
+    ],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": true,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S12-003",
+    "stage_template_id": "S12",
+    "name": "通风换气",
+    "execution_content": "持续通风，活性炭或空气净化辅助，记录通风天数",
+    "acceptance_criteria": "通风换气措施已落实，记录完整",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "high",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S12-004",
+    "stage_template_id": "S12",
+    "name": "入住准备",
+    "execution_content": "办理水电气过户、网络安装，确认生活设施就绪",
+    "acceptance_criteria": "水电气已过户，网络已安装",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "low",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 4
+  },
+  {
+    "id": "T-S12-005",
+    "stage_template_id": "S12",
+    "name": "遗留问题整改",
+    "execution_content": "对照验收记录检查未闭环问题，登记并报修跟踪整改",
+    "acceptance_criteria": "全部遗留问题已登记在册，整改跟踪到位",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 5
+  },
+  {
+    "id": "T-S12-006",
+    "stage_template_id": "S12",
+    "name": "入住确认",
+    "execution_content": "对照验收记录检查未闭环项，业主确认入住，装修进入质保期",
+    "acceptance_criteria": "全部问题登记在册，业主签字确认入住，质保期起算",
+    "prerequisites": [
+      "T-S12-002"
+    ],
+    "checklist_template_ids": [
+      "C-S12-006-01"
+    ],
+    "knowledge_ids": [
+      "KN-0122"
+    ],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": true,
+    "sort_order": 6
+  },
+  {
+    "id": "T-S13-001",
+    "stage_template_id": "S13",
+    "name": "质保期内巡查",
+    "execution_content": "定期检查墙面、水电、洁具使用状况，逐项检查发现问题及时报修",
+    "acceptance_criteria": "无新增异常，问题全部记录",
+    "prerequisites": [
+      "T-S12-006"
+    ],
+    "checklist_template_ids": [
+      "C-S13-001-01"
+    ],
+    "knowledge_ids": [
+      "KN-0130"
+    ],
+    "risk_level": "medium",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 1
+  },
+  {
+    "id": "T-S13-002",
+    "stage_template_id": "S13",
+    "name": "问题报修",
+    "execution_content": "发现问题及时报修，跟踪整改闭环，记录维修过程",
+    "acceptance_criteria": "报修问题已记录，整改已闭环",
+    "prerequisites": [
+      "T-S13-001"
+    ],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "medium",
+    "importance": "high",
+    "is_milestone": false,
+    "sort_order": 2
+  },
+  {
+    "id": "T-S13-003",
+    "stage_template_id": "S13",
+    "name": "质保到期评估",
+    "execution_content": "质保期满前全面检查，对照质保条款逐项评估，确定是否续约",
+    "acceptance_criteria": "确认是否续约或自理，评估报告已归档",
+    "prerequisites": [],
+    "checklist_template_ids": [
+      "C-S13-003-01"
+    ],
+    "knowledge_ids": [
+      "KN-0131"
+    ],
+    "risk_level": "medium",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 3
+  },
+  {
+    "id": "T-S13-004",
+    "stage_template_id": "S13",
+    "name": "维护计划",
+    "execution_content": "制定长期维护计划（地暖清洗、防水复查等），建立维护日历",
+    "acceptance_criteria": "维护计划已制定，维护周期和内容明确",
+    "prerequisites": [],
+    "checklist_template_ids": [],
+    "knowledge_ids": [],
+    "risk_level": "low",
+    "importance": "medium",
+    "is_milestone": false,
+    "sort_order": 4
+  }
+]

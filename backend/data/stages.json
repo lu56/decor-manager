@@ -1,0 +1,197 @@
+[
+  {
+    "id": "S01",
+    "name": "收房验房",
+    "description": "确认房屋交付质量，发现并记录开发商遗留问题，为装修设计和施工提供基础条件。",
+    "entry_condition": "开发商通知交房；购房合同及相关证件齐全",
+    "main_outputs": "验房报告（含问题清单与照片）、开发商整改确认书、房屋实测数据表",
+    "common_risks": [
+      {"risk": "空鼓未发现", "level": "high", "desc": "后期墙面大面积脱落"},
+      {"risk": "结构裂缝漏检", "level": "high", "desc": "影响结构安全"},
+      {"risk": "渗漏未检出", "level": "high", "desc": "装修后纠纷，责任不清"},
+      {"risk": "面积误差未追溯", "level": "medium", "desc": "空间规划偏差"}
+    ],
+    "knowledge_types": ["验收"],
+    "sort_order": 1
+  },
+  {
+    "id": "S02",
+    "name": "设计规划",
+    "description": "完成装修设计方案，确定空间布局、风格定位、功能分区，输出可指导施工的完整设计文件。",
+    "entry_condition": "S01验房完成，房屋问题已登记；确定装修预算范围",
+    "main_outputs": "完整施工图纸集、装修预算书、设计方案确认书",
+    "common_risks": [
+      {"risk": "需求遗漏", "level": "high", "desc": "入住后功能不满足"},
+      {"risk": "尺寸不准", "level": "high", "desc": "家具家电放不下"},
+      {"risk": "动线不合理", "level": "medium", "desc": "日常使用不便"},
+      {"risk": "预算虚低", "level": "high", "desc": "施工中途超支"}
+    ],
+    "knowledge_types": ["施工", "选购"],
+    "sort_order": 2
+  },
+  {
+    "id": "S03",
+    "name": "装修准备",
+    "description": "完成开工前的全部准备工作，确保施工能按计划启动。",
+    "entry_condition": "S02设计方案确认；物业装修许可办理",
+    "main_outputs": "装修施工合同、主材采购清单与下单时间表、施工进度计划表、现场交底确认单",
+    "common_risks": [
+      {"risk": "主材未提前下单", "level": "high", "desc": "施工到节点材料未到，工期延误"},
+      {"risk": "合同约定不明", "level": "high", "desc": "后期扯皮，增项不断"},
+      {"risk": "交底不到位", "level": "medium", "desc": "施工与设计不符"},
+      {"risk": "押金规则不清", "level": "low", "desc": "退还纠纷"}
+    ],
+    "knowledge_types": ["避坑", "选购"],
+    "sort_order": 3
+  },
+  {
+    "id": "S04",
+    "name": "拆改施工",
+    "description": "完成房屋结构改造与非保留项拆除，形成设计要求的空间格局。",
+    "entry_condition": "S03装修准备完成；装修许可证已办理",
+    "main_outputs": "拆改完工的空间格局、拆改验收记录（含结构安全确认）",
+    "common_risks": [
+      {"risk": "误拆承重墙", "level": "high", "desc": "结构安全风险，违法"},
+      {"risk": "拆除范围错误", "level": "high", "desc": "不可逆，需修补"},
+      {"risk": "管线损伤", "level": "high", "desc": "隐藏管线被破坏"},
+      {"risk": "垃圾堆积", "level": "low", "desc": "影响后续施工"}
+    ],
+    "knowledge_types": ["施工", "避坑"],
+    "sort_order": 4
+  },
+  {
+    "id": "S05",
+    "name": "水电施工",
+    "description": "完成水管、电线的管线铺设与安装，为后续施工提供水电路基础。",
+    "entry_condition": "S04拆改施工完成；水电施工图纸确认",
+    "main_outputs": "水电验收报告（含打压测试记录、照片）、水电路竣工图（实际走向，用于后期参考）",
+    "common_risks": [
+      {"risk": "强弱电同管", "level": "high", "desc": "信号干扰"},
+      {"risk": "冷热水管间距不足", "level": "medium", "desc": "热水热量损失"},
+      {"risk": "打压不达标", "level": "high", "desc": "后期漏水"},
+      {"risk": "线径不够", "level": "high", "desc": "用电负荷不足，跳闸"},
+      {"risk": "未留存竣工图", "level": "medium", "desc": "后期打孔伤管线"}
+    ],
+    "knowledge_types": ["验收", "施工", "避坑"],
+    "sort_order": 5
+  },
+  {
+    "id": "S06",
+    "name": "防水施工",
+    "description": "完成卫生间、厨房、阳台等涉水区域的防水工程，确保无渗漏。",
+    "entry_condition": "S05水电施工完成并验收通过；涉水区域基层处理完毕",
+    "main_outputs": "防水验收报告（含闭水试验记录、照片）、防水区域完工确认",
+    "common_risks": [
+      {"risk": "防水高度不足", "level": "high", "desc": "墙面返潮"},
+      {"risk": "闭水时间不够", "level": "high", "desc": "隐患未暴露"},
+      {"risk": "管根渗漏", "level": "high", "desc": "最常见漏水点"},
+      {"risk": "防水层被后续施工破坏", "level": "medium", "desc": "贴砖时划伤"}
+    ],
+    "knowledge_types": ["验收", "施工", "避坑"],
+    "sort_order": 6
+  },
+  {
+    "id": "S07",
+    "name": "泥瓦施工",
+    "description": "完成墙面和地面的瓷砖铺贴、找平、石材安装等泥瓦工程。",
+    "entry_condition": "S06防水施工完成并验收通过；瓷砖/石材到货",
+    "main_outputs": "泥瓦验收报告（含空鼓检测记录、平整度数据）、瓷砖排版确认图",
+    "common_risks": [
+      {"risk": "空鼓率超标", "level": "high", "desc": "后期脱落"},
+      {"risk": "地漏坡度不够", "level": "medium", "desc": "积水"},
+      {"risk": "缝隙不均", "level": "low", "desc": "美观问题"},
+      {"risk": "防水层破坏", "level": "high", "desc": "贴砖时划伤防水层"}
+    ],
+    "knowledge_types": ["验收", "施工", "避坑"],
+    "sort_order": 7
+  },
+  {
+    "id": "S08",
+    "name": "木工施工",
+    "description": "完成吊顶、隔墙、柜体、背景墙等木作工程（注：定制柜体多为工厂预制现场安装，此阶段以现场木作为主）。",
+    "entry_condition": "S07泥瓦施工完成（吊顶可在泥瓦前，视方案而定）；木工施工图纸确认",
+    "main_outputs": "木工验收报告、吊顶完工确认",
+    "common_risks": [
+      {"risk": "龙骨不牢", "level": "high", "desc": "吊顶开裂变形"},
+      {"risk": "防火涂料遗漏", "level": "medium", "desc": "安全隐患"},
+      {"risk": "尺寸偏差", "level": "medium", "desc": "与定制柜体不匹配"},
+      {"risk": "留缝不足", "level": "low", "desc": "热胀冷缩开裂"}
+    ],
+    "knowledge_types": ["验收", "施工"],
+    "sort_order": 8
+  },
+  {
+    "id": "S09",
+    "name": "油漆施工",
+    "description": "完成墙面、顶面的腻子批刮与乳胶漆涂刷（或壁纸/壁布施工），形成最终饰面。",
+    "entry_condition": "S08木工施工完成；墙面基层干燥",
+    "main_outputs": "油漆验收报告、墙面饰面完工确认",
+    "common_risks": [
+      {"risk": "基层潮湿", "level": "high", "desc": "涂层起泡脱落"},
+      {"risk": "腻子层过厚", "level": "medium", "desc": "开裂"},
+      {"risk": "色差", "level": "low", "desc": "影响美观"},
+      {"risk": "通风过度", "level": "medium", "desc": "漆面开裂"}
+    ],
+    "knowledge_types": ["验收", "施工", "避坑"],
+    "sort_order": 9
+  },
+  {
+    "id": "S10",
+    "name": "安装阶段",
+    "description": "完成开关插座、灯具、洁具、五金、门窗套、橱柜、卫浴等安装工程。",
+    "entry_condition": "S09油漆施工完成；各安装材料/设备到货",
+    "main_outputs": "安装验收报告（逐项检查清单）、设备保修卡收集归档",
+    "common_risks": [
+      {"risk": "安装顺序错", "level": "medium", "desc": "后装项划伤前装项"},
+      {"risk": "接口不匹配", "level": "high", "desc": "预留孔位/管口与设备不符"},
+      {"risk": "通电/通水未测", "level": "high", "desc": "隐患未暴露"},
+      {"risk": "保修卡遗失", "level": "low", "desc": "售后困难"}
+    ],
+    "knowledge_types": ["验收", "施工", "选购"],
+    "sort_order": 10
+  },
+  {
+    "id": "S11",
+    "name": "家具家电",
+    "description": "完成家具入场、家电安装调试，房屋具备基本居住条件。",
+    "entry_condition": "S10安装阶段完成并验收；家具家电下单到货",
+    "main_outputs": "家具家电清单（含型号、保修信息）、软装布置完成",
+    "common_risks": [
+      {"risk": "家具尺寸不符", "level": "high", "desc": "放不下或挡门挡窗"},
+      {"risk": "进户困难", "level": "medium", "desc": "电梯/楼道搬运困难"},
+      {"risk": "甲醛超标", "level": "high", "desc": "健康风险"},
+      {"risk": "家电接口不匹配", "level": "medium", "desc": "插座/管口与设备不符"}
+    ],
+    "knowledge_types": ["选购", "避坑"],
+    "sort_order": 11
+  },
+  {
+    "id": "S12",
+    "name": "开荒入住",
+    "description": "完成装修后首次深度清洁，经检测达标后正式入住。",
+    "entry_condition": "S11家具家电到位；安装施工基本结束",
+    "main_outputs": "保洁验收记录、室内空气检测报告、入住确认书（质保期起算依据）",
+    "common_risks": [
+      {"risk": "甲醛未达标入住", "level": "high", "desc": "健康风险"},
+      {"risk": "清洁不到位", "level": "low", "desc": "残留污渍"},
+      {"risk": "质保期问题遗漏", "level": "medium", "desc": "超期无法报修"},
+      {"risk": "水电气过户遗漏", "level": "low", "desc": "使用不便"}
+    ],
+    "knowledge_types": ["验收", "避坑"],
+    "sort_order": 12
+  },
+  {
+    "id": "S13",
+    "name": "售后维护",
+    "description": "在装修质保期内跟踪问题闭环，维护房屋良好状态。",
+    "entry_condition": "S12入住完成",
+    "main_outputs": "质保期问题台账、房屋维护计划",
+    "common_risks": [
+      {"risk": "问题超质保期", "level": "medium", "desc": "自费维修"},
+      {"risk": "隐蔽问题未发现", "level": "medium", "desc": "长期隐患"},
+      {"risk": "维护缺失", "level": "low", "desc": "设备寿命缩短"}
+    ],
+    "knowledge_types": ["避坑"],
+    "sort_order": 13
+  }
+]

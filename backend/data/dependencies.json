@@ -1,0 +1,68 @@
+[
+  {
+    "from_stage_id": "S01",
+    "to_stage_id": "S02",
+    "dependency_type": "strong",
+    "description": "验房问题影响设计决策"
+  },
+  {
+    "from_stage_id": "S02",
+    "to_stage_id": "S03",
+    "dependency_type": "strong",
+    "description": "方案确认后才能准备施工"
+  },
+  {
+    "from_stage_id": "S03",
+    "to_stage_id": "S04",
+    "dependency_type": "strong",
+    "description": "准备完成才能拆改施工"
+  },
+  {
+    "from_stage_id": "S04",
+    "to_stage_id": "S05",
+    "dependency_type": "strong",
+    "description": "拆改完成后才能水电施工"
+  },
+  {
+    "from_stage_id": "S05",
+    "to_stage_id": "S06",
+    "dependency_type": "inspection",
+    "description": "水电验收通过后才能防水（返工破坏防水层）"
+  },
+  {
+    "from_stage_id": "S06",
+    "to_stage_id": "S07",
+    "dependency_type": "inspection",
+    "description": "防水验收通过后才能泥瓦（未做防水不可贴砖）"
+  },
+  {
+    "from_stage_id": "S07",
+    "to_stage_id": "S08",
+    "dependency_type": "weak",
+    "description": "泥瓦完成后木工（吊顶可并行，其他木工不可）"
+  },
+  {
+    "from_stage_id": "S08",
+    "to_stage_id": "S09",
+    "dependency_type": "inspection",
+    "description": "木工验收后才能油漆（接缝需在油漆前完成）"
+  },
+  {
+    "from_stage_id": "S09",
+    "to_stage_id": "S10",
+    "dependency_type": "inspection",
+    "description": "油漆验收后才能安装（油漆未干安装易损墙面）"
+  },
+  {
+    "from_stage_id": "S10",
+    "to_stage_id": "S11",
+    "dependency_type": "inspection",
+    "description": "安装验收后才能家具入场（安装未完家具易损）"
+  },
+  {
+    "from_stage_id": "S11",
+    "to_stage_id": "S12",
+    "dependency_type": "strong",
+    "description": "家具到位后才能开荒入住"
+  }
+]

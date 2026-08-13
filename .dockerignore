@@ -1,0 +1,40 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.Python
+
+# 环境变量文件（含真实凭据，禁止进镜像）
+.env
+backend/.env
+*.env
+
+# Docker 自身文件
+Dockerfile
+docker-compose.yml
+docker-compose.*.yml
+.dockerignore
+
+# 版本控制
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 文档与报告（非运行时必需）
+07_应用开发/
+08_个人装修记录/
+09_业务场景验证/
+10_归档历史/
+*.md
+
+# 临时文件
+.temp/
+tmp/
+*.tmp

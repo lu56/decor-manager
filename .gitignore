@@ -1,0 +1,26 @@
+# 敏感文件
+.env
+backend/.env
+*.env
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.Python
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 临时文件
+.temp/
+tmp/
+*.tmp
+*.log

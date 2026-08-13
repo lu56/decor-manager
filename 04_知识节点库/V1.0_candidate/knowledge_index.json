@@ -1,0 +1,8038 @@
+{
+  "version": "V1.0 Candidate",
+  "generatedAt": "2026-08-07T09:16:15.370Z",
+  "totalNodes": 1004,
+  "index": [
+    {
+      "id": "KN-0001",
+      "title": "收房必须核验\"三书一证一表\"",
+      "stage": "毛坯房收房",
+      "category": "1.1.1 收房通知与文件核验",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0002",
+      "title": "竣工验收备案表的核心地位与核验要点",
+      "stage": "毛坯房收房",
+      "category": "1.1.1 收房通知与文件核验",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0003",
+      "title": "\"先验房后收房\"制度与业主查验权",
+      "stage": "毛坯房收房",
+      "category": "1.1.1 收房通知与文件核验",
+      "riskLevel": "高",
+      "credibility": "A-B"
+    },
+    {
+      "id": "KN-0004",
+      "title": "住宅质量保证书核验要点",
+      "stage": "毛坯房收房",
+      "category": "1.1.1 收房通知与文件核验",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0005",
+      "title": "房屋质量纠纷诉讼时效与维权时间窗口",
+      "stage": "毛坯房收房",
+      "category": "1.1.1 收房通知与文件核验",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0006",
+      "title": "分户验收制度与一户一档电子档案",
+      "stage": "毛坯房收房",
+      "category": "1.1.1 收房通知与文件核验",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0007",
+      "title": "验房问题分级应对策略",
+      "stage": "毛坯房收房",
+      "category": "1.1.1 收房通知与文件核验",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0008",
+      "title": "样板房一致性要求与交付标准",
+      "stage": "毛坯房收房",
+      "category": "1.1.1 收房通知与文件核验",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0009",
+      "title": "面积误差3%以内的据实结算规则",
+      "stage": "毛坯房收房",
+      "category": "1.1.2 费用结算与物业对接",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0010",
+      "title": "面积误差超3%的退房与双倍返还权利",
+      "stage": "毛坯房收房",
+      "category": "1.1.2 费用结算与物业对接",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0011",
+      "title": "开发商\"规划变更\"免责抗辩的破解",
+      "stage": "毛坯房收房",
+      "category": "1.1.2 费用结算与物业对接",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0012",
+      "title": "收房期间物业费承担规则",
+      "stage": "毛坯房收房",
+      "category": "1.1.2 费用结算与物业对接",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0013",
+      "title": "商品房建筑面积计算规范与计容面积",
+      "stage": "毛坯房收房",
+      "category": "1.1.2 费用结算与物业对接",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0014",
+      "title": "延期交房违约责任与违约金主张",
+      "stage": "毛坯房收房",
+      "category": "1.1.2 费用结算与物业对接",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0019",
+      "title": "收房交接单签字注意事项",
+      "stage": "毛坯房收房",
+      "category": "1.1.3 钥匙交接与物品清单",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0020",
+      "title": "延期交房的书面催告与证据保全",
+      "stage": "毛坯房收房",
+      "category": "1.1.4 延期交房处理",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0021",
+      "title": "延期交房退房条件的触发与行使",
+      "stage": "毛坯房收房",
+      "category": "1.1.4 延期交房处理",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0022",
+      "title": "开发商\"不可抗力\"延期抗辩的审查",
+      "stage": "毛坯房收房",
+      "category": "1.1.4 延期交房处理",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0023",
+      "title": "延期交房期间的租房费用索赔",
+      "stage": "毛坯房收房",
+      "category": "1.1.4 延期交房处理",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0025",
+      "title": "延期交房维权证据清单",
+      "stage": "毛坯房收房",
+      "category": "1.1.4 延期交房处理",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0026",
+      "title": "毛坯房墙面空鼓检测与判定标准",
+      "stage": "毛坯房收房",
+      "category": "1.2.1 墙面地面顶面检查",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0027",
+      "title": "墙面抹灰层空鼓的原因与危害",
+      "stage": "毛坯房收房",
+      "category": "1.2.1 墙面地面顶面检查",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0028",
+      "title": "毛坯房地面起砂与平整度检查",
+      "stage": "毛坯房收房",
+      "category": "1.2.1 墙面地面顶面检查",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0029",
+      "title": "顶面渗水痕迹检查与外漏淋水试验",
+      "stage": "毛坯房收房",
+      "category": "1.2.1 墙面地面顶面检查",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0030",
+      "title": "承重墙裂缝识别与退房判定",
+      "stage": "毛坯房收房",
+      "category": "1.2.1 墙面地面顶面检查",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0031",
+      "title": "非承重墙表面裂缝与抹灰层裂缝",
+      "stage": "毛坯房收房",
+      "category": "1.2.1 墙面地面顶面检查",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0034",
+      "title": "毛坯房墙面平整度检测方法",
+      "stage": "毛坯房收房",
+      "category": "1.2.1 墙面地面顶面检查",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0036",
+      "title": "毛坯房墙面强度与起砂检测",
+      "stage": "毛坯房收房",
+      "category": "1.2.1 墙面地面顶面检查",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0049",
+      "title": "门窗验房问题记录与整改单填写",
+      "stage": "毛坯房收房",
+      "category": "1.2.2 门窗质量检查",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0050",
+      "title": "门窗验收的国家标准依据与底线",
+      "stage": "毛坯房收房",
+      "category": "1.2.2 门窗质量检查",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0051",
+      "title": "毛坯房给水管道入户检查",
+      "stage": "毛坯房收房",
+      "category": "1.2.3 水电入户检查",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0052",
+      "title": "毛坯房排水管道检查",
+      "stage": "毛坯房收房",
+      "category": "1.2.3 水电入户检查",
+      "riskLevel": "高",
+      "credibility": "A-B"
+    },
+    {
+      "id": "KN-0053",
+      "title": "配电箱与空开配置检查",
+      "stage": "毛坯房收房",
+      "category": "1.2.3 水电入户检查",
+      "riskLevel": "高",
+      "credibility": "A-B"
+    },
+    {
+      "id": "KN-0060",
+      "title": "水电入户问题汇总与整改优先级",
+      "stage": "毛坯房收房",
+      "category": "1.2.3 水电入户检查",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0061",
+      "title": "激光测距仪复核房间净尺寸",
+      "stage": "毛坯房收房",
+      "category": "1.2.4 户型尺寸复核",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0062",
+      "title": "套内面积与建筑面积的换算",
+      "stage": "毛坯房收房",
+      "category": "1.2.4 户型尺寸复核",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0065",
+      "title": "阳台与飘窗面积复核",
+      "stage": "毛坯房收房",
+      "category": "1.2.4 户型尺寸复核",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0069",
+      "title": "空鼓锤使用方法与检测技巧",
+      "stage": "毛坯房收房",
+      "category": "1.2.5 空鼓裂缝检查",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0070",
+      "title": "空鼓面积判定标准与各地口径",
+      "stage": "毛坯房收房",
+      "category": "1.2.5 空鼓裂缝检查",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0071",
+      "title": "结构裂缝与抹灰层裂缝的区别",
+      "stage": "毛坯房收房",
+      "category": "1.2.5 空鼓裂缝检查",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0073",
+      "title": "太原瓷砖空鼓统计与预防启示",
+      "stage": "毛坯房收房",
+      "category": "1.2.5 空鼓裂缝检查",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0074",
+      "title": "外墙渗水检查与淋水试验",
+      "stage": "毛坯房收房",
+      "category": "1.2.6 外墙与公共区域检查",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0078",
+      "title": "外墙裂缝与渗水维权要点",
+      "stage": "毛坯房收房",
+      "category": "1.2.6 外墙与公共区域检查",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0079",
+      "title": "验房报告模板与填写规范",
+      "stage": "毛坯房收房",
+      "category": "1.3.1 缺陷记录与整改单",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0080",
+      "title": "整改单签收流程与法律效力",
+      "stage": "毛坯房收房",
+      "category": "1.3.1 缺陷记录与整改单",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0083",
+      "title": "验房照片拍摄规范与存档",
+      "stage": "毛坯房收房",
+      "category": "1.3.1 缺陷记录与整改单",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0084",
+      "title": "整改完成后的复验流程",
+      "stage": "毛坯房收房",
+      "category": "1.3.1 缺陷记录与整改单",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0091",
+      "title": "维修台账与进度跟踪表",
+      "stage": "毛坯房收房",
+      "category": "1.3.2 开发商维修跟进",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0093",
+      "title": "房屋质量鉴定机构与费用",
+      "stage": "毛坯房收房",
+      "category": "1.3.3 维权与索赔",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0094",
+      "title": "质量问题诉讼流程与成本评估",
+      "stage": "毛坯房收房",
+      "category": "1.3.3 维权与索赔",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0098",
+      "title": "第三方验房机构选择标准",
+      "stage": "毛坯房收房",
+      "category": "1.3.4 第三方验房服务",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0099",
+      "title": "验房费用参考与收费方式",
+      "stage": "毛坯房收房",
+      "category": "1.3.4 第三方验房服务",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0100",
+      "title": "验房报告的法律效力与使用方式",
+      "stage": "毛坯房收房",
+      "category": "1.3.4 第三方验房服务",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0101",
+      "title": "空鼓锤选购与使用方法",
+      "stage": "毛坯房收房",
+      "category": "1.4.1 验房工具清单",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0102",
+      "title": "激光测距仪选购与使用方法",
+      "stage": "毛坯房收房",
+      "category": "1.4.1 验房工具清单",
+      "riskLevel": "中",
+      "credibility": "A-B"
+    },
+    {
+      "id": "KN-0103",
+      "title": "相位仪（插座检测器）选购与使用方法",
+      "stage": "毛坯房收房",
+      "category": "1.4.1 验房工具清单",
+      "riskLevel": "高",
+      "credibility": "A-B"
+    },
+    {
+      "id": "KN-0104",
+      "title": "水准仪与水平尺选购与使用方法",
+      "stage": "毛坯房收房",
+      "category": "1.4.1 验房工具清单",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0105",
+      "title": "内窥镜与热成像仪在验房中的应用",
+      "stage": "毛坯房收房",
+      "category": "1.4.1 验房工具清单",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0106",
+      "title": "验房辅助工具清单与DIY替代方案",
+      "stage": "毛坯房收房",
+      "category": "1.4.1 验房工具清单",
+      "riskLevel": "低",
+      "credibility": "B-C"
+    },
+    {
+      "id": "KN-0107",
+      "title": "验房流程总览与时间规划",
+      "stage": "毛坯房收房",
+      "category": "1.4.2 验房标准化流程",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0108",
+      "title": "验房分区域清单与检查要点",
+      "stage": "毛坯房收房",
+      "category": "1.4.2 验房标准化流程",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0109",
+      "title": "验房问题分类与记录方法",
+      "stage": "毛坯房收房",
+      "category": "1.4.2 验房标准化流程",
+      "riskLevel": "高",
+      "credibility": "B-C"
+    },
+    {
+      "id": "KN-0110",
+      "title": "验房拍照录像规范与证据保全",
+      "stage": "毛坯房收房",
+      "category": "1.4.2 验房标准化流程",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0111",
+      "title": "毛坯房验房与精装房验房区别",
+      "stage": "毛坯房收房",
+      "category": "1.4.2 验房标准化流程",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0112",
+      "title": "验房问题整改单填写与签收规范",
+      "stage": "毛坯房收房",
+      "category": "1.4.2 验房标准化流程",
+      "riskLevel": "高",
+      "credibility": "B-C"
+    },
+    {
+      "id": "KN-0113",
+      "title": "先验房后收房的操作要点",
+      "stage": "毛坯房收房",
+      "category": "1.4.2 验房标准化流程",
+      "riskLevel": "高",
+      "credibility": "A-B"
+    },
+    {
+      "id": "KN-0114",
+      "title": "墙体内部空洞预判方法",
+      "stage": "毛坯房收房",
+      "category": "1.4.3 隐蔽问题预判",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0115",
+      "title": "预埋管线位置确认与缺失预判",
+      "stage": "毛坯房收房",
+      "category": "1.4.3 隐蔽问题预判",
+      "riskLevel": "高",
+      "credibility": "A-B"
+    },
+    {
+      "id": "KN-0116",
+      "title": "防水层质量评估与闭水试验确认",
+      "stage": "毛坯房收房",
+      "category": "1.4.3 隐蔽问题预判",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0117",
+      "title": "楼板厚度与隔音性能预判",
+      "stage": "毛坯房收房",
+      "category": "1.4.3 隐蔽问题预判",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0118",
+      "title": "保温层质量与节能性能预判",
+      "stage": "毛坯房收房",
+      "category": "1.4.3 隐蔽问题预判",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0119",
+      "title": "空调孔位与燃气管位隐蔽问题排查",
+      "stage": "毛坯房收房",
+      "category": "1.4.3 隐蔽问题预判",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0120",
+      "title": "房屋结构安全隐患识别",
+      "stage": "毛坯房收房",
+      "category": "1.4.3 隐蔽问题预判",
+      "riskLevel": "高",
+      "credibility": "A-B"
+    },
+    {
+      "id": "KN-0121",
+      "title": "户型采光面分析与评估",
+      "stage": "装修设计",
+      "category": "2.1.1 户型优缺点分析",
+      "riskLevel": "中",
+      "credibility": "B-C"
+    },
+    {
+      "id": "KN-0122",
+      "title": "户型通风路径分析与南北通透判定",
+      "stage": "装修设计",
+      "category": "2.1.1 户型优缺点分析",
+      "riskLevel": "中",
+      "credibility": "B-C"
+    },
+    {
+      "id": "KN-0123",
+      "title": "动静分区评估与优化方案",
+      "stage": "装修设计",
+      "category": "2.1.1 户型优缺点分析",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0124",
+      "title": "公私分离与入户隐私设计",
+      "stage": "装修设计",
+      "category": "2.1.1 户型优缺点分析",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0125",
+      "title": "过道空间利用与浪费面积优化",
+      "stage": "装修设计",
+      "category": "2.1.1 户型优缺点分析",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0126",
+      "title": "边户与中间户选择决策分析",
+      "stage": "装修设计",
+      "category": "2.1.1 户型优缺点分析",
+      "riskLevel": "低",
+      "credibility": "C-D"
+    },
+    {
+      "id": "KN-0127",
+      "title": "小户型空间放大设计策略",
+      "stage": "装修设计",
+      "category": "2.1.1 户型优缺点分析",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0128",
+      "title": "户型硬伤识别与改造优先级",
+      "stage": "装修设计",
+      "category": "2.1.1 户型优缺点分析",
+      "riskLevel": "中",
+      "credibility": "B-C"
+    },
+    {
+      "id": "KN-0129",
+      "title": "功能分区原则与空间定位",
+      "stage": "装修设计",
+      "category": "2.1.2 空间功能分区",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0130",
+      "title": "厨房布局与功能区划分",
+      "stage": "装修设计",
+      "category": "2.1.2 空间功能分区",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0131",
+      "title": "卫生间三分离与四分离设计",
+      "stage": "装修设计",
+      "category": "2.1.2 空间功能分区",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0132",
+      "title": "客餐厅一体化与分区设计",
+      "stage": "装修设计",
+      "category": "2.1.2 空间功能分区",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0133",
+      "title": "书房多功能空间设计",
+      "stage": "装修设计",
+      "category": "2.1.2 空间功能分区",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0134",
+      "title": "阳台功能定位与改造方案",
+      "stage": "装修设计",
+      "category": "2.1.2 空间功能分区",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0135",
+      "title": "不同家庭结构的分区方案",
+      "stage": "装修设计",
+      "category": "2.1.2 空间功能分区",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0136",
+      "title": "入户动线设计与优化",
+      "stage": "装修设计",
+      "category": "2.1.3 动线设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0137",
+      "title": "家务动线设计与优化",
+      "stage": "装修设计",
+      "category": "2.1.3 动线设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0138",
+      "title": "居住私密动线设计",
+      "stage": "装修设计",
+      "category": "2.1.3 动线设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0139",
+      "title": "三条核心动线交叉问题与解决方案",
+      "stage": "装修设计",
+      "category": "2.1.3 动线设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0140",
+      "title": "访客动线与待客空间设计",
+      "stage": "装修设计",
+      "category": "2.1.3 动线设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0141",
+      "title": "动线优化实测方法与验证技巧",
+      "stage": "装修设计",
+      "category": "2.1.3 动线设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0142",
+      "title": "暗间采光改善方案",
+      "stage": "装修设计",
+      "category": "2.1.4 采光与通风优化",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0143",
+      "title": "透光隔断材料对比与选型",
+      "stage": "装修设计",
+      "category": "2.1.4 采光与通风优化",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0144",
+      "title": "室内通风路径设计与优化",
+      "stage": "装修设计",
+      "category": "2.1.4 采光与通风优化",
+      "riskLevel": "低",
+      "credibility": "B-C"
+    },
+    {
+      "id": "KN-0145",
+      "title": "暗卫综合改善方案",
+      "stage": "装修设计",
+      "category": "2.1.4 采光与通风优化",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0146",
+      "title": "隔断高度对采光通风的影响",
+      "stage": "装修设计",
+      "category": "2.1.4 采光与通风优化",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0147",
+      "title": "承重墙识别方法实操指南",
+      "stage": "装修设计",
+      "category": "2.1.5 结构改造可行性",
+      "riskLevel": "高",
+      "credibility": "A-B"
+    },
+    {
+      "id": "KN-0148",
+      "title": "承重墙拆改法律后果与处罚案例",
+      "stage": "装修设计",
+      "category": "2.1.5 结构改造可行性",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0149",
+      "title": "配重墙与阳台垛子拆改可行性",
+      "stage": "装修设计",
+      "category": "2.1.5 结构改造可行性",
+      "riskLevel": "高",
+      "credibility": "A-B"
+    },
+    {
+      "id": "KN-0150",
+      "title": "拆墙后结构加固方案与合规流程",
+      "stage": "装修设计",
+      "category": "2.1.5 结构改造可行性",
+      "riskLevel": "高",
+      "credibility": "A-B"
+    },
+    {
+      "id": "KN-0151",
+      "title": "现代简约风格设计要素与落地要点",
+      "stage": "装修设计",
+      "category": "2.2.1 主流装修风格解析",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0152",
+      "title": "北欧风格设计要素与落地要点",
+      "stage": "装修设计",
+      "category": "2.2.1 主流装修风格解析",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0153",
+      "title": "日式原木风格设计要素与落地要点",
+      "stage": "装修设计",
+      "category": "2.2.1 主流装修风格解析",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0154",
+      "title": "新中式风格设计要素与落地要点",
+      "stage": "装修设计",
+      "category": "2.2.1 主流装修风格解析",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0155",
+      "title": "轻奢风格设计要素与落地要点",
+      "stage": "装修设计",
+      "category": "2.2.1 主流装修风格解析",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0156",
+      "title": "法式风格设计要素与落地要点",
+      "stage": "装修设计",
+      "category": "2.2.1 主流装修风格解析",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0157",
+      "title": "侘寂风与工业风设计要素对比",
+      "stage": "装修设计",
+      "category": "2.2.1 主流装修风格解析",
+      "riskLevel": "低",
+      "credibility": "B-C"
+    },
+    {
+      "id": "KN-0158",
+      "title": "风格混搭原则与成功案例",
+      "stage": "装修设计",
+      "category": "2.2.1 主流装修风格解析",
+      "riskLevel": "低",
+      "credibility": "C-D"
+    },
+    {
+      "id": "KN-0159",
+      "title": "60-30-10色彩黄金法则",
+      "stage": "装修设计",
+      "category": "2.2.2 色彩搭配体系",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0160",
+      "title": "冷暖色调与空间效果",
+      "stage": "装修设计",
+      "category": "2.2.2 色彩搭配体系",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0161",
+      "title": "乳胶漆选色避坑指南",
+      "stage": "装修设计",
+      "category": "2.2.2 色彩搭配体系",
+      "riskLevel": "低",
+      "credibility": "C-D"
+    },
+    {
+      "id": "KN-0162",
+      "title": "柜门与墙面色差协调方法",
+      "stage": "装修设计",
+      "category": "2.2.2 色彩搭配体系",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0163",
+      "title": "各风格经典配色方案速查",
+      "stage": "装修设计",
+      "category": "2.2.2 色彩搭配体系",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0164",
+      "title": "深色系空间配色与风险控制",
+      "stage": "装修设计",
+      "category": "2.2.2 色彩搭配体系",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0165",
+      "title": "木石金属三大材质混搭逻辑",
+      "stage": "装修设计",
+      "category": "2.2.3 材质搭配原则",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0166",
+      "title": "哑光与高光材质搭配规则",
+      "stage": "装修设计",
+      "category": "2.2.3 材质搭配原则",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0167",
+      "title": "原木色系搭配与木纹统一",
+      "stage": "装修设计",
+      "category": "2.2.3 材质搭配原则",
+      "riskLevel": "低",
+      "credibility": "C-D"
+    },
+    {
+      "id": "KN-0168",
+      "title": "高质感材质清单与廉价材质识别",
+      "stage": "装修设计",
+      "category": "2.2.3 材质搭配原则",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0169",
+      "title": "材质搭配失败案例反析",
+      "stage": "装修设计",
+      "category": "2.2.3 材质搭配原则",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0170",
+      "title": "轻硬装重软装原则与实操",
+      "stage": "装修设计",
+      "category": "2.2.4 软硬装比例与过渡",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0171",
+      "title": "不同空间的软硬装比例差异",
+      "stage": "装修设计",
+      "category": "2.2.4 软硬装比例与过渡",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0172",
+      "title": "软硬装视觉过渡设计方法",
+      "stage": "装修设计",
+      "category": "2.2.4 软硬装比例与过渡",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0173",
+      "title": "住宅人体工学标准尺寸表",
+      "stage": "装修设计",
+      "category": "2.2.5 空间比例与人体工学",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0174",
+      "title": "不同身高人群的定制尺寸计算",
+      "stage": "装修设计",
+      "category": "2.2.5 空间比例与人体工学",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0175",
+      "title": "家具尺寸与空间关系验证",
+      "stage": "装修设计",
+      "category": "2.2.5 空间比例与人体工学",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0176",
+      "title": "收纳四原则与占比计算",
+      "stage": "装修设计",
+      "category": "2.3.1 全屋收纳规划",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0177",
+      "title": "收纳分区设计与各房间收纳配置",
+      "stage": "装修设计",
+      "category": "2.3.1 全屋收纳规划",
+      "riskLevel": "中",
+      "credibility": "B-C"
+    },
+    {
+      "id": "KN-0178",
+      "title": "收纳容量与家庭人口关系",
+      "stage": "装修设计",
+      "category": "2.3.1 全屋收纳规划",
+      "riskLevel": "中",
+      "credibility": "B-D"
+    },
+    {
+      "id": "KN-0179",
+      "title": "被忽略的家务空间规划",
+      "stage": "装修设计",
+      "category": "2.3.1 全屋收纳规划",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0180",
+      "title": "收纳与动线的关系设计",
+      "stage": "装修设计",
+      "category": "2.3.1 全屋收纳规划",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0181",
+      "title": "柜体做满墙的利弊与设计要点",
+      "stage": "装修设计",
+      "category": "2.3.1 全屋收纳规划",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0182",
+      "title": "玄关柜功能模块设计",
+      "stage": "装修设计",
+      "category": "2.3.2 玄关收纳",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0183",
+      "title": "鞋柜深度与隔板间距设计标准",
+      "stage": "装修设计",
+      "category": "2.3.2 玄关收纳",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0184",
+      "title": "无玄关户型的入户收纳方案",
+      "stage": "装修设计",
+      "category": "2.3.2 玄关收纳",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0185",
+      "title": "玄关灯光与电源预留",
+      "stage": "装修设计",
+      "category": "2.3.2 玄关收纳",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0186",
+      "title": "橱柜地柜吊柜标准尺寸与人体工学",
+      "stage": "装修设计",
+      "category": "2.3.3 厨房收纳",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0187",
+      "title": "厨房收纳分区与动线设计",
+      "stage": "装修设计",
+      "category": "2.3.3 厨房收纳",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0188",
+      "title": "橱柜五金配件选择指南",
+      "stage": "装修设计",
+      "category": "2.3.3 厨房收纳",
+      "riskLevel": "低",
+      "credibility": "B-C"
+    },
+    {
+      "id": "KN-0189",
+      "title": "冰箱零嵌尺寸与橱柜匹配",
+      "stage": "装修设计",
+      "category": "2.3.3 厨房收纳",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0190",
+      "title": "浴室柜与镜柜收纳分区设计",
+      "stage": "装修设计",
+      "category": "2.3.4 卫生间收纳",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0191",
+      "title": "壁龛设计与施工要点",
+      "stage": "装修设计",
+      "category": "2.3.4 卫生间收纳",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0192",
+      "title": "卫生间防潮收纳材质选择",
+      "stage": "装修设计",
+      "category": "2.3.4 卫生间收纳",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0193",
+      "title": "清洁工具收纳方案",
+      "stage": "装修设计",
+      "category": "2.3.4 卫生间收纳",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0194",
+      "title": "衣柜内部格局设计标准",
+      "stage": "装修设计",
+      "category": "2.3.5 卧室与衣柜收纳",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0195",
+      "title": "衣柜深度与开门方式选择",
+      "stage": "装修设计",
+      "category": "2.3.5 卧室与衣柜收纳",
+      "riskLevel": "低",
+      "credibility": "B-D"
+    },
+    {
+      "id": "KN-0196",
+      "title": "不同衣物类型的收纳尺寸要求",
+      "stage": "装修设计",
+      "category": "2.3.5 卧室与衣柜收纳",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0197",
+      "title": "床头收纳与卧室零散收纳",
+      "stage": "装修设计",
+      "category": "2.3.5 卧室与衣柜收纳",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0198",
+      "title": "床下/飘窗/楼梯隐形收纳设计",
+      "stage": "装修设计",
+      "category": "2.3.6 隐形收纳与多功能空间",
+      "riskLevel": "中",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0199",
+      "title": "墙面嵌入式收纳设计",
+      "stage": "装修设计",
+      "category": "2.3.6 隐形收纳与多功能空间",
+      "riskLevel": "中",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0200",
+      "title": "多功能空间切换设计",
+      "stage": "装修设计",
+      "category": "2.3.6 隐形收纳与多功能空间",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0201",
+      "title": "装修预算总览——不同档次单价与合理投入范围",
+      "stage": "装修设计",
+      "category": "2.4.1 装修预算总览与分配",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0202",
+      "title": "装修预算四大构成与比例分配",
+      "stage": "装修设计",
+      "category": "2.4.1 装修预算总览与分配",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0203",
+      "title": "装修备用金原则——20%弹性空间",
+      "stage": "装修设计",
+      "category": "2.4.1 装修预算总览与分配",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0204",
+      "title": "装修预算四步法——从清单到分配",
+      "stage": "装修设计",
+      "category": "2.4.1 装修预算总览与分配",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0205",
+      "title": "硬装与软装预算比例——重基础轻装饰",
+      "stage": "装修设计",
+      "category": "2.4.1 装修预算总览与分配",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0206",
+      "title": "不同城市装修价格差异与本地化调整",
+      "stage": "装修设计",
+      "category": "2.4.1 装修预算总览与分配",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0207",
+      "title": "装修预算超支原因统计分析",
+      "stage": "装修设计",
+      "category": "2.4.1 装修预算总览与分配",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0208",
+      "title": "装修模式对预算的影响——清包/半包/全包",
+      "stage": "装修设计",
+      "category": "2.4.1 装修预算总览与分配",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0209",
+      "title": "水电改造隐性费用——按实结算的超支陷阱",
+      "stage": "装修设计",
+      "category": "2.4.2 隐性费用清单",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0210",
+      "title": "墙面基层处理隐性费用",
+      "stage": "装修设计",
+      "category": "2.4.2 隐性费用清单",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0211",
+      "title": "防水工程隐性费用——高度/遍数加价",
+      "stage": "装修设计",
+      "category": "2.4.2 隐性费用清单",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0212",
+      "title": "垃圾清运与成品保护隐性费用",
+      "stage": "装修设计",
+      "category": "2.4.2 隐性费用清单",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0213",
+      "title": "辅料升级隐性费用——胶/钉/漆的差价",
+      "stage": "装修设计",
+      "category": "2.4.2 隐性费用清单",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0214",
+      "title": "设计变更与返工隐性费用",
+      "stage": "装修设计",
+      "category": "2.4.2 隐性费用清单",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0215",
+      "title": "滨海/高湿地区装修增项——防潮工艺加价",
+      "stage": "装修设计",
+      "category": "2.4.2 隐性费用清单",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0216",
+      "title": "高感知与低感知支出——钱花在刀刃上",
+      "stage": "装修设计",
+      "category": "2.4.3 性价比决策模型",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0217",
+      "title": "五金件——最值得投入的高感知项",
+      "stage": "装修设计",
+      "category": "2.4.3 性价比决策模型",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0218",
+      "title": "品牌溢价与实际品质差异——哪些值得买单",
+      "stage": "装修设计",
+      "category": "2.4.3 性价比决策模型",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0219",
+      "title": "省钱不降级的替代方案库",
+      "stage": "装修设计",
+      "category": "2.4.3 性价比决策模型",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0220",
+      "title": "装修中哪些钱不能省——安全底线清单",
+      "stage": "装修设计",
+      "category": "2.4.3 性价比决策模型",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0221",
+      "title": "装修中可以省钱的环节——弹性支出清单",
+      "stage": "装修设计",
+      "category": "2.4.3 性价比决策模型",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0222",
+      "title": "各品类材料性价比排名参考",
+      "stage": "装修设计",
+      "category": "2.4.3 性价比决策模型",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0223",
+      "title": "报价单核心结构解读——逐项看懂报价",
+      "stage": "装修设计",
+      "category": "2.4.4 报价单解读与审核",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0224",
+      "title": "报价单三大陷阱——低价引流/模糊报价/口头承诺",
+      "stage": "装修设计",
+      "category": "2.4.4 报价单解读与审核",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0225",
+      "title": "报价单项目拆分套路——一个项目拆成多个收费",
+      "stage": "装修设计",
+      "category": "2.4.4 报价单解读与审核",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0226",
+      "title": "材料品牌型号标注规范——防止偷换材料",
+      "stage": "装修设计",
+      "category": "2.4.4 报价单解读与审核",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0227",
+      "title": "\"按实结算\"条款风险——合同埋雷识别",
+      "stage": "装修设计",
+      "category": "2.4.4 报价单解读与审核",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0228",
+      "title": "\"零增项\"套餐的文字游戏识别",
+      "stage": "装修设计",
+      "category": "2.4.4 报价单解读与审核",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0229",
+      "title": "报价单审核30条要点清单",
+      "stage": "装修设计",
+      "category": "2.4.4 报价单解读与审核",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0230",
+      "title": "不同装修模式报价差异对比",
+      "stage": "装修设计",
+      "category": "2.4.4 报价单解读与审核",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0231",
+      "title": "三层灯光体系——告别\"一灯照全屋\"",
+      "stage": "装修设计",
+      "category": "2.5.1 基础照明与环境光",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0232",
+      "title": "基础照明灯具类型选择——筒灯/射灯/灯带/吸顶灯",
+      "stage": "装修设计",
+      "category": "2.5.1 基础照明与环境光",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0233",
+      "title": "各空间照度标准与灯具数量计算",
+      "stage": "装修设计",
+      "category": "2.5.1 基础照明与环境光",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0234",
+      "title": "照明回路设计原则——开关分组与场景控制",
+      "stage": "装修设计",
+      "category": "2.5.1 基础照明与环境光",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0235",
+      "title": "灯具位置与家具布局避让关系",
+      "stage": "装修设计",
+      "category": "2.5.1 基础照明与环境光",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0236",
+      "title": "厨房操作台照明——解决切菜背光问题",
+      "stage": "装修设计",
+      "category": "2.5.2 重点照明与任务光",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0237",
+      "title": "书房/办公区照明——阅读灯与台灯设计",
+      "stage": "装修设计",
+      "category": "2.5.2 重点照明与任务光",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0238",
+      "title": "镜前灯安装标准——高度/色温/显色性",
+      "stage": "装修设计",
+      "category": "2.5.2 重点照明与任务光",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0239",
+      "title": "衣柜/橱柜内部照明设计",
+      "stage": "装修设计",
+      "category": "2.5.2 重点照明与任务光",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0240",
+      "title": "餐厅吊灯设计与安装规范",
+      "stage": "装修设计",
+      "category": "2.5.2 重点照明与任务光",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0241",
+      "title": "灯带安装方式与光效对比——见光不见灯",
+      "stage": "装修设计",
+      "category": "2.5.3 氛围照明与装饰光",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0242",
+      "title": "洗墙灯选型与安装参数",
+      "stage": "装修设计",
+      "category": "2.5.3 氛围照明与装饰光",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0243",
+      "title": "智能灯光场景模式设计",
+      "stage": "装修设计",
+      "category": "2.5.3 氛围照明与装饰光",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0244",
+      "title": "不同装修风格的无主灯适配方案",
+      "stage": "装修设计",
+      "category": "2.5.3 氛围照明与装饰光",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0245",
+      "title": "色温选择指南——各空间色温推荐值",
+      "stage": "装修设计",
+      "category": "2.5.4 色温与显色性",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0246",
+      "title": "显色指数CRI对色彩还原的影响",
+      "stage": "装修设计",
+      "category": "2.5.4 色温与显色性",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0247",
+      "title": "防眩指标UGR与灯光舒适度",
+      "stage": "装修设计",
+      "category": "2.5.4 色温与显色性",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0248",
+      "title": "智能照明布线要求——零线预留与底盒选择",
+      "stage": "装修设计",
+      "category": "2.5.5 智能照明系统",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0249",
+      "title": "主流智能照明方案对比——米家/涂鸦/HomeKit",
+      "stage": "装修设计",
+      "category": "2.5.5 智能照明系统",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0250",
+      "title": "智能调光技术原理与灯具兼容性",
+      "stage": "装修设计",
+      "category": "2.5.5 智能照明系统",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0251",
+      "title": "主流智能家居生态对比——米家/涂鸦/HomeKit/鸿蒙",
+      "stage": "装修设计",
+      "category": "2.6.1 智能家居系统选型",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0252",
+      "title": "Matter协议与跨生态兼容性",
+      "stage": "装修设计",
+      "category": "2.6.1 智能家居系统选型",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0253",
+      "title": "不同预算的智能家居方案",
+      "stage": "装修设计",
+      "category": "2.6.1 智能家居系统选型",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0254",
+      "title": "中枢设备选择——网关/智能音箱/中枢主机",
+      "stage": "装修设计",
+      "category": "2.6.1 智能家居系统选型",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0255",
+      "title": "智能开关零线预留规范",
+      "stage": "装修设计",
+      "category": "2.6.2 智能布线预留",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0256",
+      "title": "电动窗帘电源预留方案",
+      "stage": "装修设计",
+      "category": "2.6.2 智能布线预留",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0257",
+      "title": "全屋网络覆盖方案——Mesh/AC+AP/电力猫",
+      "stage": "装修设计",
+      "category": "2.6.2 智能布线预留",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0258",
+      "title": "弱电箱尺寸选择与网线预埋",
+      "stage": "装修设计",
+      "category": "2.6.2 智能布线预留",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0259",
+      "title": "回家/离家/观影/睡眠场景设计",
+      "stage": "装修设计",
+      "category": "2.6.3 全屋智能场景设计",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0260",
+      "title": "传感器部署位置最佳实践",
+      "stage": "装修设计",
+      "category": "2.6.3 全屋智能场景设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0261",
+      "title": "适老化智能家居方案",
+      "stage": "装修设计",
+      "category": "2.6.3 全屋智能场景设计",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0262",
+      "title": "智能门锁选购与安装要点",
+      "stage": "装修设计",
+      "category": "2.6.4 智能安防系统",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0263",
+      "title": "家庭摄像头部署方案",
+      "stage": "装修设计",
+      "category": "2.6.4 智能安防系统",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0264",
+      "title": "燃气/烟感报警器安装规范",
+      "stage": "装修设计",
+      "category": "2.6.4 智能安防系统",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0265",
+      "title": "安防设备断网可用性与本地化能力",
+      "stage": "装修设计",
+      "category": "2.6.4 智能安防系统",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0266",
+      "title": "全屋净水四级体系配置方案",
+      "stage": "装修设计",
+      "category": "2.7.1 全屋净水系统",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0267",
+      "title": "各级净水设备安装空间与接口要求",
+      "stage": "装修设计",
+      "category": "2.7.1 全屋净水系统",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0268",
+      "title": "末端直饮选RO还是超滤",
+      "stage": "装修设计",
+      "category": "2.7.1 全屋净水系统",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0269",
+      "title": "不同地区水质差异与净水方案适配",
+      "stage": "装修设计",
+      "category": "2.7.1 全屋净水系统",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0270",
+      "title": "新风系统选型——管道式vs壁挂式",
+      "stage": "装修设计",
+      "category": "2.7.2 新风系统设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0271",
+      "title": "新风风量计算与管路布局原则",
+      "stage": "装修设计",
+      "category": "2.7.2 新风系统设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0272",
+      "title": "新风主机噪音控制与过滤等级选择",
+      "stage": "装修设计",
+      "category": "2.7.2 新风系统设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0273",
+      "title": "新风vs空气净化器——功能差异与搭配方案",
+      "stage": "装修设计",
+      "category": "2.7.2 新风系统设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0274",
+      "title": "中央空调vs分体空调——费用与舒适度对比",
+      "stage": "装修设计",
+      "category": "2.7.3 中央空调与多联机设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0275",
+      "title": "中央空调选型计算方法——按面积/朝向/层高",
+      "stage": "装修设计",
+      "category": "2.7.3 中央空调与多联机设计",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0276",
+      "title": "中央空调内机布局与吊顶设计配合",
+      "stage": "装修设计",
+      "category": "2.7.3 中央空调与多联机设计",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0277",
+      "title": "中央空调能效比COP与选购参数",
+      "stage": "装修设计",
+      "category": "2.7.3 中央空调与多联机设计",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0278",
+      "title": "地暖系统选型——水地暖vs电地暖",
+      "stage": "装修设计",
+      "category": "2.7.4 地暖与暖通系统整合",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0279",
+      "title": "分集水器位置选择与多暖通系统整合",
+      "stage": "装修设计",
+      "category": "2.7.4 地暖与暖通系统整合",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0280",
+      "title": "暖通系统温控集成与智能联动方案",
+      "stage": "装修设计",
+      "category": "2.7.4 地暖与暖通系统整合",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0281",
+      "title": "承重墙识别方法——图纸/声音/厚度",
+      "stage": "施工工程",
+      "category": "3.1.1 拆改方案确定",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0282",
+      "title": "拆改方案设计——拆除顺序与范围确定",
+      "stage": "施工工程",
+      "category": "3.1.1 拆改方案确定",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0283",
+      "title": "物业拆改报批流程与注意事项",
+      "stage": "施工工程",
+      "category": "3.1.1 拆改方案确定",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0284",
+      "title": "拆改费用控制——拆除项目清单与合同约定",
+      "stage": "施工工程",
+      "category": "3.1.1 拆改方案确定",
+      "riskLevel": "中",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0285",
+      "title": "拆改前管线排查与安全断电",
+      "stage": "施工工程",
+      "category": "3.1.1 拆改方案确定",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0286",
+      "title": "拆改方案与设计图纸不一致的处理",
+      "stage": "施工工程",
+      "category": "3.1.1 拆改方案确定",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0287",
+      "title": "非承重墙拆除施工规范——从上到下先切后拆",
+      "stage": "施工工程",
+      "category": "3.1.2 墙体拆除施工",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0288",
+      "title": "承重墙拆改的法律后果与执法案例",
+      "stage": "施工工程",
+      "category": "3.1.2 墙体拆除施工",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0289",
+      "title": "拆除施工安全操作规程",
+      "stage": "施工工程",
+      "category": "3.1.2 墙体拆除施工",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0290",
+      "title": "拆除对相邻结构的影响评估与防范",
+      "stage": "施工工程",
+      "category": "3.1.2 墙体拆除施工",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0291",
+      "title": "拆除范围控制与超范围拆除预防",
+      "stage": "施工工程",
+      "category": "3.1.2 墙体拆除施工",
+      "riskLevel": "中",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0292",
+      "title": "新建墙体材料选择——轻体砖/红砖/加气块/轻钢龙骨",
+      "stage": "施工工程",
+      "category": "3.1.3 新建墙体施工",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0293",
+      "title": "新旧墙交接防裂工艺——植筋+挂网",
+      "stage": "施工工程",
+      "category": "3.1.3 新建墙体施工",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0294",
+      "title": "轻钢龙骨隔墙隔音方案",
+      "stage": "施工工程",
+      "category": "3.1.3 新建墙体施工",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0295",
+      "title": "新建墙体顶部斜砌工艺——防止沉降裂缝",
+      "stage": "施工工程",
+      "category": "3.1.3 新建墙体施工",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0296",
+      "title": "新建墙体养护与验收标准",
+      "stage": "施工工程",
+      "category": "3.1.3 新建墙体施工",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0297",
+      "title": "过梁设置规范——门洞窗洞必须加过梁",
+      "stage": "施工工程",
+      "category": "3.1.4 门窗洞口改位",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0298",
+      "title": "门洞拓宽施工要点与结构安全",
+      "stage": "施工工程",
+      "category": "3.1.4 门窗洞口改位",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0299",
+      "title": "垃圾清运费与物业规定——避免隐形消费和被罚",
+      "stage": "施工工程",
+      "category": "3.1.5 垃圾清运管理",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0300",
+      "title": "成品保护标准方案——避免施工损坏返工",
+      "stage": "施工工程",
+      "category": "3.1.6 施工成品保护",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0301",
+      "title": "公共区域保护规范——电梯间与楼道保护",
+      "stage": "施工工程",
+      "category": "3.1.6 施工成品保护",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0302",
+      "title": "各工种交接时的成品保护——避免后续施工损坏",
+      "stage": "施工工程",
+      "category": "3.1.6 施工成品保护",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0303",
+      "title": "窗洞改位与外立面防水处理",
+      "stage": "施工工程",
+      "category": "3.1.4 门窗洞口改位",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0304",
+      "title": "门洞改小与封堵施工方案",
+      "stage": "施工工程",
+      "category": "3.1.4 门窗洞口改位",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0305",
+      "title": "装修垃圾分类与袋装规范",
+      "stage": "施工工程",
+      "category": "3.1.5 垃圾清运管理",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0306",
+      "title": "装修垃圾清运时间与邻里关系管理",
+      "stage": "施工工程",
+      "category": "3.1.5 垃圾清运管理",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0307",
+      "title": "拆除施工安全防护——防尘/防噪/防触电",
+      "stage": "施工工程",
+      "category": "3.1.2 墙体拆除施工",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0308",
+      "title": "拆改方案与物业报备流程",
+      "stage": "施工工程",
+      "category": "3.1.1 拆改方案确定",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0309",
+      "title": "拆除费用控制与报价防坑",
+      "stage": "施工工程",
+      "category": "3.1.2 墙体拆除施工",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0310",
+      "title": "拆改后修复与过渡方案——保护已拆区域",
+      "stage": "施工工程",
+      "category": "3.1.1 拆改方案确定",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0311",
+      "title": "PPR水管选购标准——壁厚/品牌/认证",
+      "stage": "施工工程",
+      "category": "3.2.1 给水管材选择与施工",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0312",
+      "title": "PPR管热熔连接工艺规范——避免接头漏水",
+      "stage": "施工工程",
+      "category": "3.2.1 给水管材选择与施工",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0313",
+      "title": "水管走顶还是走地——利弊对比与选择建议",
+      "stage": "施工工程",
+      "category": "3.2.1 给水管材选择与施工",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0314",
+      "title": "冷热水管间距与排布规范——左热右冷",
+      "stage": "施工工程",
+      "category": "3.2.1 给水管材选择与施工",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0315",
+      "title": "不锈钢水管与铜管对比——高端管材方案",
+      "stage": "施工工程",
+      "category": "3.2.1 给水管材选择与施工",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0316",
+      "title": "给水管径选择——20mm还是25mm",
+      "stage": "施工工程",
+      "category": "3.2.1 给水管材选择与施工",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0317",
+      "title": "水管打压测试标准——保压值/时间/合格标准",
+      "stage": "施工工程",
+      "category": "3.2.1 给水管材选择与施工",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0318",
+      "title": "水管固定与防共振措施——避免水锤噪音",
+      "stage": "施工工程",
+      "category": "3.2.1 给水管材选择与施工",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0319",
+      "title": "水路改造后防冻措施——北方冬季施工注意",
+      "stage": "施工工程",
+      "category": "3.2.1 给水管材选择与施工",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0320",
+      "title": "水表/阀门/前置过滤器安装位置规划",
+      "stage": "施工工程",
+      "category": "3.2.1 给水管材选择与施工",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0321",
+      "title": "排水管径与坡度标准——确保排水通畅",
+      "stage": "施工工程",
+      "category": "3.2.2 排水管设计与施工",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0322",
+      "title": "存水弯与水封深度——防返臭的核心",
+      "stage": "施工工程",
+      "category": "3.2.2 排水管设计与施工",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0323",
+      "title": "地漏选型与安装——防臭/排水/防堵",
+      "stage": "施工工程",
+      "category": "3.2.2 排水管设计与施工",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0324",
+      "title": "卫生间同层排水vs降层排水方案选择",
+      "stage": "施工工程",
+      "category": "3.2.2 排水管设计与施工",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0325",
+      "title": "排水管噪音控制——包管隔音方案",
+      "stage": "施工工程",
+      "category": "3.2.2 排水管设计与施工",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0326",
+      "title": "洗衣机排水方案——避免溢水",
+      "stage": "施工工程",
+      "category": "3.2.2 排水管设计与施工",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0327",
+      "title": "排水管检修口预留——堵塞后维修的关键",
+      "stage": "施工工程",
+      "category": "3.2.2 排水管设计与施工",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0328",
+      "title": "通气管设计——排水防臭的配套系统",
+      "stage": "施工工程",
+      "category": "3.2.2 排水管设计与施工",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0329",
+      "title": "燃气热水器vs电热水器vs空气能对比",
+      "stage": "施工工程",
+      "category": "3.2.3 热水系统方案",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0330",
+      "title": "零冷水系统原理与管路设计——秒出热水",
+      "stage": "施工工程",
+      "category": "3.2.3 热水系统方案",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0331",
+      "title": "燃气热水器安装位置与排烟管规范",
+      "stage": "施工工程",
+      "category": "3.2.3 热水系统方案",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0332",
+      "title": "热水等待时间优化——管路保温与循环方案",
+      "stage": "施工工程",
+      "category": "3.2.3 热水系统方案",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0333",
+      "title": "热水循环泵噪音控制——避免嗡嗡响",
+      "stage": "施工工程",
+      "category": "3.2.3 热水系统方案",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0334",
+      "title": "多卫生间热水供应方案——大户型热水配置",
+      "stage": "施工工程",
+      "category": "3.2.3 热水系统方案",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0335",
+      "title": "住宅回路分配标准方案——安全用电的基础",
+      "stage": "施工工程",
+      "category": "3.2.4 强电回路规划",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0336",
+      "title": "电线线径与载流量对照——避免线细跳闸",
+      "stage": "施工工程",
+      "category": "3.2.4 强电回路规划",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0337",
+      "title": "空开与漏保配置原则——保护人身和设备安全",
+      "stage": "施工工程",
+      "category": "3.2.4 强电回路规划",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0338",
+      "title": "厨房电路专项规划——大功率电器集中区",
+      "stage": "施工工程",
+      "category": "3.2.4 强电回路规划",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0339",
+      "title": "卫生间电路专项规划——防水与安全",
+      "stage": "施工工程",
+      "category": "3.2.4 强电回路规划",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0340",
+      "title": "配电箱位置与回路标识——方便维护排查",
+      "stage": "施工工程",
+      "category": "3.2.4 强电回路规划",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0341",
+      "title": "空调电路专项规划——柜机/挂机/中央空调",
+      "stage": "施工工程",
+      "category": "3.2.4 强电回路规划",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0342",
+      "title": "网线分类与性能对比——超五类/六类/超六类",
+      "stage": "施工工程",
+      "category": "3.2.5 弱电布线",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0343",
+      "title": "全屋网络覆盖方案——Mesh/AC+AP/电力猫",
+      "stage": "施工工程",
+      "category": "3.2.5 弱电布线",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0344",
+      "title": "弱电箱尺寸选择与设备布局",
+      "stage": "施工工程",
+      "category": "3.2.5 弱电布线",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0345",
+      "title": "电视墙弱电布线——HDMI/网线/电源预留",
+      "stage": "施工工程",
+      "category": "3.2.5 弱电布线",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0346",
+      "title": "强弱电间距与交叉处理规范——防信号干扰",
+      "stage": "施工工程",
+      "category": "3.2.5 弱电布线",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0347",
+      "title": "对讲门禁与安防弱电布线",
+      "stage": "施工工程",
+      "category": "3.2.5 弱电布线",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0348",
+      "title": "各房间网线点位规划——确保全屋覆盖",
+      "stage": "施工工程",
+      "category": "3.2.5 弱电布线",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0349",
+      "title": "各空间插座数量与位置标准清单",
+      "stage": "施工工程",
+      "category": "3.2.6 开关插座规划",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0350",
+      "title": "插座高度规范与家具避让——按使用场景定位",
+      "stage": "施工工程",
+      "category": "3.2.6 开关插座规划",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0351",
+      "title": "厨房台面插座规划——数量与防溅设计",
+      "stage": "施工工程",
+      "category": "3.2.6 开关插座规划",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0352",
+      "title": "卫生间插座规划——防溅与安全距离",
+      "stage": "施工工程",
+      "category": "3.2.6 开关插座规划",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0353",
+      "title": "卧室插座规划——床头与家具避让",
+      "stage": "施工工程",
+      "category": "3.2.6 开关插座规划",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0354",
+      "title": "特殊电器插座预留——智能马桶与电热毛巾架",
+      "stage": "施工工程",
+      "category": "3.2.6 开关插座规划",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0355",
+      "title": "开关位置与双控/多控设计",
+      "stage": "施工工程",
+      "category": "3.2.6 开关插座规划",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0356",
+      "title": "USB插座与Type-C插座趋势",
+      "stage": "施工工程",
+      "category": "3.2.6 开关插座规划",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0357",
+      "title": "插座面板选购——品牌与规格",
+      "stage": "施工工程",
+      "category": "3.2.6 开关插座规划",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0358",
+      "title": "智能设备电源预留清单——全屋电源规划",
+      "stage": "施工工程",
+      "category": "3.2.6 开关插座规划",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0359",
+      "title": "智能开关零线预留——最常被忽略的关键步骤",
+      "stage": "施工工程",
+      "category": "3.2.7 智能家居布线预留",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0360",
+      "title": "电动窗帘电源预留——位置与方向规范",
+      "stage": "施工工程",
+      "category": "3.2.7 智能家居布线预留",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0361",
+      "title": "智能门锁供电方案——电池与有线供电",
+      "stage": "施工工程",
+      "category": "3.2.7 智能家居布线预留",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0362",
+      "title": "传感器点位预留——人体/门窗/温湿度",
+      "stage": "施工工程",
+      "category": "3.2.7 智能家居布线预留",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0363",
+      "title": "智能家居底盒选择——深度与规格要求",
+      "stage": "施工工程",
+      "category": "3.2.7 智能家居布线预留",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0364",
+      "title": "智能家居布线避坑——常见遗漏与补救方案",
+      "stage": "施工工程",
+      "category": "3.2.7 智能家居布线预留",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0365",
+      "title": "开槽规范——深度宽度与楼板保护",
+      "stage": "施工工程",
+      "category": "3.2.8 水电施工规范与工艺",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0366",
+      "title": "穿线管规范——PVC管选择与铺设",
+      "stage": "施工工程",
+      "category": "3.2.8 水电施工规范与工艺",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0367",
+      "title": "管内穿线数量——截面利用率40%红线",
+      "stage": "施工工程",
+      "category": "3.2.8 水电施工规范与工艺",
+      "riskLevel": "高",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0368",
+      "title": "水管线管同槽禁止——水电管线分离原则",
+      "stage": "施工工程",
+      "category": "3.2.8 水电施工规范与工艺",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0369",
+      "title": "线管固定间距——管卡安装规范",
+      "stage": "施工工程",
+      "category": "3.2.8 水电施工规范与工艺",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0370",
+      "title": "强弱电交叉处理——锡纸屏蔽与间距控制",
+      "stage": "施工工程",
+      "category": "3.2.8 水电施工规范与工艺",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0371",
+      "title": "灯头线U型弯——预留维修长度",
+      "stage": "施工工程",
+      "category": "3.2.8 水电施工规范与工艺",
+      "riskLevel": "中",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0372",
+      "title": "水电施工常见违规汇总——七大典型问题",
+      "stage": "施工工程",
+      "category": "3.2.8 水电施工规范与工艺",
+      "riskLevel": "高",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0373",
+      "title": "水路验收清单——打压测试与管路检查",
+      "stage": "施工工程",
+      "category": "3.2.9 水电验收标准",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0374",
+      "title": "电路绝缘测试——摇表检测与漏保验证",
+      "stage": "施工工程",
+      "category": "3.2.9 水电验收标准",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0375",
+      "title": "点位核对——封槽前最后确认",
+      "stage": "施工工程",
+      "category": "3.2.9 水电验收标准",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0376",
+      "title": "水电验收不合格整改——返工标准与责任划分",
+      "stage": "施工工程",
+      "category": "3.2.9 水电验收标准",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0377",
+      "title": "水电隐蔽工程影像留档——拍照与录像规范",
+      "stage": "施工工程",
+      "category": "3.2.9 水电验收标准",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0378",
+      "title": "水电压差与管径验收——给排水系统检查",
+      "stage": "施工工程",
+      "category": "3.2.9 水电验收标准",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0379",
+      "title": "水电质保条款确认——合同与保修期管理",
+      "stage": "施工工程",
+      "category": "3.2.9 水电验收标准",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0380",
+      "title": "水电验收清单模板——逐项核对不遗漏",
+      "stage": "施工工程",
+      "category": "3.2.9 水电验收标准",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0381",
+      "title": "卫生间防水概述与GB 55030-2022强制性规范",
+      "stage": "施工工程",
+      "category": "3.3.1 卫生间防水规范",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0382",
+      "title": "防水涂料选择——JS/K11/聚氨酯对比",
+      "stage": "施工工程",
+      "category": "3.3.1 卫生间防水规范",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0383",
+      "title": "防水基层处理——90%施工队会省略的关键步骤",
+      "stage": "施工工程",
+      "category": "3.3.1 卫生间防水规范",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0384",
+      "title": "防水涂刷遍数与厚度——薄涂多遍交叉方向",
+      "stage": "施工工程",
+      "category": "3.3.1 卫生间防水规范",
+      "riskLevel": "高",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0385",
+      "title": "墙面防水高度标准——淋浴区≥2.0m干区≥1.2m",
+      "stage": "施工工程",
+      "category": "3.3.1 卫生间防水规范",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0386",
+      "title": "管根阴阳角防水加强——500mm附加层施工",
+      "stage": "施工工程",
+      "category": "3.3.1 卫生间防水规范",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0387",
+      "title": "门槛石处防水翻边——防止水渗到客厅走廊",
+      "stage": "施工工程",
+      "category": "3.3.1 卫生间防水规范",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0388",
+      "title": "地面防水与排水坡——找坡方向与地漏定位",
+      "stage": "施工工程",
+      "category": "3.3.1 卫生间防水规范",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0389",
+      "title": "防水偷工减料识别——七大套路与检查方法",
+      "stage": "施工工程",
+      "category": "3.3.1 卫生间防水规范",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0390",
+      "title": "防水保修期法规——5年法定与地方加码",
+      "stage": "施工工程",
+      "category": "3.3.1 卫生间防水规范",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0391",
+      "title": "厨房防水必要性——做还是不做？",
+      "stage": "施工工程",
+      "category": "3.3.2 厨房阳台防水",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0392",
+      "title": "阳台防水规范——高度范围与排水",
+      "stage": "施工工程",
+      "category": "3.3.2 厨房阳台防水",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0393",
+      "title": "洗衣机区域防水加强——接口与排水",
+      "stage": "施工工程",
+      "category": "3.3.2 厨房阳台防水",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0394",
+      "title": "阳台推拉门门槛防水——防止雨水倒灌",
+      "stage": "施工工程",
+      "category": "3.3.2 厨房阳台防水",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0395",
+      "title": "飘窗防水处理——窗框密封与渗水预防",
+      "stage": "施工工程",
+      "category": "3.3.2 厨房阳台防水",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0396",
+      "title": "厨房阳台防水避坑——常见问题汇总",
+      "stage": "施工工程",
+      "category": "3.3.2 厨房阳台防水",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0397",
+      "title": "闭水试验标准流程——封堵蓄水观察",
+      "stage": "施工工程",
+      "category": "3.3.3 闭水试验",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0398",
+      "title": "闭水试验蓄水高度与时间——国标要求",
+      "stage": "施工工程",
+      "category": "3.3.3 闭水试验",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0399",
+      "title": "闭水试验楼下检查——关键检查点与协调",
+      "stage": "施工工程",
+      "category": "3.3.3 闭水试验",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0400",
+      "title": "闭水试验不合格处理——返工与二次验收",
+      "stage": "施工工程",
+      "category": "3.3.3 闭水试验",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0402",
+      "title": "柔性防水与刚性防水的区别及适用场景",
+      "stage": "施工工程",
+      "category": "3.3.4 防水材料选择",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0403",
+      "title": "防水涂料环保性辨别——VOC与气味检测",
+      "stage": "施工工程",
+      "category": "3.3.4 防水材料选择",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0404",
+      "title": "防水涂料真假辨别与防伪查询",
+      "stage": "施工工程",
+      "category": "3.3.4 防水材料选择",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0405",
+      "title": "JS防水涂料选购指标——延伸率与粘结强度与固体含量",
+      "stage": "施工工程",
+      "category": "3.3.4 防水材料选择",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0406",
+      "title": "主流防水品牌产品线对比与选择建议",
+      "stage": "施工工程",
+      "category": "3.3.4 防水材料选择",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0407",
+      "title": "堵漏王（速凝型水不漏）在防水节点中的应用",
+      "stage": "施工工程",
+      "category": "3.3.4 防水材料选择",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0408",
+      "title": "窗框周边渗水防水处理——密封与打胶工艺",
+      "stage": "施工工程",
+      "category": "3.3.5 特殊部位防水",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0409",
+      "title": "空调孔防水处理——防雨水倒灌方案",
+      "stage": "施工工程",
+      "category": "3.3.5 特殊部位防水",
+      "riskLevel": "中",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0410",
+      "title": "管道穿楼板处防水节点——吊模封堵与加强防水",
+      "stage": "施工工程",
+      "category": "3.3.5 特殊部位防水",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0411",
+      "title": "地漏安装防水细节——标高与防水收头",
+      "stage": "施工工程",
+      "category": "3.3.5 特殊部位防水",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0412",
+      "title": "阴阳角防水加强处理——圆弧与附加层",
+      "stage": "施工工程",
+      "category": "3.3.5 特殊部位防水",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0413",
+      "title": "门槛石部位防水——防止砂浆层水平渗漏",
+      "stage": "施工工程",
+      "category": "3.3.5 特殊部位防水",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0414",
+      "title": "新建墙体材料选择——轻质砖与加气混凝土砌块",
+      "stage": "施工工程",
+      "category": "3.4.1 砌墙与抹灰",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0415",
+      "title": "砌墙施工规范——组砌方式与灰缝控制",
+      "stage": "施工工程",
+      "category": "3.4.1 砌墙与抹灰",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0416",
+      "title": "抹灰工程基层处理与施工规范",
+      "stage": "施工工程",
+      "category": "3.4.1 砌墙与抹灰",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0417",
+      "title": "抹灰层空鼓与开裂原因分析及预防",
+      "stage": "施工工程",
+      "category": "3.4.1 砌墙与抹灰",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0418",
+      "title": "抹灰平整度检测方法——2m靠尺与塞尺",
+      "stage": "施工工程",
+      "category": "3.4.1 砌墙与抹灰",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0419",
+      "title": "新建墙体顶部斜砌工艺——防裂缝关键工序",
+      "stage": "施工工程",
+      "category": "3.4.1 砌墙与抹灰",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0420",
+      "title": "构造柱与圈梁设置——新建墙体抗震加固",
+      "stage": "施工工程",
+      "category": "3.4.1 砌墙与抹灰",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0421",
+      "title": "新建墙与原墙交接处理——拉结筋与钢丝网防裂",
+      "stage": "施工工程",
+      "category": "3.4.1 砌墙与抹灰",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0422",
+      "title": "瓷砖分类总览——抛光砖与抛釉砖与瓷片与岩板对比",
+      "stage": "施工工程",
+      "category": "3.4.2 瓷砖分类与选购",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0423",
+      "title": "瓷砖吸水率与铺贴方式的关系——瓷质砖为何必须用瓷砖胶",
+      "stage": "施工工程",
+      "category": "3.4.2 瓷砖分类与选购",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0424",
+      "title": "不同空间瓷砖推荐方案——客厅厨房卫生间阳台",
+      "stage": "施工工程",
+      "category": "3.4.2 瓷砖分类与选购",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0425",
+      "title": "瓷砖规格选择——大板与小板的利弊权衡",
+      "stage": "施工工程",
+      "category": "3.4.2 瓷砖分类与选购",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0426",
+      "title": "地砖上墙的利弊分析——为什么不推荐",
+      "stage": "施工工程",
+      "category": "3.4.2 瓷砖分类与选购",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0427",
+      "title": "瓷砖防滑性能评估——R值与摩擦系数",
+      "stage": "施工工程",
+      "category": "3.4.2 瓷砖分类与选购",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0428",
+      "title": "瓷砖质量验收——平整度与色差与几何尺寸",
+      "stage": "施工工程",
+      "category": "3.4.2 瓷砖分类与选购",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0429",
+      "title": "瓷砖数量计算与损耗控制——多买还是少买",
+      "stage": "施工工程",
+      "category": "3.4.2 瓷砖分类与选购",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0430",
+      "title": "瓷砖胶选型指南——C1与C2与S1级别选择",
+      "stage": "施工工程",
+      "category": "3.4.2 瓷砖分类与选购",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0431",
+      "title": "瓷砖环保性——放射性检测与甲醛误区",
+      "stage": "施工工程",
+      "category": "3.4.2 瓷砖分类与选购",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0432",
+      "title": "薄贴法与厚贴法对比——工艺差异与适用场景",
+      "stage": "施工工程",
+      "category": "3.4.3 瓷砖铺贴工艺",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0433",
+      "title": "瓷砖铺贴基层处理——找平与凿毛与清理",
+      "stage": "施工工程",
+      "category": "3.4.3 瓷砖铺贴工艺",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0434",
+      "title": "瓷砖留缝宽度标准——热胀冷缩与美缝预留",
+      "stage": "施工工程",
+      "category": "3.4.3 瓷砖铺贴工艺",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0435",
+      "title": "齿形刮板使用规范——薄贴法核心工具操作",
+      "stage": "施工工程",
+      "category": "3.4.3 瓷砖铺贴工艺",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0436",
+      "title": "瓷砖背涂处理——背胶与脱模剂清理",
+      "stage": "施工工程",
+      "category": "3.4.3 瓷砖铺贴工艺",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0437",
+      "title": "阳角处理工艺——碰角与阳角线与海棠角",
+      "stage": "施工工程",
+      "category": "3.4.3 瓷砖铺贴工艺",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0438",
+      "title": "地砖找坡工艺——卫生间地漏排水坡度",
+      "stage": "施工工程",
+      "category": "3.4.3 瓷砖铺贴工艺",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0439",
+      "title": "瓷砖泡水要求——瓷片铺贴前浸水处理",
+      "stage": "施工工程",
+      "category": "3.4.3 瓷砖铺贴工艺",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0440",
+      "title": "薄贴法标准施工流程——从基层到养护的全流程",
+      "stage": "施工工程",
+      "category": "3.4.3 瓷砖铺贴工艺",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0441",
+      "title": "瓷砖空鼓检测验收——五点敲击法与空鼓率标准",
+      "stage": "施工工程",
+      "category": "3.4.3 瓷砖铺贴工艺",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0442",
+      "title": "填缝材料分类对比——白水泥与美缝剂与环氧彩砂",
+      "stage": "施工工程",
+      "category": "3.4.4 美缝与填缝",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0443",
+      "title": "美缝施工时机——什么时候做美缝最合适",
+      "stage": "施工工程",
+      "category": "3.4.4 美缝与填缝",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0444",
+      "title": "美缝施工标准流程——清缝到压缝的全过程",
+      "stage": "施工工程",
+      "category": "3.4.4 美缝与填缝",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0445",
+      "title": "美缝颜色选择与搭配——亮色与哑光与同色系",
+      "stage": "施工工程",
+      "category": "3.4.4 美缝与填缝",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0446",
+      "title": "环氧彩砂施工工艺——哑光质感填缝专业流程",
+      "stage": "施工工程",
+      "category": "3.4.4 美缝与填缝",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0447",
+      "title": "美缝脱落与开裂原因分析及修复方法",
+      "stage": "施工工程",
+      "category": "3.4.4 美缝与填缝",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0448",
+      "title": "卫生间美缝防水补充作用——缝隙防霉防渗",
+      "stage": "施工工程",
+      "category": "3.4.4 美缝与填缝",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0449",
+      "title": "美缝验收标准——饱满度与平整度与清洁度",
+      "stage": "施工工程",
+      "category": "3.4.4 美缝与填缝",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0450",
+      "title": "美缝DIY与专业施工对比——成本与效果权衡",
+      "stage": "施工工程",
+      "category": "3.4.4 美缝与填缝",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0451",
+      "title": "地面找平施工规范——水泥砂浆找平工艺",
+      "stage": "施工工程",
+      "category": "3.4.5 地面找平",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0452",
+      "title": "自流平施工工艺——适用场景与标准流程",
+      "stage": "施工工程",
+      "category": "3.4.5 地面找平",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0453",
+      "title": "找平层开裂与起砂原因分析及预防",
+      "stage": "施工工程",
+      "category": "3.4.5 地面找平",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0454",
+      "title": "找平平整度检测——2m靠尺检测方法与标准",
+      "stage": "施工工程",
+      "category": "3.4.5 地面找平",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0455",
+      "title": "地暖区域找平特殊要求——保温层与反射膜与回填层",
+      "stage": "施工工程",
+      "category": "3.4.5 地面找平",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0456",
+      "title": "找平厚度控制与楼板荷载注意事项",
+      "stage": "施工工程",
+      "category": "3.4.5 地面找平",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0457",
+      "title": "下沉式卫生间回填材料对比——碳渣与陶粒与发泡水泥",
+      "stage": "施工工程",
+      "category": "3.4.6 卫生间回填",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0458",
+      "title": "发泡水泥回填施工规范——浇筑与养护",
+      "stage": "施工工程",
+      "category": "3.4.6 卫生间回填",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0459",
+      "title": "陶粒回填施工规范——填充与砂浆找平",
+      "stage": "施工工程",
+      "category": "3.4.6 卫生间回填",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0460",
+      "title": "回填后二次防水——回填层上的防水层施工",
+      "stage": "施工工程",
+      "category": "3.4.6 卫生间回填",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0461",
+      "title": "回填层沉降预防与处理——防止地面下沉开裂",
+      "stage": "施工工程",
+      "category": "3.4.6 卫生间回填",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0462",
+      "title": "门槛石的作用与选材标准",
+      "stage": "3.施工工程",
+      "category": "3.4.7 门槛石与挡水条",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0463",
+      "title": "门槛石防渗处理与安装工艺",
+      "stage": "3.施工工程",
+      "category": "3.4.7 门槛石与挡水条",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0464",
+      "title": "淋浴区挡水条安装工艺与时机",
+      "stage": "3.施工工程",
+      "category": "3.4.7 门槛石与挡水条",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0465",
+      "title": "门槛石与木地板过渡收口处理",
+      "stage": "3.施工工程",
+      "category": "3.4.7 门槛石与挡水条",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0466",
+      "title": "阳台防水施工标准与要点",
+      "stage": "3.施工工程",
+      "category": "3.4.8 阳台与特殊区域处理",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0467",
+      "title": "阳台排水坡度与地漏安装",
+      "stage": "3.施工工程",
+      "category": "3.4.8 阳台与特殊区域处理",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0468",
+      "title": "阳台墙根防渗与窗台防水处理",
+      "stage": "3.施工工程",
+      "category": "3.4.8 阳台与特殊区域处理",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0469",
+      "title": "阳台瓷砖选型与铺贴注意事项",
+      "stage": "3.施工工程",
+      "category": "3.4.8 阳台与特殊区域处理",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0470",
+      "title": "阳台洗衣机位与水电预留",
+      "stage": "3.施工工程",
+      "category": "3.4.8 阳台与特殊区域处理",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0471",
+      "title": "轻钢龙骨吊顶龙骨间距与安装标准",
+      "stage": "3.施工工程",
+      "category": "3.5.1 吊顶设计与施工",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0472",
+      "title": "石膏板接缝防裂工艺与3个关键部位",
+      "stage": "3.施工工程",
+      "category": "3.5.1 吊顶设计与施工",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0473",
+      "title": "吊顶工程质量验收标准",
+      "stage": "3.施工工程",
+      "category": "3.5.1 吊顶设计与施工",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0474",
+      "title": "石膏板安装工艺与螺钉规范",
+      "stage": "3.施工工程",
+      "category": "3.5.1 吊顶设计与施工",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0475",
+      "title": "吊顶开裂5大原因分析",
+      "stage": "3.施工工程",
+      "category": "3.5.1 吊顶设计与施工",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0478",
+      "title": "吊顶温度应力与异响判断方法",
+      "stage": "3.施工工程",
+      "category": "3.5.1 吊顶设计与施工",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0479",
+      "title": "吊顶检修口预留与灯槽设计",
+      "stage": "3.施工工程",
+      "category": "3.5.1 吊顶设计与施工",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0480",
+      "title": "吊顶施工偷工减料识别与监工要点",
+      "stage": "3.施工工程",
+      "category": "3.5.1 吊顶设计与施工",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0481",
+      "title": "轻钢龙骨石膏板隔墙施工标准",
+      "stage": "3.施工工程",
+      "category": "3.5.2 隔墙施工",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0482",
+      "title": "隔墙隔音棉选型与填充标准",
+      "stage": "3.施工工程",
+      "category": "3.5.2 隔墙施工",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0483",
+      "title": "隔墙石膏板封板与防裂处理",
+      "stage": "3.施工工程",
+      "category": "3.5.2 隔墙施工",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0484",
+      "title": "隔墙挂载加固方案（电视/画/重物）",
+      "stage": "3.施工工程",
+      "category": "3.5.2 隔墙施工",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0485",
+      "title": "隔墙门洞加强做法与门套安装",
+      "stage": "3.施工工程",
+      "category": "3.5.2 隔墙施工",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0486",
+      "title": "定制板材分类与环保等级标准",
+      "stage": "3.施工工程",
+      "category": "3.5.3 定制柜体设计与安装",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0487",
+      "title": "甲醛叠加效应与全屋板材用量控制",
+      "stage": "3.施工工程",
+      "category": "3.5.3 定制柜体设计与安装",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0488",
+      "title": "定制柜五金件选型（铰链/导轨）",
+      "stage": "3.施工工程",
+      "category": "3.5.3 定制柜体设计与安装",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0489",
+      "title": "定制柜尺寸公差与安装收口工艺",
+      "stage": "3.施工工程",
+      "category": "3.5.3 定制柜体设计与安装",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0490",
+      "title": "定制柜板材厚度选择与偷工减料识别",
+      "stage": "3.施工工程",
+      "category": "3.5.3 定制柜体设计与安装",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0491",
+      "title": "定制柜门板变形预防与铰链调整",
+      "stage": "3.施工工程",
+      "category": "3.5.3 定制柜体设计与安装",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0492",
+      "title": "厨房橱柜设计与水电配合",
+      "stage": "3.施工工程",
+      "category": "3.5.3 定制柜体设计与安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0493",
+      "title": "衣柜内部格局设计与收纳优化",
+      "stage": "3.施工工程",
+      "category": "3.5.3 定制柜体设计与安装",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0494",
+      "title": "定制柜安装时机与工序衔接",
+      "stage": "3.施工工程",
+      "category": "3.5.3 定制柜体设计与安装",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0495",
+      "title": "定制柜与吊顶/墙面收口处理",
+      "stage": "3.施工工程",
+      "category": "3.5.3 定制柜体设计与安装",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0496",
+      "title": "封闭式家具防霉与通风间隙设计",
+      "stage": "3.施工工程",
+      "category": "3.5.3 定制柜体设计与安装",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0497",
+      "title": "定制柜验收清单与常见安装问题",
+      "stage": "3.施工工程",
+      "category": "3.5.3 定制柜体设计与安装",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0498",
+      "title": "电视背景墙材料对比与选型",
+      "stage": "3.施工工程",
+      "category": "3.5.4 背景墙与装饰造型",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0499",
+      "title": "岩板背景墙安装工艺与脱落预防",
+      "stage": "3.施工工程",
+      "category": "3.5.4 背景墙与装饰造型",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0500",
+      "title": "护墙板安装工艺与收口处理",
+      "stage": "3.施工工程",
+      "category": "3.5.4 背景墙与装饰造型",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0501",
+      "title": "木饰面背景墙安装与起鼓变形预防",
+      "stage": "3.施工工程",
+      "category": "3.5.4 背景墙与装饰造型",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0502",
+      "title": "背景墙灯带安装与电路预埋",
+      "stage": "3.施工工程",
+      "category": "3.5.4 背景墙与装饰造型",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0503",
+      "title": "床头背景墙设计与安全注意事项",
+      "stage": "3.施工工程",
+      "category": "3.5.4 背景墙与装饰造型",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0504",
+      "title": "室内门安装时机与门套基层处理",
+      "stage": "3.施工工程",
+      "category": "3.5.5 木门与门窗套安装",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0505",
+      "title": "合页选型与安装位置标准",
+      "stage": "3.施工工程",
+      "category": "3.5.5 木门与门窗套安装",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0506",
+      "title": "门缝间隙标准与调整方法",
+      "stage": "3.施工工程",
+      "category": "3.5.5 木门与门窗套安装",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0507",
+      "title": "门套线安装与收口处理",
+      "stage": "3.施工工程",
+      "category": "3.5.5 木门与门窗套安装",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0508",
+      "title": "木门门扇下垂变形预防与修复",
+      "stage": "3.施工工程",
+      "category": "3.5.5 木门与门窗套安装",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0509",
+      "title": "门窗渗漏防治与密封胶施工",
+      "stage": "3.施工工程",
+      "category": "3.5.5 木门与门窗套安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0510",
+      "title": "弧形吊顶与异形造型施工工艺",
+      "stage": "3.施工工程",
+      "category": "3.5.6 木工特种工艺",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0511",
+      "title": "隐形门设计与安装方案",
+      "stage": "3.施工工程",
+      "category": "3.5.6 木工特种工艺",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0512",
+      "title": "隐形踢脚线施工条件与方案",
+      "stage": "3.施工工程",
+      "category": "3.5.6 木工特种工艺",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0513",
+      "title": "弧形墙面与曲面造型施工方法",
+      "stage": "3.施工工程",
+      "category": "3.5.6 木工特种工艺",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0514",
+      "title": "灯槽/灯带隐藏施工与无主灯设计配合",
+      "stage": "3.施工工程",
+      "category": "3.5.6 木工特种工艺",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0515",
+      "title": "特种工艺造价参考与可行性评估",
+      "stage": "3.施工工程",
+      "category": "3.5.6 木工特种工艺",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0516",
+      "title": "开发商腻子必须铲除的判断标准",
+      "stage": "3.施工工程",
+      "category": "3.6.1 墙面基层处理",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0517",
+      "title": "墙面基层处理标准流程",
+      "stage": "3.施工工程",
+      "category": "3.6.1 墙面基层处理",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0518",
+      "title": "耐水腻子与普通腻子区别与选型",
+      "stage": "3.施工工程",
+      "category": "3.6.1 墙面基层处理",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0519",
+      "title": "网格布/牛皮纸防裂方案与适用部位",
+      "stage": "3.施工工程",
+      "category": "3.6.1 墙面基层处理",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0520",
+      "title": "阴阳角条使用规范与安装方法",
+      "stage": "3.施工工程",
+      "category": "3.6.1 墙面基层处理",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0521",
+      "title": "旧墙翻新基层处理方法",
+      "stage": "3.施工工程",
+      "category": "3.6.1 墙面基层处理",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0522",
+      "title": "墙面裂缝分类与修补方案",
+      "stage": "3.施工工程",
+      "category": "3.6.1 墙面基层处理",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0523",
+      "title": "界面剂（墙固）作用与施工要求",
+      "stage": "3.施工工程",
+      "category": "3.6.1 墙面基层处理",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0524",
+      "title": "腻子批刮遍数与厚度标准",
+      "stage": "3.施工工程",
+      "category": "3.6.2 腻子批刮与打磨",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0525",
+      "title": "腻子打磨砂纸号数选择与操作方法",
+      "stage": "3.施工工程",
+      "category": "3.6.2 腻子批刮与打磨",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0526",
+      "title": "夜间验墙方法与平整度检查",
+      "stage": "3.施工工程",
+      "category": "3.6.2 腻子批刮与打磨",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0527",
+      "title": "腻子层开裂原因与预防措施",
+      "stage": "3.施工工程",
+      "category": "3.6.2 腻子批刮与打磨",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0528",
+      "title": "腻子打磨后粉尘清理与底漆施工",
+      "stage": "3.施工工程",
+      "category": "3.6.2 腻子批刮与打磨",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0529",
+      "title": "腻子施工环境条件要求",
+      "stage": "3.施工工程",
+      "category": "3.6.2 腻子批刮与打磨",
+      "riskLevel": "中",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0530",
+      "title": "乳胶漆环保等级与认证标准",
+      "stage": "3.施工工程",
+      "category": "3.6.3 乳胶漆选择与施工",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0531",
+      "title": "底漆功能与必要性分析",
+      "stage": "3.施工工程",
+      "category": "3.6.3 乳胶漆选择与施工",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0532",
+      "title": "彩色漆调色与色差控制",
+      "stage": "3.施工工程",
+      "category": "3.6.3 乳胶漆选择与施工",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0533",
+      "title": "乳胶漆施工遍数与间隔标准",
+      "stage": "3.施工工程",
+      "category": "3.6.3 乳胶漆选择与施工",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0534",
+      "title": "乳胶漆施工工艺标准流程",
+      "stage": "3.施工工程",
+      "category": "3.6.3 乳胶漆选择与施工",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0535",
+      "title": "乳胶漆基层检查要点与空鼓粉化处理",
+      "stage": "3.施工工程",
+      "category": "3.6.3 乳胶漆选择与施工",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0536",
+      "title": "乳胶漆刷完开裂6大施工原因",
+      "stage": "3.施工工程",
+      "category": "3.6.3 乳胶漆选择与施工",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0537",
+      "title": "乳胶漆开裂4种类型与维修方法",
+      "stage": "3.施工工程",
+      "category": "3.6.3 乳胶漆选择与施工",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0538",
+      "title": "壁纸壁布材料分类与对比",
+      "stage": "3.施工工程",
+      "category": "3.6.4 壁纸壁布施工",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0539",
+      "title": "壁纸壁布环保胶水标准与选型",
+      "stage": "3.施工工程",
+      "category": "3.6.4 壁纸壁布施工",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0540",
+      "title": "壁纸施工工艺与拼花对缝",
+      "stage": "3.施工工程",
+      "category": "3.6.4 壁纸壁布施工",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0541",
+      "title": "壁纸发霉翘边原因与处理方法",
+      "stage": "3.施工工程",
+      "category": "3.6.4 壁纸壁布施工",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0542",
+      "title": "壁布无缝施工与阳角处理",
+      "stage": "3.施工工程",
+      "category": "3.6.4 壁纸壁布施工",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0543",
+      "title": "微水泥施工工艺与造价",
+      "stage": "3.施工工程",
+      "category": "3.6.5 其他墙面材料",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0544",
+      "title": "硅藻土功能性评测与选购",
+      "stage": "3.施工工程",
+      "category": "3.6.5 其他墙面材料",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0545",
+      "title": "艺术漆分类与效果展示",
+      "stage": "3.施工工程",
+      "category": "3.6.5 其他墙面材料",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0546",
+      "title": "护墙板与乳胶漆衔接收口方案",
+      "stage": "3.施工工程",
+      "category": "3.6.5 其他墙面材料",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0547",
+      "title": "墙面返潮发霉——基层施工偷减3道工序",
+      "stage": "3.施工工程",
+      "category": "3.6.5 其他墙面材料",
+      "riskLevel": "中",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0548",
+      "title": "墙面潮湿起皮脱落5大原因与诊断",
+      "stage": "3.施工工程",
+      "category": "3.6.5 其他墙面材料",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0549",
+      "title": "水性漆vs油性漆性能对比",
+      "stage": "3.施工工程",
+      "category": "3.6.6 木器漆",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0550",
+      "title": "木器漆施工环境要求与常见缺陷处理",
+      "stage": "3.施工工程",
+      "category": "3.6.6 木器漆",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0551",
+      "title": "木器漆环保认证与VOC限量标准",
+      "stage": "3.施工工程",
+      "category": "3.6.6 木器漆",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0552",
+      "title": "木器漆常见缺陷——起泡、流挂、桔皮的成因与处理",
+      "stage": "3.施工工程",
+      "category": "3.6.6 木器漆",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0553",
+      "title": "涂料工程验收标准——平整度、色差、漏刷与开裂检查",
+      "stage": "3.施工工程",
+      "category": "3.6.7 涂料验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0554",
+      "title": "夜间验墙操作方法——用手电侧照发现隐藏瑕疵",
+      "stage": "3.施工工程",
+      "category": "3.6.7 涂料验收",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0555",
+      "title": "涂料缺陷分类与整改标准——开裂、起皮、发霉的判定与处理",
+      "stage": "3.施工工程",
+      "category": "3.6.7 涂料验收",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0556",
+      "title": "水地暖vs电地暖全维度对比——安装成本、使用成本、舒适度与维护难度",
+      "stage": "3.施工工程",
+      "category": "3.7.1 地暖类型选择",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0557",
+      "title": "电地暖类型详解——发热电缆、碳晶、石墨烯的原理与安全性",
+      "stage": "3.施工工程",
+      "category": "3.7.1 地暖类型选择",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0558",
+      "title": "地暖对层高影响分析——不同地暖系统占用层高对比",
+      "stage": "3.施工工程",
+      "category": "3.7.1 地暖类型选择",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0559",
+      "title": "南方地暖必要性与经济性分析",
+      "stage": "3.施工工程",
+      "category": "3.7.1 地暖类型选择",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0560",
+      "title": "毛细管网辐射供暖——超薄型高端地暖方案",
+      "stage": "3.施工工程",
+      "category": "3.7.1 地暖类型选择",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0561",
+      "title": "地暖管间距设计——热负荷计算与间距标准",
+      "stage": "3.施工工程",
+      "category": "3.7.2 水地暖系统设计",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0562",
+      "title": "分集水器位置选择与安装原则",
+      "stage": "3.施工工程",
+      "category": "3.7.2 水地暖系统设计",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0563",
+      "title": "地暖保温层标准——保温板厚度与反射膜选型",
+      "stage": "3.施工工程",
+      "category": "3.7.2 水地暖系统设计",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0564",
+      "title": "地暖回路长度与水力平衡设计",
+      "stage": "3.施工工程",
+      "category": "3.7.2 水地暖系统设计",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0565",
+      "title": "地暖供水温度与温控系统设计",
+      "stage": "3.施工工程",
+      "category": "3.7.2 水地暖系统设计",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0566",
+      "title": "地暖伸缩缝设置——大面积铺设的热胀冷缩处理",
+      "stage": "3.施工工程",
+      "category": "3.7.2 水地暖系统设计",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0567",
+      "title": "地暖标准施工工序——保温板到回填的完整流程",
+      "stage": "3.施工工程",
+      "category": "3.7.3 地暖施工与回填",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0568",
+      "title": "地暖打压测试规范——保压24小时压力不掉才能回填",
+      "stage": "3.施工工程",
+      "category": "3.7.3 地暖施工与回填",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0569",
+      "title": "地暖回填材料配比与施工规范",
+      "stage": "3.施工工程",
+      "category": "3.7.3 地暖施工与回填",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0570",
+      "title": "地暖管弯曲半径与固定要求——防止回填时移位",
+      "stage": "3.施工工程",
+      "category": "3.7.3 地暖施工与回填",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0571",
+      "title": "地暖地面后续铺装要求——铺砖与铺地板的注意事项",
+      "stage": "3.施工工程",
+      "category": "3.7.3 地暖施工与回填",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0572",
+      "title": "地暖管损伤修复方法——施工中被打穿的应急处理",
+      "stage": "3.施工工程",
+      "category": "3.7.3 地暖施工与回填",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0573",
+      "title": "地暖能耗测算与节能使用技巧",
+      "stage": "3.施工工程",
+      "category": "3.7.4 地暖温控与能耗管理",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0574",
+      "title": "分室温控方案设计——电热执行器与温控器配置",
+      "stage": "3.施工工程",
+      "category": "3.7.4 地暖温控与能耗管理",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0575",
+      "title": "智能地暖温控方案——远程控制与学习型节能",
+      "stage": "3.施工工程",
+      "category": "3.7.4 地暖温控与能耗管理",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0576",
+      "title": "地暖使用中的窗户冷凝水问题——成因与解决",
+      "stage": "3.施工工程",
+      "category": "3.7.4 地暖温控与能耗管理",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0577",
+      "title": "水地暖管路清洗周期与方法",
+      "stage": "3.施工工程",
+      "category": "3.7.5 地暖维护与故障",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0578",
+      "title": "分集水器维护指南——接口漏水与密封圈老化",
+      "stage": "3.施工工程",
+      "category": "3.7.5 地暖维护与故障",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0579",
+      "title": "地暖常见故障诊断与排除——某回路不热与局部过热",
+      "stage": "3.施工工程",
+      "category": "3.7.5 地暖维护与故障",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0580",
+      "title": "地暖系统保养清单——采暖季前后的维护计划",
+      "stage": "3.施工工程",
+      "category": "3.7.5 地暖维护与故障",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0581",
+      "title": "橱柜安装施工规范与标准流程",
+      "stage": "3.施工工程",
+      "category": "3.8.1 橱柜安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0582",
+      "title": "嵌入式家电尺寸预留标准——冰箱、蒸烤箱、洗碗机",
+      "stage": "3.施工工程",
+      "category": "3.8.1 橱柜安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0583",
+      "title": "台面拼接工艺对比——无缝拼接vs明缝拼接",
+      "stage": "3.施工工程",
+      "category": "3.8.1 橱柜安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0584",
+      "title": "橱柜与水电配合清单——安装前必须确认的接口",
+      "stage": "3.施工工程",
+      "category": "3.8.1 橱柜安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0585",
+      "title": "柜体与墙面缝隙处理与收口密封",
+      "stage": "3.施工工程",
+      "category": "3.8.1 橱柜安装",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0586",
+      "title": "橱柜安装验收清单——门板、五金、台面、密封逐项检查",
+      "stage": "3.施工工程",
+      "category": "3.8.1 橱柜安装",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0587",
+      "title": "马桶坑距测量与选型——地排与壁挂式安装要点",
+      "stage": "3.施工工程",
+      "category": "3.8.2 卫浴安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0588",
+      "title": "花洒安装与水压问题排查",
+      "stage": "3.施工工程",
+      "category": "3.8.2 卫浴安装",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0589",
+      "title": "地漏安装标准与防臭方案",
+      "stage": "3.施工工程",
+      "category": "3.8.2 卫浴安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0590",
+      "title": "浴室柜安装与水管接口配合",
+      "stage": "3.施工工程",
+      "category": "3.8.2 卫浴安装",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0591",
+      "title": "卫浴五金安装——毛巾架、纸巾架、扶手的高度与固定规范",
+      "stage": "3.施工工程",
+      "category": "3.8.2 卫浴安装",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0592",
+      "title": "卫浴水电接口尺寸清单——标准间距与定位规范",
+      "stage": "3.施工工程",
+      "category": "3.8.2 卫浴安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0593",
+      "title": "淋浴房安装与防水——挡水条预埋与玻璃门密封",
+      "stage": "3.施工工程",
+      "category": "3.8.2 卫浴安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0594",
+      "title": "卫浴安装验收清单——通水测试与密封检查",
+      "stage": "3.施工工程",
+      "category": "3.8.2 卫浴安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0595",
+      "title": "断桥铝窗安装施工规范——固定、密封与排水",
+      "stage": "3.施工工程",
+      "category": "3.8.3 门窗安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0596",
+      "title": "门窗渗漏防治——洞口渗漏与本体渗漏的区分处理",
+      "stage": "3.施工工程",
+      "category": "3.8.3 门窗安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0597",
+      "title": "室内门安装标准——门缝、合页与门吸规范",
+      "stage": "3.施工工程",
+      "category": "3.8.3 门窗安装",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0598",
+      "title": "门窗密封与漏风处理——密封条老化与五金调节",
+      "stage": "3.施工工程",
+      "category": "3.8.3 门窗安装",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0599",
+      "title": "门窗选购指南——型材壁厚、玻璃配置与五金品牌",
+      "stage": "3.施工工程",
+      "category": "3.8.3 门窗安装",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0600",
+      "title": "门窗安装验收清单——密封、排水、变形逐项检查",
+      "stage": "3.施工工程",
+      "category": "3.8.3 门窗安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0601",
+      "title": "各类型地板铺装规范——实木、复合、SPC的铺装方式对比",
+      "stage": "3.施工工程",
+      "category": "3.8.4 地板铺装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0602",
+      "title": "地面平整度要求与检测——铺地板前的地面验收",
+      "stage": "3.施工工程",
+      "category": "3.8.4 地板铺装",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0603",
+      "title": "伸缩缝与收口条标准——防止地板起拱的关键",
+      "stage": "3.施工工程",
+      "category": "3.8.4 地板铺装",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0604",
+      "title": "地板受潮起拱预防——防潮膜、含水率与地暖升温控制",
+      "stage": "3.施工工程",
+      "category": "3.8.4 地板铺装",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0605",
+      "title": "地暖房地板选择——地暖专用地板与甲醛释放控制",
+      "stage": "3.施工工程",
+      "category": "3.8.4 地板铺装",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0606",
+      "title": "地板异响问题排查与修复——从原因到解决方案",
+      "stage": "3.施工工程",
+      "category": "3.8.4 地板铺装",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0607",
+      "title": "开关面板安装规范——底盒配合与接线标准",
+      "stage": "3.施工工程",
+      "category": "3.8.5 开关面板与灯具安装",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0608",
+      "title": "智能开关接线指南——零线版本与单火线版本",
+      "stage": "3.施工工程",
+      "category": "3.8.5 开关面板与灯具安装",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0609",
+      "title": "灯具安装承重要求与安全规范",
+      "stage": "3.施工工程",
+      "category": "3.8.5 开关面板与灯具安装",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0610",
+      "title": "灯具接线安全规范——端子连接与接地要求",
+      "stage": "3.施工工程",
+      "category": "3.8.5 开关面板与灯具安装",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0611",
+      "title": "开关面板与灯具安装验收——功能测试与安全检查",
+      "stage": "3.施工工程",
+      "category": "3.8.5 开关面板与灯具安装",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0612",
+      "title": "嵌入式家电散热方案——冰箱、蒸烤箱的通风设计",
+      "stage": "3.施工工程",
+      "category": "3.8.6 嵌入式家电安装配合",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0613",
+      "title": "嵌入式家电水电预留清单——安装前必须确认的接口",
+      "stage": "3.施工工程",
+      "category": "3.8.6 嵌入式家电安装配合",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0614",
+      "title": "嵌入式家电维修可达性设计——前置拆卸与检修空间",
+      "stage": "3.施工工程",
+      "category": "3.8.6 嵌入式家电安装配合",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0615",
+      "title": "嵌入式家电与橱柜面板配合——定制面板安装要点",
+      "stage": "3.施工工程",
+      "category": "3.8.6 嵌入式家电安装配合",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0616",
+      "title": "嵌入式家电安装验收——尺寸匹配、散热、接口与功能测试",
+      "stage": "3.施工工程",
+      "category": "3.8.6 嵌入式家电安装配合",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0617",
+      "title": "主材安装标准顺序图——先柜后地还是先地后柜",
+      "stage": "3.施工工程",
+      "category": "3.8.7 主材安装顺序与协调",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0618",
+      "title": "各主材安装时间间隔要求——养护期与干燥期管理",
+      "stage": "3.施工工程",
+      "category": "3.8.7 主材安装顺序与协调",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0619",
+      "title": "主材协调管理清单——多商家进场时间与成品保护",
+      "stage": "3.施工工程",
+      "category": "3.8.7 主材安装顺序与协调",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0620",
+      "title": "安装冲突预防方案——常见冲突场景与应对",
+      "stage": "3.施工工程",
+      "category": "3.8.7 主材安装顺序与协调",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0621",
+      "title": "水路打压验收标准——0.8MPa保压30分钟以上",
+      "stage": "4.验收标准",
+      "category": "4.1.1 水路验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0622",
+      "title": "管材品牌鉴别与核对——防止偷换杂牌管",
+      "stage": "4.验收标准",
+      "category": "4.1.1 水路验收",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0623",
+      "title": "冷热水管间距规范与走向标准",
+      "stage": "4.验收标准",
+      "category": "4.1.1 水路验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0624",
+      "title": "隐蔽工程拍照存档要求——管路走向记录与标注",
+      "stage": "4.验收标准",
+      "category": "4.1.1 水路验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0625",
+      "title": "水路验收通水与通球试验——排水管通畅性检测",
+      "stage": "4.验收标准",
+      "category": "4.1.1 水路验收",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0626",
+      "title": "水路打压不合格处理——压力下降的排查与修复",
+      "stage": "4.验收标准",
+      "category": "4.1.1 水路验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0627",
+      "title": "马桶移位水管验收——移位器选型与排水坡度要求",
+      "stage": "4.验收标准",
+      "category": "4.1.1 水路验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0628",
+      "title": "水路验收清单与签字流程——封槽前的最后把关",
+      "stage": "4.验收标准",
+      "category": "4.1.1 水路验收",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0629",
+      "title": "总水阀位置与给水管径验收——主阀位置与管径匹配",
+      "stage": "4.验收标准",
+      "category": "4.1.1 水路验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0630",
+      "title": "水管走顶vs走地验收差异——走顶走地的优缺点与验收要点",
+      "stage": "4.验收标准",
+      "category": "4.1.1 水路验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0631",
+      "title": "台盆排水方式验收——45度墙排vs90度地排",
+      "stage": "4.验收标准",
+      "category": "4.1.1 水路验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0632",
+      "title": "冰箱与监控独立回路验收——出门断电不断冰箱",
+      "stage": "4.验收标准",
+      "category": "4.1.1 水路验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0633",
+      "title": "电路验收清单与回路配置——封槽前必查项目",
+      "stage": "4.验收标准",
+      "category": "4.1.2 电路验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0634",
+      "title": "插座接线极性验收——左零右相上接地规范",
+      "stage": "4.验收标准",
+      "category": "4.1.2 电路验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0635",
+      "title": "绝缘电阻测试验收——500V兆欧表逐回路检测",
+      "stage": "4.验收标准",
+      "category": "4.1.2 电路验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0636",
+      "title": "线径与管径匹配验收——穿线率不超过40%",
+      "stage": "4.验收标准",
+      "category": "4.1.2 电路验收",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0637",
+      "title": "强弱电间距与分管验收——防止信号干扰",
+      "stage": "4.验收标准",
+      "category": "4.1.2 电路验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0638",
+      "title": "开槽规范验收——承重墙禁横槽与开槽深度要求",
+      "stage": "4.验收标准",
+      "category": "4.1.2 电路验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0639",
+      "title": "弱电系统验收——网线cat6分类别与弱电箱配置",
+      "stage": "4.验收标准",
+      "category": "4.1.2 电路验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0640",
+      "title": "全屋通电测试与漏保验收——逐回路模拟跳闸",
+      "stage": "4.验收标准",
+      "category": "4.1.2 电路验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0641",
+      "title": "闭水试验标准操作——蓄水高度时间与楼下检查",
+      "stage": "4.验收标准",
+      "category": "4.1.3 防水验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0642",
+      "title": "防水层厚度检测——涂刷遍数与厚度验收方法",
+      "stage": "4.验收标准",
+      "category": "4.1.3 防水验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0643",
+      "title": "防水高度验收——淋浴区2.0m与其他区域标准",
+      "stage": "4.验收标准",
+      "category": "4.1.3 防水验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0644",
+      "title": "闭水试验不合格处理——渗漏排查与返工流程",
+      "stage": "4.验收标准",
+      "category": "4.1.3 防水验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0645",
+      "title": "淋水试验验收——墙面防水淋水检测方法",
+      "stage": "4.验收标准",
+      "category": "4.1.3 防水验收",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0646",
+      "title": "防水关键节点验收——管根地漏阴阳角附加层",
+      "stage": "4.验收标准",
+      "category": "4.1.3 防水验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0647",
+      "title": "防水验收清单与签字流程——8项必查清单",
+      "stage": "4.验收标准",
+      "category": "4.1.3 防水验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0648",
+      "title": "渗漏率分析与防水材料验收——国内住宅渗漏数据与材料选择",
+      "stage": "4.验收标准",
+      "category": "4.1.3 防水验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0649",
+      "title": "闭水试验楼下配合与沟通模板——邻居不在家的应对方案",
+      "stage": "4.验收标准",
+      "category": "4.1.3 防水验收",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0650",
+      "title": "防水保修期与维权——最低5年保修的法律依据",
+      "stage": "4.验收标准",
+      "category": "4.1.3 防水验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0651",
+      "title": "地暖盘管打压标准——回填前0.6MPa保压1小时",
+      "stage": "4.验收标准",
+      "category": "4.1.4 地暖打压与验收",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0652",
+      "title": "回填施工管路保护验收——带压回填与损伤预防",
+      "stage": "4.验收标准",
+      "category": "4.1.4 地暖打压与验收",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0653",
+      "title": "地暖保温层与反射膜验收——热量损失预防",
+      "stage": "4.验收标准",
+      "category": "4.1.4 地暖打压与验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0654",
+      "title": "盘管间距与弯曲半径验收——热均匀性与防折损",
+      "stage": "4.验收标准",
+      "category": "4.1.4 地暖打压与验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0655",
+      "title": "地暖回填养护与伸缩缝验收——防裂与热膨胀缓冲",
+      "stage": "4.验收标准",
+      "category": "4.1.4 地暖打压与验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0656",
+      "title": "隐蔽工程拍照存档规范——角度尺寸与管路标注",
+      "stage": "4.验收标准",
+      "category": "4.1.5 隐蔽工程存档",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0657",
+      "title": "水电管路走向图绘制——手绘标注与电子存档",
+      "stage": "4.验收标准",
+      "category": "4.1.5 隐蔽工程存档",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0658",
+      "title": "隐蔽工程存档清单模板——各工种存档内容汇总",
+      "stage": "4.验收标准",
+      "category": "4.1.5 隐蔽工程存档",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0659",
+      "title": "存档资料电子化管理——云盘备份与分类方案",
+      "stage": "4.验收标准",
+      "category": "4.1.5 隐蔽工程存档",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0660",
+      "title": "隐蔽工程存档在二手房交易中的价值——资料完整影响成交价",
+      "stage": "4.验收标准",
+      "category": "4.1.5 隐蔽工程存档",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0661",
+      "title": "瓷砖空鼓率检测——空鼓锤敲击法与合格标准",
+      "stage": "4.验收标准",
+      "category": "4.2.1 瓷砖验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0662",
+      "title": "瓷砖平整度与接缝检测——2m靠尺与塞尺验收法",
+      "stage": "4.验收标准",
+      "category": "4.2.1 瓷砖验收",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0663",
+      "title": "卫生间地面排水坡度验收——泼水测试与地漏排水",
+      "stage": "4.验收标准",
+      "category": "4.2.1 瓷砖验收",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0664",
+      "title": "瓷砖缝隙验收——缝宽一致与十字卡使用",
+      "stage": "4.验收标准",
+      "category": "4.2.1 瓷砖验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0665",
+      "title": "阴阳角方正度验收——角尺检测与90°标准",
+      "stage": "4.验收标准",
+      "category": "4.2.1 瓷砖验收",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0666",
+      "title": "墙地砖对花对缝验收——图案连续与纹理对应",
+      "stage": "4.验收标准",
+      "category": "4.2.1 瓷砖验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0667",
+      "title": "瓷砖空鼓返工流程——取出重贴与成品保护",
+      "stage": "4.验收标准",
+      "category": "4.2.1 瓷砖验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0668",
+      "title": "瓷砖色差与崩边崩瓷验收——材料缺陷与施工损伤区分",
+      "stage": "4.验收标准",
+      "category": "4.2.1 瓷砖验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0669",
+      "title": "瓷砖验收清单与记录——10项必查项目",
+      "stage": "4.验收标准",
+      "category": "4.2.1 瓷砖验收",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0670",
+      "title": "瓷砖美缝前验收——缝隙清理与干燥度检查",
+      "stage": "4.验收标准",
+      "category": "4.2.1 瓷砖验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0671",
+      "title": "吊顶龙骨间距与稳固性验收——主副龙骨标准",
+      "stage": "4.验收标准",
+      "category": "4.2.2 吊顶验收",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0672",
+      "title": "石膏板拼缝处理验收——防裂工艺检查",
+      "stage": "4.验收标准",
+      "category": "4.2.2 吊顶验收",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0673",
+      "title": "吊顶平整度与标高验收——2m靠尺与水平仪检测",
+      "stage": "4.验收标准",
+      "category": "4.2.2 吊顶验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0674",
+      "title": "检修口预留验收——尺寸位置与可开启性",
+      "stage": "4.验收标准",
+      "category": "4.2.2 吊顶验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0675",
+      "title": "吊顶与墙面交接处防裂验收——伸缩缝与密封胶",
+      "stage": "4.验收标准",
+      "category": "4.2.2 吊顶验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0676",
+      "title": "吊顶验收清单——6项必查与记录签署",
+      "stage": "4.验收标准",
+      "category": "4.2.2 吊顶验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0677",
+      "title": "墙面平整度验收——2m靠尺塞尺检测法",
+      "stage": "4.验收标准",
+      "category": "4.2.3 墙面基层验收",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0678",
+      "title": "墙面阴阳角方正度与垂直度验收",
+      "stage": "4.验收标准",
+      "category": "4.2.3 墙面基层验收",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0679",
+      "title": "墙面裂纹与砂眼检查——夜间侧光验收法",
+      "stage": "4.验收标准",
+      "category": "4.2.3 墙面基层验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0680",
+      "title": "墙面基层验收清单——6项必查与签字流程",
+      "stage": "4.验收标准",
+      "category": "4.2.3 墙面基层验收",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0681",
+      "title": "新老墙交接处挂网验收——防裂网覆盖与固定",
+      "stage": "4.验收标准",
+      "category": "4.2.3 墙面基层验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0682",
+      "title": "原腻子层铲除验收——基层处理到位确认",
+      "stage": "4.验收标准",
+      "category": "4.2.3 墙面基层验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0683",
+      "title": "定制柜体尺寸与现场吻合度验收",
+      "stage": "4.验收标准",
+      "category": "4.2.4 木工验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0684",
+      "title": "柜门开合与五金件验收——缝隙一致与顺畅度",
+      "stage": "4.验收标准",
+      "category": "4.2.4 木工验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0685",
+      "title": "木工收口与接缝验收——收口条与密封处理",
+      "stage": "4.验收标准",
+      "category": "4.2.4 木工验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0686",
+      "title": "隔墙稳固性与隔音验收——轻钢龙骨隔墙检查",
+      "stage": "4.验收标准",
+      "category": "4.2.4 木工验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0687",
+      "title": "木门套与门扇安装验收——垂直度与开合测试",
+      "stage": "4.验收标准",
+      "category": "4.2.4 木工验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0688",
+      "title": "门窗套与踢脚线安装验收——固定与拼接检查",
+      "stage": "4.验收标准",
+      "category": "4.2.4 木工验收",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0689",
+      "title": "木工验收清单——7项必查与记录签署",
+      "stage": "4.验收标准",
+      "category": "4.2.4 木工验收",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0690",
+      "title": "整改单编写与签署——问题记录与责任明确",
+      "stage": "4.验收标准",
+      "category": "4.2.5 中期整改管理",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0691",
+      "title": "整改优先级排序原则——影响后续工序的问题优先",
+      "stage": "4.验收标准",
+      "category": "4.2.5 中期整改管理",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0692",
+      "title": "整改后复验流程——不信任口头承诺必须重新验收",
+      "stage": "4.验收标准",
+      "category": "4.2.5 中期整改管理",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0693",
+      "title": "整改工期管理——整改期限约定与延误处理",
+      "stage": "4.验收标准",
+      "category": "4.2.5 中期整改管理",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0694",
+      "title": "整改工程量与费用确认——返工费用由谁承担",
+      "stage": "4.验收标准",
+      "category": "4.2.5 中期整改管理",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0695",
+      "title": "中期验收记录签署——三方确认后方可进入下一阶段",
+      "stage": "4.验收标准",
+      "category": "4.2.5 中期整改管理",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0696",
+      "title": "竣工验收程序与三方角色——施工方自检→监理初验→业主验收",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0697",
+      "title": "竣工验收清单模板——按空间逐项检查",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0698",
+      "title": "竣工验收记录与保修单签署——保修期起始日期确认",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0699",
+      "title": "验收避坑5大原则——先验后签与证据保留",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0700",
+      "title": "竣工验收资料收集——合同报价单图纸照片保修单归档",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0701",
+      "title": "竣工验收按空间分项清单——客厅卧室厨房卫生间逐项核对",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0702",
+      "title": "竣工验收文件资料核查——三书一表一证齐全",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0703",
+      "title": "入户门与门窗竣工验收——划痕密封与五金检查",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0704",
+      "title": "墙面地面竣工验收——空鼓裂缝与起沙全面排查",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0705",
+      "title": "水电竣工验收——全屋通水通电与漏保测试",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0706",
+      "title": "顶面梁柱与厨卫管道竣工验收——裂缝与渗漏排查",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0707",
+      "title": "竣工验收问题记录与整改要求——书面记录法律效力",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0708",
+      "title": "竣工验收后入住前维护要点——通风除味与成品保护",
+      "stage": "4.验收标准",
+      "category": "4.3.1 全面检查清单",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0709",
+      "title": "甲醛检测时机与方法——CMA实验室vs便携仪vs试纸",
+      "stage": "4.验收标准",
+      "category": "4.3.2 环保检测",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0710",
+      "title": "TVOC与苯系物检测——装修有害气体全项检测",
+      "stage": "4.验收标准",
+      "category": "4.3.2 环保检测",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0711",
+      "title": "甲醛超标治理方法对比——通风vs活性炭vs光触媒",
+      "stage": "4.验收标准",
+      "category": "4.3.2 环保检测",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0712",
+      "title": "板材甲醛释放等级与环保选材——E0/E1/ENF级区别",
+      "stage": "4.验收标准",
+      "category": "4.3.2 环保检测",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0713",
+      "title": "涂料VOC检测——GB 18582-2020涂料有害物质标准",
+      "stage": "4.验收标准",
+      "category": "4.3.2 环保检测",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0714",
+      "title": "入住后甲醛持续监测——长期释放与季节波动",
+      "stage": "4.验收标准",
+      "category": "4.3.2 环保检测",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0715",
+      "title": "儿童房环保特殊要求——ENF级板材与零甲醛概念",
+      "stage": "4.验收标准",
+      "category": "4.3.2 环保检测",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0716",
+      "title": "环保检测法律效力与CMA资质——2026年新规解读",
+      "stage": "4.验收标准",
+      "category": "4.3.2 环保检测",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0717",
+      "title": "全屋通电功能测试——逐回路逐开关逐插座验收",
+      "stage": "4.验收标准",
+      "category": "4.3.3 功能测试",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0718",
+      "title": "全屋通水功能测试——水压排水热水逐一检查",
+      "stage": "4.验收标准",
+      "category": "4.3.3 功能测试",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0719",
+      "title": "暖通空调功能测试——制热制冷排水与新风检测",
+      "stage": "4.验收标准",
+      "category": "4.3.3 功能测试",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0720",
+      "title": "厨卫设备功能测试——烟机灶具洗碗机与卫浴逐一检查",
+      "stage": "4.验收标准",
+      "category": "4.3.3 功能测试",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0721",
+      "title": "门窗五金功能测试——开关密封锁具与五金件",
+      "stage": "4.验收标准",
+      "category": "4.3.3 功能测试",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0722",
+      "title": "智能家居功能测试——设备联网场景联动与稳定性",
+      "stage": "4.验收标准",
+      "category": "4.3.3 功能测试",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0723",
+      "title": "地暖系统功能测试——升温效果与温控器校验",
+      "stage": "4.验收标准",
+      "category": "4.3.3 功能测试",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0724",
+      "title": "安防与消防功能测试——门禁监控烟感与应急照明",
+      "stage": "4.验收标准",
+      "category": "4.3.3 功能测试",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0725",
+      "title": "装修保修期限与范围——法定最低保修与合同约定",
+      "stage": "4.验收标准",
+      "category": "4.3.4 保修条款确认",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0726",
+      "title": "隐蔽工程保修特殊性——封槽后无法直观检查",
+      "stage": "4.验收标准",
+      "category": "4.3.4 保修条款确认",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0727",
+      "title": "保修期内外界定与免责条款——什么情况不保修",
+      "stage": "4.验收标准",
+      "category": "4.3.4 保修条款确认",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0728",
+      "title": "保修报修流程与书面记录——口头报修无效",
+      "stage": "4.验收标准",
+      "category": "4.3.4 保修条款确认",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0729",
+      "title": "保修到期前集中排查——避免过期后自费维修",
+      "stage": "4.验收标准",
+      "category": "4.3.4 保修条款确认",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0730",
+      "title": "装修质保金扣留——尾款作为维修保障",
+      "stage": "4.验收标准",
+      "category": "4.3.4 保修条款确认",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0731",
+      "title": "装修档案清单——竣工交付必须归档的文件",
+      "stage": "4.验收标准",
+      "category": "4.3.5 交付档案整理",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0732",
+      "title": "水电竣工图归档——管线走向照片与视频存档",
+      "stage": "4.验收标准",
+      "category": "4.3.5 交付档案整理",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0733",
+      "title": "材料采购凭证归档——品牌型号与检测报告留存",
+      "stage": "4.验收标准",
+      "category": "4.3.5 交付档案整理",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0734",
+      "title": "验收记录签署与存档——三方签字法律效力",
+      "stage": "4.验收标准",
+      "category": "4.3.5 交付档案整理",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0735",
+      "title": "装修前后对比照片归档——维权与整改依据",
+      "stage": "4.验收标准",
+      "category": "4.3.5 交付档案整理",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0736",
+      "title": "装修档案电子化备份——云端存储与家庭共享",
+      "stage": "4.验收标准",
+      "category": "4.3.5 交付档案整理",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0737",
+      "title": "空鼓锤使用方法——瓷砖墙面空鼓检测实操",
+      "stage": "4.验收标准",
+      "category": "4.4.1 验收工具使用",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0738",
+      "title": "2m靠尺与塞尺使用——平整度垂直度检测实操",
+      "stage": "4.验收标准",
+      "category": "4.4.1 验收工具使用",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0739",
+      "title": "相位检测仪使用——插座接线安全性检测实操",
+      "stage": "4.验收标准",
+      "category": "4.4.1 验收工具使用",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0740",
+      "title": "兆欧表与打压泵使用——绝缘电阻与水压检测实操",
+      "stage": "4.验收标准",
+      "category": "4.4.1 验收工具使用",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0741",
+      "title": "管道内窥镜使用——排水管道内部隐蔽检测",
+      "stage": "4.验收标准",
+      "category": "4.4.1 验收工具使用",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0742",
+      "title": "激光水平仪使用——水平度垂直度毫米级检测",
+      "stage": "4.验收标准",
+      "category": "4.4.1 验收工具使用",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0743",
+      "title": "第三方验房机构选择——资质设备与口碑三维度",
+      "stage": "4.验收标准",
+      "category": "4.4.2 第三方验收服务",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0744",
+      "title": "第三方验房收费参考——毛坯房与精装房价格区间",
+      "stage": "4.验收标准",
+      "category": "4.4.2 第三方验收服务",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0745",
+      "title": "个人验房师vs验房机构——选择建议与利弊",
+      "stage": "4.验收标准",
+      "category": "4.4.2 第三方验收服务",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0746",
+      "title": "验房报告的维权价值——法律效力与整改依据",
+      "stage": "4.验收标准",
+      "category": "4.4.2 第三方验收服务",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0747",
+      "title": "验房服务流程与注意事项——预约到场报告全程",
+      "stage": "4.验收标准",
+      "category": "4.4.2 第三方验收服务",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0748",
+      "title": "验收争议处理——施工方不认可问题怎么办",
+      "stage": "4.验收标准",
+      "category": "4.4.3 验收常见争议处理",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0749",
+      "title": "验收不合格拒绝收房——法律权利与操作流程",
+      "stage": "4.验收标准",
+      "category": "4.4.3 验收常见争议处理",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0750",
+      "title": "装修验收维权路径——协商/投诉/仲裁/诉讼",
+      "stage": "4.验收标准",
+      "category": "4.4.3 验收常见争议处理",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0751",
+      "title": "油烟机选购核心参数——风量风压与安装高度",
+      "stage": "5.家具家电",
+      "category": "5.1.1 油烟机与灶具",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0752",
+      "title": "燃气灶选购核心参数——热负荷热效率与安全",
+      "stage": "5.家具家电",
+      "category": "5.1.1 油烟机与灶具",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0753",
+      "title": "厨房家电能效标准——一级能效APF与3C认证",
+      "stage": "5.家具家电",
+      "category": "5.1.1 油烟机与灶具",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0754",
+      "title": "油烟机与吊柜深度匹配——避免突出一大截",
+      "stage": "5.家具家电",
+      "category": "5.1.1 油烟机与灶具",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0755",
+      "title": "厨房动线设计与家电布局——洗切炒黄金三角区",
+      "stage": "5.家具家电",
+      "category": "5.1.1 油烟机与灶具",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0756",
+      "title": "油烟机灶具套装vs分体选购——价格性能与售后对比",
+      "stage": "5.家具家电",
+      "category": "5.1.1 油烟机与灶具",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0757",
+      "title": "洗碗机套数选择——几套够用看家庭人口",
+      "stage": "5.家具家电",
+      "category": "5.1.2 洗碗机",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0758",
+      "title": "洗碗机嵌入式安装尺寸预留——柜门厚度与水电布局",
+      "stage": "5.家具家电",
+      "category": "5.1.2 洗碗机",
+      "riskLevel": "高",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0759",
+      "title": "洗碗机烘干方式——热风烘干优于余温烘干",
+      "stage": "5.家具家电",
+      "category": "5.1.2 洗碗机",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0760",
+      "title": "洗碗机使用成本——水耗电耗与耗材费用",
+      "stage": "5.家具家电",
+      "category": "5.1.2 洗碗机",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0761",
+      "title": "洗碗机与橱柜装修衔接——先锁型号再做柜",
+      "stage": "5.家具家电",
+      "category": "5.1.2 洗碗机",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0762",
+      "title": "蒸烤一体机vs独立蒸箱+烤箱——功能与效果权衡",
+      "stage": "5.家具家电",
+      "category": "5.1.3 蒸烤箱与微波炉",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0763",
+      "title": "嵌入式蒸烤箱安装——散热空间与隔热设计",
+      "stage": "5.家具家电",
+      "category": "5.1.3 蒸烤箱与微波炉",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0764",
+      "title": "嵌入式微波炉必要性与尺寸预留",
+      "stage": "5.家具家电",
+      "category": "5.1.3 蒸烤箱与微波炉",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0765",
+      "title": "蒸烤箱容量与温控——容量≥50L、上下独立温控",
+      "stage": "5.家具家电",
+      "category": "5.1.3 蒸烤箱与微波炉",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0766",
+      "title": "RO反渗透vs超滤净水器——过滤精度与出水速度",
+      "stage": "5.家具家电",
+      "category": "5.1.4 净水器与软水机",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0767",
+      "title": "软水机功能与适用场景——软水能不能喝",
+      "stage": "5.家具家电",
+      "category": "5.1.4 净水器与软水机",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0768",
+      "title": "净水器安装位置与空间要求——水槽下方预留",
+      "stage": "5.家具家电",
+      "category": "5.1.4 净水器与软水机",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0769",
+      "title": "净水器滤芯更换周期与费用——隐性长期成本",
+      "stage": "5.家具家电",
+      "category": "5.1.4 净水器与软水机",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0770",
+      "title": "厨房小家电收纳与台面规划——避免堆满台面",
+      "stage": "5.家具家电",
+      "category": "5.1.5 厨房小家电规划",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0771",
+      "title": "厨房小家电专用插座方案——带开关与USB组合",
+      "stage": "5.家具家电",
+      "category": "5.1.5 厨房小家电规划",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0772",
+      "title": "厨房动线尺寸与家电布局——黄金三角区",
+      "stage": "5.家具家电",
+      "category": "5.1.5 厨房小家电规划",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0773",
+      "title": "垃圾处理器选型与安装条件——下水管是否适合",
+      "stage": "5.家具家电",
+      "category": "5.1.6 垃圾处理器",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0774",
+      "title": "垃圾处理器使用禁忌——什么不能打",
+      "stage": "5.家具家电",
+      "category": "5.1.6 垃圾处理器",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0775",
+      "title": "垃圾处理器噪音与振动——日常使用体验",
+      "stage": "5.家具家电",
+      "category": "5.1.6 垃圾处理器",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0776",
+      "title": "洗烘一体机vs独立烘干机——烘干效果差异",
+      "stage": "5.家具家电",
+      "category": "5.2.1 洗烘套装与干衣机",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0777",
+      "title": "热泵式vs冷凝式干衣机——能耗与效果对比",
+      "stage": "5.家具家电",
+      "category": "5.2.1 洗烘套装与干衣机",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0778",
+      "title": "洗烘套装叠放与并排——空间规划与水电预留",
+      "stage": "5.家具家电",
+      "category": "5.2.1 洗烘套装与干衣机",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0779",
+      "title": "洗衣机容量与类型选择——滚筒vs波轮",
+      "stage": "5.家具家电",
+      "category": "5.2.1 洗烘套装与干衣机",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0780",
+      "title": "阳台洗衣机柜设计——防晒防水与水电布局",
+      "stage": "5.家具家电",
+      "category": "5.2.1 洗烘套装与干衣机",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0781",
+      "title": "洗衣机水电预留标准——进水排水与插座位置",
+      "stage": "5.家具家电",
+      "category": "5.2.1 洗烘套装与干衣机",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0782",
+      "title": "扫地机器人选购核心参数——导航避障与基站功能",
+      "stage": "5.家具家电",
+      "category": "5.2.2 扫地机器人与洗地机",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0783",
+      "title": "扫地机器人适用场景判断——不是所有家庭都适合",
+      "stage": "5.家具家电",
+      "category": "5.2.2 扫地机器人与洗地机",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0784",
+      "title": "洗地机选购核心参数——热风烘干与可拆卸滚刷",
+      "stage": "5.家具家电",
+      "category": "5.2.2 扫地机器人与洗地机",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0786",
+      "title": "扫地机器人基站位置与家具底部高度规划",
+      "stage": "5.家具家电",
+      "category": "5.2.2 扫地机器人与洗地机",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0787",
+      "title": "手持吸尘器选购——续航与吸力参数",
+      "stage": "5.家具家电",
+      "category": "5.2.3 吸尘器与蒸汽拖把",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0788",
+      "title": "蒸汽拖把地面兼容性——木地板慎用",
+      "stage": "5.家具家电",
+      "category": "5.2.3 吸尘器与蒸汽拖把",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0789",
+      "title": "清洁家电收纳与充电位设计——避免杂乱",
+      "stage": "5.家具家电",
+      "category": "5.2.3 吸尘器与蒸汽拖把",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0790",
+      "title": "智能清洁设备联动——扫地机+智能垃圾桶+晾衣架",
+      "stage": "5.家具家电",
+      "category": "5.2.4 智能清洁系统整合",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0791",
+      "title": "清洁设备供电与网络整合设计——充电器管理与Wi-Fi覆盖",
+      "stage": "5.家具家电",
+      "category": "5.2.4 智能清洁系统整合",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0792",
+      "title": "清洁自动化场景设计——定时清扫与勿扰模式",
+      "stage": "5.家具家电",
+      "category": "5.2.4 智能清洁系统整合",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0793",
+      "title": "除螨仪必要性评估——家有过敏人群建议配置",
+      "stage": "5.家具家电",
+      "category": "5.2.5 其他清洁设备",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0794",
+      "title": "管道疏通机家用必要性——偶尔堵塞可备",
+      "stage": "5.家具家电",
+      "category": "5.2.5 其他清洁设备",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0795",
+      "title": "窗帘清洗机与擦窗机器人——小众清洁设备评估",
+      "stage": "5.家具家电",
+      "category": "5.2.5 其他清洁设备",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0796",
+      "title": "中央空调vs分体空调选型——户型面积与预算决定",
+      "stage": "5.家具家电",
+      "category": "5.3.1 中央空调选购与安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0797",
+      "title": "中央空调制冷量计算与内机选型——按房间面积匹配备",
+      "stage": "5.家具家电",
+      "category": "5.3.1 中央空调选购与安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0798",
+      "title": "中央空调铜管规格与安装——冷媒管不允许有接头",
+      "stage": "5.家具家电",
+      "category": "5.3.1 中央空调选购与安装",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0799",
+      "title": "中央空调冷凝水管坡度与检修口预留——吊顶配合",
+      "stage": "5.家具家电",
+      "category": "5.3.1 中央空调选购与安装",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0800",
+      "title": "中央空调品牌对比与安装质量——三分设备七分安装",
+      "stage": "5.家具家电",
+      "category": "5.3.1 中央空调选购与安装",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0801",
+      "title": "中央空调内机噪音与安装位置——避开床头和书房",
+      "stage": "5.家具家电",
+      "category": "5.3.1 中央空调选购与安装",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0802",
+      "title": "分体空调匹数与面积匹配——1匹/1.5匹/2匹对应面积",
+      "stage": "5.家具家电",
+      "category": "5.3.2 分体空调选购",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0803",
+      "title": "空调安装5大隐形收费陷阱——铜管/支架/打孔/高空/漏保",
+      "stage": "5.家具家电",
+      "category": "5.3.2 分体空调选购",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0804",
+      "title": "空调外机位尺寸与安装条件——放不下就白买",
+      "stage": "5.家具家电",
+      "category": "5.3.2 分体空调选购",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0805",
+      "title": "空调孔预留与位置规划——防止冷风直吹与孔位不正",
+      "stage": "5.家具家电",
+      "category": "5.3.2 分体空调选购",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0806",
+      "title": "新风滤网更换周期与费用——长期隐性成本",
+      "stage": "5.家具家电",
+      "category": "5.3.3 新风系统维护",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0807",
+      "title": "新风管道清洗——风量下降与二次污染",
+      "stage": "5.家具家电",
+      "category": "5.3.3 新风系统维护",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0808",
+      "title": "新风vs开窗通风——什么时候开窗什么时候开新风",
+      "stage": "5.家具家电",
+      "category": "5.3.3 新风系统维护",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0809",
+      "title": "新风主机噪音控制——安装位置与减振",
+      "stage": "5.家具家电",
+      "category": "5.3.3 新风系统维护",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0810",
+      "title": "踢脚暖vs墙暖vs地暖——采暖方式对比选择",
+      "stage": "5.家具家电",
+      "category": "5.3.4 新型采暖方式",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0811",
+      "title": "石墨烯地暖评价——新技术谨慎选择",
+      "stage": "5.家具家电",
+      "category": "5.3.4 新型采暖方式",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0812",
+      "title": "电热地毯与移动采暖设备——临时补充方案",
+      "stage": "5.家具家电",
+      "category": "5.3.4 新型采暖方式",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0813",
+      "title": "空调定期清洗——滤网和翅片DIY清洗方法",
+      "stage": "5.家具家电",
+      "category": "5.3.5 空调与暖通系统维护",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0814",
+      "title": "地暖维护——管路清洗与壁挂炉保养",
+      "stage": "5.家具家电",
+      "category": "5.3.5 空调与暖通系统维护",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0815",
+      "title": "全屋暖通设备维护日历——统一管理延长设备寿命",
+      "stage": "5.家具家电",
+      "category": "5.3.5 空调与暖通系统维护",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0816",
+      "title": "燃气热水器vs电热水器vs空气能——全维度对比",
+      "stage": "5.家具家电",
+      "category": "5.4.1 热水器选择",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0817",
+      "title": "燃气热水器安装规范——排气烟道与安装位置",
+      "stage": "5.家具家电",
+      "category": "5.4.1 热水器选择",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0818",
+      "title": "热水器升数与家庭人口匹配——几升够用",
+      "stage": "5.家具家电",
+      "category": "5.4.1 热水器选择",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0819",
+      "title": "热水器能效与安全——3C认证与漏电保护",
+      "stage": "5.家具家电",
+      "category": "5.4.1 热水器选择",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0820",
+      "title": "嵌入式冰箱散热方式与橱柜预留——零嵌vs两侧散热",
+      "stage": "5.家具家电",
+      "category": "5.4.2 冰箱选择与预留",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0821",
+      "title": "冰箱容量与能效——几口人多大冰箱",
+      "stage": "5.家具家电",
+      "category": "5.4.2 冰箱选择与预留",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0822",
+      "title": "冰箱噪音——变频压缩机与安装位置",
+      "stage": "5.家具家电",
+      "category": "5.4.2 冰箱选择与预留",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0823",
+      "title": "冰箱开门角度与预留空间——嵌入式冰箱门打不开",
+      "stage": "5.家具家电",
+      "category": "5.4.2 冰箱选择与预留",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0824",
+      "title": "电视尺寸与观看距离匹配——买多大合适",
+      "stage": "5.家具家电",
+      "category": "5.4.3 电视与影音设备",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0825",
+      "title": "电视壁挂安装——预埋线管与加固背板",
+      "stage": "5.家具家电",
+      "category": "5.4.3 电视与影音设备",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0826",
+      "title": "投影仪vs电视——客厅选哪个",
+      "stage": "5.家具家电",
+      "category": "5.4.3 电视与影音设备",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0827",
+      "title": "音响系统布线与空间规划——5.1声道vs回音壁",
+      "stage": "5.家具家电",
+      "category": "5.4.3 电视与影音设备",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0828",
+      "title": "燃气灶选购——热负荷与热效率标准",
+      "stage": "5.家具家电",
+      "category": "5.4.4 其他生活家电",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0829",
+      "title": "油烟机安装高度与吊柜配合——侧吸vs顶吸",
+      "stage": "5.家具家电",
+      "category": "5.4.4 其他生活家电",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0830",
+      "title": "家电能效标识解读——一级二级三级差异",
+      "stage": "5.家具家电",
+      "category": "5.4.4 其他生活家电",
+      "riskLevel": "低",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0831",
+      "title": "沙发坐深与舒适度——坐深≥50cm才舒适",
+      "stage": "5.家具家电",
+      "category": "5.5.1 沙发选购",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0833",
+      "title": "沙发尺寸与客厅比例——太大挡阳台太小显空",
+      "stage": "5.家具家电",
+      "category": "5.5.1 沙发选购",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0834",
+      "title": "沙发材质选择——皮沙发vs布沙发",
+      "stage": "5.家具家电",
+      "category": "5.5.1 沙发选购",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0835",
+      "title": "沙发底部高度——扫地机器人能否进入",
+      "stage": "5.家具家电",
+      "category": "5.5.1 沙发选购",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0836",
+      "title": "沙发甲醛释放——软体家具甲醛超标高发",
+      "stage": "5.家具家电",
+      "category": "5.5.1 沙发选购",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0837",
+      "title": "床垫选购——独立袋装弹簧vs整网弹簧vs乳胶",
+      "stage": "5.家具家电",
+      "category": "5.5.2 床与床垫",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0838",
+      "title": "床垫甲醛超标——高价不等于环保",
+      "stage": "5.家具家电",
+      "category": "5.5.2 床与床垫",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0839",
+      "title": "床尺寸与卧室空间——1.5m还是1.8m床",
+      "stage": "5.家具家电",
+      "category": "5.5.2 床与床垫",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0840",
+      "title": "床架高度与床底收纳——高箱床vs排骨架",
+      "stage": "5.家具家电",
+      "category": "5.5.2 床与床垫",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0841",
+      "title": "床垫硬度选择——软硬适中最健康",
+      "stage": "5.家具家电",
+      "category": "5.5.2 床与床垫",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0842",
+      "title": "儿童床垫选择——护脊与安全",
+      "stage": "5.家具家电",
+      "category": "5.5.2 床与床垫",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0843",
+      "title": "餐桌尺寸与餐厅比例——不超过餐厅面积1/3",
+      "stage": "5.家具家电",
+      "category": "5.5.3 餐桌椅",
+      "riskLevel": "低",
+      "credibility": "D"
+    },
+    {
+      "id": "KN-0844",
+      "title": "餐桌材质——实木vs岩板vs大理石",
+      "stage": "5.家具家电",
+      "category": "5.5.3 餐桌椅",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0845",
+      "title": "书桌尺寸与人体工学——桌面高度72-76cm",
+      "stage": "5.家具家电",
+      "category": "5.5.4 书桌与工作区",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0846",
+      "title": "书房插座与线缆管理——桌面整洁方案",
+      "stage": "5.家具家电",
+      "category": "5.5.4 书桌与工作区",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0847",
+      "title": "书房照明——台灯+环境光避免屏幕反光",
+      "stage": "5.家具家电",
+      "category": "5.5.4 书桌与工作区",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0848",
+      "title": "板材环保等级——ENF>E0>E1级甲醛释放量",
+      "stage": "5.家具家电",
+      "category": "5.5.5 储物家具",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0849",
+      "title": "实木家具标识与真假鉴别——GB/T 3324-2017",
+      "stage": "5.家具家电",
+      "category": "5.5.5 储物家具",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0850",
+      "title": "全屋定制甲醛污染治理——通风+活性炭+空气净化器",
+      "stage": "5.家具家电",
+      "category": "5.5.5 储物家具",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0851",
+      "title": "伸缩折叠餐桌——小户型灵活就餐方案",
+      "stage": "5.家具家电",
+      "category": "5.5.3 餐桌椅",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0852",
+      "title": "餐椅扶手与通道宽度——带扶手餐椅的空间要求",
+      "stage": "5.家具家电",
+      "category": "5.5.3 餐桌椅",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0853",
+      "title": "升降桌选购——坐站交替办公的健康选择",
+      "stage": "5.家具家电",
+      "category": "5.5.4 书桌与工作区",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0854",
+      "title": "餐边柜功能定位——小餐厅收纳救星",
+      "stage": "5.家具家电",
+      "category": "5.5.5 储物家具",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0855",
+      "title": "开放式vs封闭式储物——防尘与展示的取舍",
+      "stage": "5.家具家电",
+      "category": "5.5.5 储物家具",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0856",
+      "title": "储物柜深度与格局——斗柜/书架/衣柜深度标准",
+      "stage": "5.家具家电",
+      "category": "5.5.5 储物家具",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0857",
+      "title": "儿童家具防倾倒安全——GB 28007强制要求",
+      "stage": "5.家具家电",
+      "category": "5.5.6 儿童家具",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0858",
+      "title": "儿童家具无锐角安全设计——圆角与倒角要求",
+      "stage": "5.家具家电",
+      "category": "5.5.6 儿童家具",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0859",
+      "title": "可成长型儿童家具——高度可调桌椅跟随发育",
+      "stage": "5.家具家电",
+      "category": "5.5.6 儿童家具",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0860",
+      "title": "儿童家具环保要求——甲醛限值比成人更严格",
+      "stage": "5.家具家电",
+      "category": "5.5.6 儿童家具",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0861",
+      "title": "上下铺安全——护栏高度与梯子设计",
+      "stage": "5.家具家电",
+      "category": "5.5.6 儿童家具",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0863",
+      "title": "藤编家具耐久性——PE仿藤vs天然藤",
+      "stage": "5.家具家电",
+      "category": "5.5.7 户外与阳台家具",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0864",
+      "title": "阳台折叠vs固定家具——小空间灵活方案",
+      "stage": "5.家具家电",
+      "category": "5.5.7 户外与阳台家具",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0865",
+      "title": "小阳台家具选型与布局——休闲区空间规划",
+      "stage": "5.家具家电",
+      "category": "5.5.7 户外与阳台家具",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0866",
+      "title": "嵌入式冰箱尺寸预留——深度/宽度/散热间隙",
+      "stage": "5.家具家电",
+      "category": "5.6.1 嵌入式家电尺寸预留",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0867",
+      "title": "嵌入式蒸烤箱预留——水电位置与散热空间",
+      "stage": "5.家具家电",
+      "category": "5.6.1 嵌入式家电尺寸预留",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0868",
+      "title": "嵌入式洗碗机预留——水电点位与排水管",
+      "stage": "5.家具家电",
+      "category": "5.6.1 嵌入式家电尺寸预留",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0869",
+      "title": "洗烘套装预留——叠放vs并排与水电规划",
+      "stage": "5.家具家电",
+      "category": "5.6.1 嵌入式家电尺寸预留",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0870",
+      "title": "嵌入式家电维修可达性——为售后留检修空间",
+      "stage": "5.家具家电",
+      "category": "5.6.1 嵌入式家电尺寸预留",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0871",
+      "title": "先定家具后装修——水电点位避让原则",
+      "stage": "5.家具家电",
+      "category": "5.6.2 家具尺寸与空间匹配",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0872",
+      "title": "沙发尺寸与客厅比例——L型vs直排选型",
+      "stage": "5.家具家电",
+      "category": "5.6.2 家具尺寸与空间匹配",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0874",
+      "title": "家具尺寸现场复核——图纸与实际偏差校正",
+      "stage": "5.家具家电",
+      "category": "5.6.2 家具尺寸与空间匹配",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0875",
+      "title": "家电家具进场标准时序——硬装尾→家电→保洁→家具",
+      "stage": "5.家具家电",
+      "category": "5.6.3 家电家具进场时序",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0877",
+      "title": "进场保护方案——地板/墙面/门框防护",
+      "stage": "5.家具家电",
+      "category": "5.6.3 家电家具进场时序",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0878",
+      "title": "质保卡管理与保修档案建立——电子化归档",
+      "stage": "5.家具家电",
+      "category": "5.6.4 家电家具保修管理",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0879",
+      "title": "延保服务性价比评估——哪些值得买哪些不值得",
+      "stage": "5.家具家电",
+      "category": "5.6.4 家电家具保修管理",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0880",
+      "title": "线上线下购买保修流程对比——网购vs实体店",
+      "stage": "5.家具家电",
+      "category": "5.6.4 家电家具保修管理",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0881",
+      "title": "开荒保洁标准5步流程——基础→除尘→厨卫→地面→补漏",
+      "stage": "6.入住维护",
+      "category": "6.1.1 开荒保洁",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0882",
+      "title": "装修顽固污渍处理——水泥/油漆/胶/美缝剂/蜡",
+      "stage": "6.入住维护",
+      "category": "6.1.1 开荒保洁",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0883",
+      "title": "专业开荒保洁服务选择——自营团队vs转包个体户",
+      "stage": "6.入住维护",
+      "category": "6.1.1 开荒保洁",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0884",
+      "title": "开荒保洁隐形收费陷阱——加价/玻璃费/除胶费",
+      "stage": "6.入住维护",
+      "category": "6.1.1 开荒保洁",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0885",
+      "title": "开荒保洁验收清单——6区32项检查点",
+      "stage": "6.入住维护",
+      "category": "6.1.1 开荒保洁",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0887",
+      "title": "甲醛检测两套标准——GB/T 18883 vs GB 50325",
+      "stage": "6.入住维护",
+      "category": "6.1.2 除甲醛与空气净化",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0888",
+      "title": "CMA检测机构选择——避免费检测陷阱",
+      "stage": "6.入住维护",
+      "category": "6.1.2 除甲醛与空气净化",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0889",
+      "title": "除甲醛方法效果对比——通风/活性炭/净化器/光触媒",
+      "stage": "6.入住维护",
+      "category": "6.1.2 除甲醛与空气净化",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0890",
+      "title": "绿植除醛实测——100盆绿萝日吸0.1mg远不够用",
+      "stage": "6.入住维护",
+      "category": "6.1.2 除甲醛与空气净化",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0891",
+      "title": "活性炭与空气净化器除醛——正确使用与更换周期",
+      "stage": "6.入住维护",
+      "category": "6.1.2 除甲醛与空气净化",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0892",
+      "title": "专业除甲醛公司选择——光触媒vs无光催化方案",
+      "stage": "6.入住维护",
+      "category": "6.1.2 除甲醛与空气净化",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0893",
+      "title": "甲醛致癌科学认知——WHO一类致癌物与儿童白血病关联",
+      "stage": "6.入住维护",
+      "category": "6.1.2 除甲醛与空气净化",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0894",
+      "title": "入住30天检查清单——电路/水路/排水/门窗/暖通",
+      "stage": "6.入住维护",
+      "category": "6.1.3 入住检查与调试",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0895",
+      "title": "入住常见问题诊断——水压/异味/异响/门缝",
+      "stage": "6.入住维护",
+      "category": "6.1.3 入住检查与调试",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0896",
+      "title": "入住3-6个月问题集中期——温湿度变化引发缺陷",
+      "stage": "6.入住维护",
+      "category": "6.1.3 入住检查与调试",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0897",
+      "title": "隐蔽工程入住后爆发——水电防水隐患识别",
+      "stage": "6.入住维护",
+      "category": "6.1.3 入住检查与调试",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0898",
+      "title": "保修期内报修流程——书面记录与证据保全",
+      "stage": "6.入住维护",
+      "category": "6.1.3 入住检查与调试",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0899",
+      "title": "保修期起算时间——交付之日而非竣工之日",
+      "stage": "6.入住维护",
+      "category": "6.1.3 入住检查与调试",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0900",
+      "title": "搬家流程总览——打包/搬运/定位/旧家交接",
+      "stage": "6.入住维护",
+      "category": "6.1.4 搬家规划",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0901",
+      "title": "搬家公司怎么选？费用怎么算才不花冤枉钱",
+      "stage": "6. 入住维护 → 6.1 入住前准备 → 6.1.4 搬家规划",
+      "category": "搬家公司选择与费用参考",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0902",
+      "title": "搬家物品怎么打包分类才不会乱？按房间+编号法高效拆包",
+      "stage": "6. 入住维护 → 6.1 入住前准备 → 6.1.4 搬家规划",
+      "category": "物品打包分类清单",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0903",
+      "title": "搬家前先做物品定位规划，搬完不用再挪一遍",
+      "stage": "6. 入住维护 → 6.1 入住前准备 → 6.1.4 搬家规划",
+      "category": "新家物品定位规划",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0904",
+      "title": "搬出旧家别忘水电燃气交接，避免替下一任租客买单",
+      "stage": "6. 入住维护 → 6.1 入住前准备 → 6.1.4 搬家规划",
+      "category": "旧家交接与收尾",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0905",
+      "title": "搬家怎么保护新家不被刮坏？门框墙角地面重点防护",
+      "stage": "6. 入住维护 → 6.1 入住前准备 → 6.1.4 搬家规划",
+      "category": "搬家保护与防损",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0906",
+      "title": "乳胶漆墙面怎么清洁保养不发黄不发霉？避免小裂变大裂",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.1 墙地面维护",
+      "category": "乳胶漆墙面日常维护",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0907",
+      "title": "瓷砖美缝变黑发霉怎么办？日常清洁和翻新方法",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.1 墙地面维护",
+      "category": "瓷砖与美缝维护",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0908",
+      "title": "木地板怎么打蜡保养？划痕和起翘怎么处理？",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.1 墙地面维护",
+      "category": "木地板保养与修复",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0909",
+      "title": "石材地面为什么需要结晶养护？不做会怎样？",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.1 墙地面维护",
+      "category": "石材地面养护",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0910",
+      "title": "壁纸墙布怎么清洁保养不起翘不发霉？",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.1 墙地面维护",
+      "category": "墙面壁纸/墙布维护",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0911",
+      "title": "地面瓷砖怎么清洁保养不发黑不滑？污渍处理方法",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.1 墙地面维护",
+      "category": "地面瓷砖日常清洁与防护",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0912",
+      "title": "花洒水垢堵塞出水变小？定期除垢和维护方法",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.2 水电设备维护",
+      "category": "水龙头花洒维护与除垢",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0913",
+      "title": "角阀软管多久换一次？不换可能爆管淹家",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.2 水电设备维护",
+      "category": "角阀软管更换周期与检查",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0914",
+      "title": "地漏返臭味怎么办？防臭芯定期清理和更换",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.2 水电设备维护",
+      "category": "地漏防臭维护",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0915",
+      "title": "漏保每月按一次测试键你做到了吗？空开跳闸排查方法",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.2 水电设备维护",
+      "category": "漏电保护器与空开定期检查",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0916",
+      "title": "北方冬季水管防冻措施，避免冻裂淹家",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.2 水电设备维护",
+      "category": "水管防冻与冬季维护",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0917",
+      "title": "插座发烫打火花怎么办？插座开关定期安全自查",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.2 水电设备维护",
+      "category": "插座开关安全检查",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0918",
+      "title": "柜门铰链吱吱响抽屉不顺滑？五金件定期润滑保养方法",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.3 五金件维护",
+      "category": "铰链滑轨润滑保养",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0919",
+      "title": "门窗密封条老化更换和锁具保养方法",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.3 五金件维护",
+      "category": "门窗五金维护",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0920",
+      "title": "卫浴五金件怎么防锈？毛巾架花洒杆生锈处理",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.3 五金件维护",
+      "category": "卫浴五金防锈与更换",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0921",
+      "title": "柜门关不严抽屉下垂？铰链调节和螺丝紧固方法",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.3 五金件维护",
+      "category": "柜体五金调节与紧固",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0922",
+      "title": "家里五金件多久换一次？各部件寿命和更换时间表",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.3 五金件维护",
+      "category": "五金件更换周期参考",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0923",
+      "title": "空调多久洗一次？自己洗还是请人？清洗不当影响制冷和健康",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.4 家电维护保养",
+      "category": "空调清洗与维护",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0924",
+      "title": "油烟机多久深度清洗一次？油垢积存有火灾风险",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.4 家电维护保养",
+      "category": "油烟机清洗与维护",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0925",
+      "title": "电热水器多久排垢一次？镁棒什么时候换？",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.4 家电维护保养",
+      "category": "热水器维护与排垢",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0926",
+      "title": "洗衣机内筒发霉有异味？定期清洁和门封保养方法",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.4 家电维护保养",
+      "category": "洗衣机内筒清洁与延寿",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0927",
+      "title": "梅雨季墙面发霉怎么预防和处理？不同墙面材料防潮方案",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.5 防潮防霉维护",
+      "category": "墙面防潮防霉方案",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0928",
+      "title": "衣柜受潮衣服发霉怎么办？柜体防潮日常维护方法",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.5 防潮防霉维护",
+      "category": "衣柜和柜体防潮",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0929",
+      "title": "卫生间密封胶发霉变黑怎么处理？防霉硅胶选择和日常维护",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.5 防潮防霉维护",
+      "category": "卫生间防霉维护",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0930",
+      "title": "除湿机怎么选？日除湿量和适用面积怎么对应？使用注意事项",
+      "stage": "6. 入住维护 → 6.2 日常维护 → 6.2.5 防潮防霉维护",
+      "category": "除湿机选型与使用指南",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0931",
+      "title": "墙面裂缝有几种？结构裂缝、温度裂缝、施工裂缝怎么区分",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.1 装修后开裂处理",
+      "category": "裂缝分类识别",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0932",
+      "title": "墙面裂缝怎么修才不会再裂？不同裂缝修补工艺",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.1 装修后开裂处理",
+      "category": "墙面裂缝修补方案",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0933",
+      "title": "吊顶裂缝修了又裂？石膏板接缝处理和吊顶裂缝根治方案",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.1 装修后开裂处理",
+      "category": "吊顶裂缝处理",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0934",
+      "title": "新砌墙与旧墙交接处裂缝最顽固？挂钢丝网是关键",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.1 装修后开裂处理",
+      "category": "新旧墙交接裂缝处理",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0935",
+      "title": "保修期内墙面裂缝怎么报修？装修公司推诿怎么办",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.1 装修后开裂处理",
+      "category": "裂缝保修期维修流程",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0936",
+      "title": "墙面渗水不知道哪里漏的？按位置和症状排查漏水源头",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.2 漏水渗水排查与维修",
+      "category": "漏水源头排查流程",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0937",
+      "title": "卫生间防水层失效怎么办？免砸砖修补还是重新做防水",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.2 漏水渗水排查与维修",
+      "category": "卫生间防水层失效维修",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0938",
+      "title": "水管漏水要砸墙吗？暗管漏水热成像定位和维修方法",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.2 漏水渗水排查与维修",
+      "category": "水管漏水排查与维修",
+      "riskLevel": "高",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0939",
+      "title": "窗户一下雨就渗水怎么办？窗框密封和排水孔排查",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.2 漏水渗水排查与维修",
+      "category": "窗框渗水维修",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0940",
+      "title": "家里漏水淹了楼下谁赔？业主和装修公司的责任划分",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.2 漏水渗水排查与维修",
+      "category": "漏水造成楼下损失的责任与赔偿",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0941",
+      "title": "保修期从交付之日起算而非竣工之日——红桥区法院判例确认",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.3 保修期内维修申请",
+      "category": "保修期起算时间与法律依据",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-0942",
+      "title": "防水5年是法定底线不是终身免责，施工缺陷超10年仍需担责",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.3 保修期内维修申请",
+      "category": "防水保修期与维权",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0943",
+      "title": "保修期内怎么报修才有效？必须书面留证防止被拖延过保",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.3 保修期内维修申请",
+      "category": "保修期内报修流程与书面留证",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0944",
+      "title": "装修公司不修怎么办？投诉、调解、诉讼三种维权途径对比",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.3 保修期内维修申请",
+      "category": "保修维权途径与成本",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0945",
+      "title": "保修到期前必须做一次全面排查，避免过保后自费维修",
+      "stage": "6. 入住维护 → 6.3 遗留问题处理 → 6.3.3 保修期内维修申请",
+      "category": "保修期到期前集中排查",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0946",
+      "title": "入住后东西越来越多放不下？收纳不足的诊断和优化方案",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.1 收纳优化升级",
+      "category": "入住后收纳不足诊断与优化",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0947",
+      "title": "衣柜挂衣区不够叠衣区太多？入住后衣柜格局改造方案",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.1 收纳优化升级",
+      "category": "衣柜格局改造",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0948",
+      "title": "厨房台面太乱怎么收纳？墙面挂件和柜内优化方案",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.1 收纳优化升级",
+      "category": "厨房收纳优化",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0949",
+      "title": "哪些收纳配件真的有用？洞洞板/挂钩/抽屉分隔实测推荐",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.1 收纳优化升级",
+      "category": "高性价比收纳配件推荐",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0950",
+      "title": "柜内/走廊/床底想加灯但没走线？无线感应灯充电方案",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.2 照明与氛围升级",
+      "category": "无线感应灯方案",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0951",
+      "title": "换什么灯泡色温合适？各房间色温选择和灯泡更换指南",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.2 照明与氛围升级",
+      "category": "灯泡更换与色温选型",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0952",
+      "title": "入住后怎么加氛围灯？灯带/射灯/落地灯低成本改造方案",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.2 照明与氛围升级",
+      "category": "氛围灯添加与改造",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0953",
+      "title": "入住后还能改智能开关吗？单火线/电池供电无线方案",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.3 智能家居升级",
+      "category": "入住后智能开关改造方案",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0954",
+      "title": "米家/HomeKit/涂鸦不同生态能不能混用？怎么统一管理",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.3 智能家居升级",
+      "category": "智能家居生态选择与混用",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0955",
+      "title": "智能家居怎么循序渐进添加？从入门到全屋的配置路线图",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.3 智能家居升级",
+      "category": "智能家居渐进式配置路径",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0956",
+      "title": "扫地机器人怎么选？激光导航vs视觉导航，避坑指南",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.3 智能家居升级",
+      "category": "扫地机器人选型与使用",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0957",
+      "title": "入住后觉得家里空荡荡怎么填？软装补充优先级和预算分配",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.4 软装迭代与升级",
+      "category": "入住后软装补充策略",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0958",
+      "title": "新家养什么绿植好养又好看？不同空间的绿植推荐",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.4 软装迭代与升级",
+      "category": "绿植选型与摆放",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0959",
+      "title": "换季怎么调软装让家常保新鲜感？低成本换季方案",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.4 软装迭代与升级",
+      "category": "换季软装调整方法",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0960",
+      "title": "哪些软装值得投资哪些随便买？软装性价比决策指南",
+      "stage": "6. 入住维护 → 6.4 居住优化 → 6.4.4 软装迭代与升级",
+      "category": "软装投资优先级",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0961",
+      "title": "清包/半包/全包/整装怎么选？四种模式全维度对比表",
+      "stage": "7. 装修管理与合同 → 7.1 装修模式选择 → 7.1.1 装修模式对比",
+      "category": "四种装修模式全维度对比",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0962",
+      "title": "清包真的省钱吗？清包模式的优缺点和适合人群",
+      "stage": "7. 装修管理与合同 → 7.1 装修模式选择 → 7.1.1 装修模式对比",
+      "category": "清包模式详解",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0963",
+      "title": "半包为什么是首次装修的首选？半包优缺点和注意事项",
+      "stage": "7. 装修管理与合同 → 7.1 装修模式选择 → 7.1.1 装修模式对比",
+      "category": "半包模式详解",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0964",
+      "title": "全包省心还是坑多？全包模式的增项套路和风险防范",
+      "stage": "7. 装修管理与合同 → 7.1 装修模式选择 → 7.1.1 装修模式对比",
+      "category": "全包模式详解与风险防范",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0965",
+      "title": "怎么判断装修公司靠不靠谱？六大维度筛选标准",
+      "stage": "7. 装修管理与合同 → 7.1 装修模式选择 → 7.1.2 装修公司筛选",
+      "category": "装修公司筛选标准与方法",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0966",
+      "title": "装修公司需要什么资质？三证一照怎么查真伪",
+      "stage": "7. 装修管理与合同 → 7.1 装修模式选择 → 7.1.2 装修公司筛选",
+      "category": "装修公司资质审查要点",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0967",
+      "title": "去装修公司工地看什么？在建工地考察清单和判断标准",
+      "stage": "7. 装修管理与合同 → 7.1 装修模式选择 → 7.1.2 装修公司筛选",
+      "category": "在建工地实地考察方法",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0968",
+      "title": "装修公司跑路怎么防范？预付款风险和分节点付款策略",
+      "stage": "7. 装修管理与合同 → 7.1 装修模式选择 → 7.1.2 装修公司筛选",
+      "category": "装修公司跑路风险防范",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0969",
+      "title": "独立设计师和装修公司设计师怎么选？费用/自由度/施工配合对比",
+      "stage": "7. 装修管理与合同 → 7.1 装修模式选择 → 7.1.3 独立设计师vs装修公司设计师",
+      "category": "独立设计师vs装修公司设计师对比",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0970",
+      "title": "设计师该出多少张图？全套施工图纸清单和深度标准",
+      "stage": "7. 装修管理与合同 → 7.1 装修模式选择 → 7.1.3 独立设计师vs装修公司设计师",
+      "category": "设计图纸标准深度要求",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0971",
+      "title": "装修要不要请第三方监理？监理的作用和费用",
+      "stage": "7. 装修管理与合同 → 7.1 装修模式选择 → 7.1.3 独立设计师vs装修公司设计师",
+      "category": "是否需要请第三方监理",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0972",
+      "title": "独立设计+自己找施工队可行吗？设计施工分离模式利弊分析",
+      "stage": "7. 装修管理与合同 → 7.1 装修模式选择 → 7.1.3 独立设计师vs装修公司设计师",
+      "category": "设计-施工分离模式的利弊",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0973",
+      "title": "装修合同哪些条款最关键？六大核心条款逐条解读",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.1 装修合同审核要点",
+      "category": "合同核心条款清单与解读",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0974",
+      "title": "报价单怎么看？逐项核对/漏项检查/工艺说明审核方法",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.1 装修合同审核要点",
+      "category": "报价单审核方法",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0975",
+      "title": "定金和订金一字之差亏万元！签约前必须搞清楚",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.1 装修合同审核要点",
+      "category": "定金与订金的法律区别",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0976",
+      "title": "装修合同里藏着哪些霸王条款？20个陷阱逐条拆解",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.1 装修合同审核要点",
+      "category": "合同常见陷阱与霸王条款识别",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0977",
+      "title": "违约责任怎么写才有约束力？工期/材料/质量三方违约条款设定",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.1 装修合同审核要点",
+      "category": "违约责任条款设置",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0978",
+      "title": "哪些增项合理哪些是坑？常见增项项目清单与合理性判断标准",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.2 增项管理",
+      "category": "常见增项项目与合理性判断",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0979",
+      "title": "增项不签字就不认！增项确认流程和金额上限约定方法",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.2 增项管理",
+      "category": "增项签字确认流程与金额上限",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0980",
+      "title": "被恶意增项了怎么办？增项纠纷维权路径与取证方法",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.2 增项管理",
+      "category": "增项纠纷案例与维权方法",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0981",
+      "title": "水电\"按实结算\"是最大增项坑！如何防范水电加价",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.2 增项管理",
+      "category": "水电\"按实结算\"风险防范",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0982",
+      "title": "装修付款怎么分阶段？标准付款节点比例与分批付款策略",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.3 付款管理",
+      "category": "标准付款节点比例",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0983",
+      "title": "尾款留多少才有保修约束力？保修金条款设计方法",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.3 付款管理",
+      "category": "尾款与保修金保留方案",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0984",
+      "title": "付款前必须核对什么？工程量审核与装修公司催款应对",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.3 付款管理",
+      "category": "付款审核与拖延应对",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0985",
+      "title": "装修预算怎么编才靠谱？80%执行预算+20%备用金原则",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.4 预算跟踪与对比",
+      "category": "预算编制方法与备用金",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0986",
+      "title": "钱花到哪了？预算跟踪表模板与超支原因分析",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.4 预算跟踪与对比",
+      "category": "预算跟踪表模板与超支原因",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0987",
+      "title": "预算超了怎么调整？超支后的预算再平衡策略",
+      "stage": "7. 装修管理与合同 → 7.2 合同与预算管理 → 7.2.4 预算跟踪与对比",
+      "category": "预算偏差调整策略",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0988",
+      "title": "装修一般要多久？标准工期参考与甘特图规划方法",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.1 工期规划与跟踪",
+      "category": "标准工期参考与甘特图",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0989",
+      "title": "各工种要几天怎么接？工种标准工期与衔接节点",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.1 工期规划与跟踪",
+      "category": "各工种标准工期与衔接",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0990",
+      "title": "工期拖延了怎么办？延误原因分析与追责应对策略",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.1 工期规划与跟踪",
+      "category": "工期延误原因与应对",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0991",
+      "title": "不同季节装修有什么影响？季节性施工优劣势与注意事项",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.1 工期规划与跟踪",
+      "category": "季节性施工注意事项",
+      "riskLevel": "低",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0992",
+      "title": "工地乱七八糟正常吗？施工现场管理基本规范",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.2 现场管理规范",
+      "category": "施工现场管理规范",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0993",
+      "title": "工地安全怎么查？安全检查清单与文明施工标准",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.2 现场管理规范",
+      "category": "工地安全检查与文明施工",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0994",
+      "title": "做好的地方被弄坏了怎么办？成品保护标准与施工顺序",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.2 现场管理规范",
+      "category": "成品保护标准",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0995",
+      "title": "装修被邻居投诉怎么办？装修扰民预防与邻里关系维护",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.2 现场管理规范",
+      "category": "邻里关系维护",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0996",
+      "title": "材料进场怎么验？主材进场验收清单与核对方法",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.3 材料验收与保管",
+      "category": "主材进场验收清单",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0997",
+      "title": "材料进场后怎么保管？防潮防丢防损坏保管要求",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.3 材料验收与保管",
+      "category": "材料保管与防潮防丢",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-0998",
+      "title": "材料是假冒的吗？假冒辨别方法与不合格材料处理流程",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.3 材料验收与保管",
+      "category": "材料假冒辨别与不合格处理",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-0999",
+      "title": "各工种进场顺序怎么排？标准工种交叉顺序图",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.4 工种交叉与协调",
+      "category": "标准工种交叉顺序",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1000",
+      "title": "出了问题谁负责？工种交接确认单与责任划分原则",
+      "stage": "7. 装修管理与合同 → 7.3 工期与现场管理 → 7.3.4 工种交叉与协调",
+      "category": "工种交接确认与责任划分",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1001",
+      "title": "屋顶朝哪个方向发电最多？朝向对发电效率的影响与最佳朝向选择",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.1 屋顶条件评估",
+      "category": "屋顶朝向与发电效率",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1002",
+      "title": "屋顶面积多大才够装？可用面积测量与装机容量估算方法",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.1 屋顶条件评估",
+      "category": "屋顶可用面积与装机容量",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1003",
+      "title": "屋顶被遮挡了还能装吗？周围遮挡评估与对策",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.1 屋顶条件评估",
+      "category": "屋顶遮挡评估",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1004",
+      "title": "瓦屋顶/平顶/彩钢瓦都能装光伏吗？不同屋顶类型适配方案",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.1 屋顶条件评估",
+      "category": "屋顶类型与安装适配",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1005",
+      "title": "屋顶能承受光伏重量吗？GB 50009荷载验算与结构安全评估",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.1 屋顶条件评估",
+      "category": "屋顶承重评估",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-1006",
+      "title": "装几kW够家里用？家庭年用电量与光伏容量匹配计算方法",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.2 用电需求与收益测算",
+      "category": "家庭用电量与光伏容量匹配",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1007",
+      "title": "自用划算还是卖给电网划算？两种上网模式收益对比",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.2 用电需求与收益测算",
+      "category": "自用vs上网收益对比",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1008",
+      "title": "光伏多久能回本？投资回收期计算方法与典型案例",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.2 用电需求与收益测算",
+      "category": "光伏投资回收期计算",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1009",
+      "title": "光伏补贴政策会不会变？各省市补贴政策与未来趋势",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.2 用电需求与收益测算",
+      "category": "光伏补贴政策与趋势",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1010",
+      "title": "PR值是什么？光伏系统综合效率与年发电量估算方法",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.2 用电需求与收益测算",
+      "category": "系统PR值与发电量估算",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1011",
+      "title": "屋顶光伏要办什么手续？并网申请流程与材料清单",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.3 政策与报建审批",
+      "category": "并网申请流程",
+      "riskLevel": "中",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-1012",
+      "title": "物业不同意在楼顶装光伏怎么办？物业/城管管理规定解读",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.3 政策与报建审批",
+      "category": "物业与城管规定",
+      "riskLevel": "中",
+      "credibility": "C"
+    },
+    {
+      "id": "KN-1013",
+      "title": "\"免费安装光伏\"是骗局吗？光伏合同陷阱识别与防骗指南",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.3 政策与报建审批",
+      "category": "光伏合同陷阱识别",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1014",
+      "title": "光伏审批要多久？报建时间节点与审批周期参考",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.3 政策与报建审批",
+      "category": "报建时间节点与审批周期",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1015",
+      "title": "自投光伏怎么投？产权清晰vs融资租赁的本质区别与避坑清单",
+      "stage": "8. 楼顶光伏系统 → 8.1 光伏系统评估与规划 → 8.1.3 政策与报建审批",
+      "category": "自投光伏正确方式",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1016",
+      "title": "单晶硅和多晶硅哪个好？光伏组件类型对比与选择",
+      "stage": "8. 楼顶光伏系统 → 8.2 光伏设备选型 → 8.2.1 光伏组件选型",
+      "category": "单晶硅vs多晶硅组件",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1017",
+      "title": "光伏组件用10年还能发多少电？衰减率标准与质保条款解读",
+      "stage": "8. 楼顶光伏系统 → 8.2 光伏设备选型 → 8.2.1 光伏组件选型",
+      "category": "组件衰减率与质保",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1018",
+      "title": "双面组件值得买吗？双面vs单面组件适用场景对比",
+      "stage": "8. 楼顶光伏系统 → 8.2 光伏设备选型 → 8.2.1 光伏组件选型",
+      "category": "双面组件适用场景",
+      "riskLevel": "低",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1019",
+      "title": "怎么确保买到的是真品牌光伏板？品牌验证与B/C级组件识别",
+      "stage": "8. 楼顶光伏系统 → 8.2 光伏设备选型 → 8.2.1 光伏组件选型",
+      "category": "组件品牌选择与验证",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1020",
+      "title": "组串式和微型逆变器哪个好？逆变器类型对比与选择",
+      "stage": "8. 楼顶光伏系统 → 8.2 光伏设备选型 → 8.2.2 逆变器选型",
+      "category": "组串式vs微型逆变器",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1021",
+      "title": "逆变器功率和组件功率怎么匹配？容配比设计原则",
+      "stage": "8. 楼顶光伏系统 → 8.2 光伏设备选型 → 8.2.2 逆变器选型",
+      "category": "逆变器容量与组件容配比",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1022",
+      "title": "逆变器能用几年？寿命评估与更换成本预算",
+      "stage": "8. 楼顶光伏系统 → 8.2 光伏设备选型 → 8.2.2 逆变器选型",
+      "category": "逆变器寿命与维护成本",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1023",
+      "title": "逆变器选哪个品牌好？主流品牌参数对比与选择建议",
+      "stage": "8. 楼顶光伏系统 → 8.2 光伏设备选型 → 8.2.2 逆变器选型",
+      "category": "逆变器品牌选择",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1024",
+      "title": "光伏支架用什么材质好？铝合金/热镀锌钢/不锈钢对比与选择",
+      "stage": "8. 楼顶光伏系统 → 8.2 光伏设备选型 → 8.2.3 支架与配件选型",
+      "category": "支架材质对比与选择",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1025",
+      "title": "光伏线缆和普通线缆有什么区别？直流线缆与MC4接头选型",
+      "stage": "8. 楼顶光伏系统 → 8.2 光伏设备选型 → 8.2.3 支架与配件选型",
+      "category": "线缆与MC4接头选型",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1026",
+      "title": "光伏要不要装储能电池？储能经济性评估与决策",
+      "stage": "8. 楼顶光伏系统 → 8.2 光伏设备选型 → 8.2.4 储能电池选型",
+      "category": "要不要装储能",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1027",
+      "title": "储能电池安全吗？锂电池安全标准与安装要求",
+      "stage": "8. 楼顶光伏系统 → 8.2 光伏设备选型 → 8.2.4 储能电池选型",
+      "category": "储能电池安全标准",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1028",
+      "title": "平顶装光伏会漏水吗？配重式安装防水保护措施",
+      "stage": "8. 楼顶光伏系统 → 8.3 光伏安装施工 → 8.3.1 屋顶防水与结构处理",
+      "category": "平顶光伏防水保护",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1029",
+      "title": "瓦屋顶怎么装光伏不漏水？瓦顶挂钩式安装与防水节点处理",
+      "stage": "8. 楼顶光伏系统 → 8.3 光伏安装施工 → 8.3.1 屋顶防水与结构处理",
+      "category": "瓦屋顶光伏防水处理",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1030",
+      "title": "屋顶承重怎么算才安全？荷载验算方法与加固方案",
+      "stage": "8. 楼顶光伏系统 → 8.3 光伏安装施工 → 8.3.1 屋顶防水与结构处理",
+      "category": "屋顶承重验算方法",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-1031",
+      "title": "光伏施工后屋顶漏水怎么办？防水层恢复与验收标准",
+      "stage": "8. 楼顶光伏系统 → 8.3 光伏安装施工 → 8.3.1 屋顶防水与结构处理",
+      "category": "防水层恢复与验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-1032",
+      "title": "光伏板怎么装才规范？组件排布与固定工艺",
+      "stage": "8. 楼顶光伏系统 → 8.3 光伏安装施工 → 8.3.2 组件与逆变器安装",
+      "category": "光伏组件安装工艺",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1033",
+      "title": "逆变器装在哪里最好？安装位置与散热规范",
+      "stage": "8. 楼顶光伏系统 → 8.3 光伏安装施工 → 8.3.2 组件与逆变器安装",
+      "category": "逆变器安装位置与规范",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1034",
+      "title": "光伏板怎么接线才安全？MC4连接器与接线规范",
+      "stage": "8. 楼顶光伏系统 → 8.3 光伏安装施工 → 8.3.2 组件与逆变器安装",
+      "category": "组件接线与MC4连接器",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1035",
+      "title": "光伏装完怎么验收？组件安装验收清单与调试",
+      "stage": "8. 楼顶光伏系统 → 8.3 光伏安装施工 → 8.3.2 组件与逆变器安装",
+      "category": "组件安装验收与调试",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1036",
+      "title": "光伏线缆怎么走线规范？直流交流线缆敷设规范",
+      "stage": "8. 楼顶光伏系统 → 8.3 光伏安装施工 → 8.3.3 线缆敷设与接地",
+      "category": "直流与交流线缆敷设",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1037",
+      "title": "光伏系统怎么接地才合格？接地系统施工与测试",
+      "stage": "8. 楼顶光伏系统 → 8.3 光伏安装施工 → 8.3.3 线缆敷设与接地",
+      "category": "接地系统施工",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-1038",
+      "title": "装光伏和装修怎么排工期？光伏与屋顶施工时序协调",
+      "stage": "8. 楼顶光伏系统 → 8.3 光伏安装施工 → 8.3.4 与装修协同施工",
+      "category": "光伏与屋顶装修时序协调",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1039",
+      "title": "光伏线缆和装修电路怎么协调？管线布置与配电箱统筹",
+      "stage": "8. 楼顶光伏系统 → 8.3 光伏安装施工 → 8.3.4 与装修协同施工",
+      "category": "光伏管线与装修机电协调",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1040",
+      "title": "光伏怎么申请并网？并网申请流程与材料清单",
+      "stage": "8. 楼顶光伏系统 → 8.4 光伏并网与验收 → 8.4.1 并网申请与供电局对接",
+      "category": "并网申请流程与材料",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-1041",
+      "title": "供电局的接入方案是什么？怎么理解和配合",
+      "stage": "8. 楼顶光伏系统 → 8.4 光伏并网与验收 → 8.4.1 并网申请与供电局对接",
+      "category": "接入系统方案设计",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-1042",
+      "title": "光伏并网供电局怎么验收？验收流程与注意事项",
+      "stage": "8. 楼顶光伏系统 → 8.4 光伏并网与验收 → 8.4.1 并网申请与供电局对接",
+      "category": "并网验收与调试",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1043",
+      "title": "并网后就万事大吉了？并网后业务确认与权益保障",
+      "stage": "8. 楼顶光伏系统 → 8.4 光伏并网与验收 → 8.4.1 并网申请与供电局对接",
+      "category": "并网后业务确认",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1044",
+      "title": "光伏电表怎么看？双向计量电表配置与读数",
+      "stage": "8. 楼顶光伏系统 → 8.4 光伏并网与验收 → 8.4.2 计量与结算配置",
+      "category": "双向计量电表配置",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1045",
+      "title": "怎么让光伏收益最大化？电价政策与自用率优化",
+      "stage": "8. 楼顶光伏系统 → 8.4 光伏并网与验收 → 8.4.2 计量与结算配置",
+      "category": "电价政策与收益优化",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1046",
+      "title": "自发自用还是全额上网？两种结算模式怎么选",
+      "stage": "8. 楼顶光伏系统 → 8.4 光伏并网与验收 → 8.4.2 计量与结算配置",
+      "category": "结算方式选择与合同条款",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1047",
+      "title": "光伏系统有什么验收标准？完整验收清单与判定依据",
+      "stage": "8. 楼顶光伏系统 → 8.4 光伏并网与验收 → 8.4.3 光伏系统验收",
+      "category": "光伏系统验收标准清单",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-1048",
+      "title": "光伏防雷接地怎么验收？测试方法与合格标准",
+      "stage": "8. 楼顶光伏系统 → 8.4 光伏并网与验收 → 8.4.3 光伏系统验收",
+      "category": "接地与防雷验收",
+      "riskLevel": "高",
+      "credibility": "A"
+    },
+    {
+      "id": "KN-1049",
+      "title": "逆变器怎么调试才算合格？并网调试与性能验证",
+      "stage": "8. 楼顶光伏系统 → 8.4 光伏并网与验收 → 8.4.3 光伏系统验收",
+      "category": "逆变器调试与性能验证",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1050",
+      "title": "光伏板多久洗一次？组件清洁方法与最佳频率",
+      "stage": "8. 楼顶光伏系统 → 8.5 光伏运维与故障 → 8.5.1 日常巡检与清洁",
+      "category": "组件清洁方法与频率",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1051",
+      "title": "光伏系统怎么日常巡检？巡检项目清单与周期",
+      "stage": "8. 楼顶光伏系统 → 8.5 光伏运维与故障 → 8.5.1 日常巡检与清洁",
+      "category": "日常巡检项目与周期",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1052",
+      "title": "光伏巡检记录怎么管？数据存档与趋势分析",
+      "stage": "8. 楼顶光伏系统 → 8.5 光伏运维与故障 → 8.5.1 日常巡检与清洁",
+      "category": "巡检记录与数据存档",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1053",
+      "title": "光伏发电量突然下降怎么回事？异常原因排查流程",
+      "stage": "8. 楼顶光伏系统 → 8.5 光伏运维与故障 → 8.5.2 发电量监控与异常排查",
+      "category": "发电量下降原因排查",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1054",
+      "title": "逆变器报故障码怎么办？常见故障码与处理方法",
+      "stage": "8. 楼顶光伏系统 → 8.5 光伏运维与故障 → 8.5.2 发电量监控与异常排查",
+      "category": "逆变器故障诊断",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1055",
+      "title": "什么是光伏热斑效应？热斑与PID检测处理",
+      "stage": "8. 楼顶光伏系统 → 8.5 光伏运维与故障 → 8.5.2 发电量监控与异常排查",
+      "category": "组件热斑与PID效应",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1056",
+      "title": "逆变器能用多久？维护与更换周期",
+      "stage": "8. 楼顶光伏系统 → 8.5 光伏运维与故障 → 8.5.3 设备维护与更换",
+      "category": "逆变器维护与更换",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1057",
+      "title": "光伏板用久了发电变少正常吗？组件衰减与更换",
+      "stage": "8. 楼顶光伏系统 → 8.5 光伏运维与故障 → 8.5.3 设备维护与更换",
+      "category": "组件衰减与更换",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1058",
+      "title": "支架和线缆要维护吗？支架线缆老化检查与更换",
+      "stage": "8. 楼顶光伏系统 → 8.5 光伏运维与故障 → 8.5.3 设备维护与更换",
+      "category": "支架与线缆维护更换",
+      "riskLevel": "中",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1059",
+      "title": "台风来了光伏怎么办？大风天气光伏系统防护",
+      "stage": "8. 楼顶光伏系统 → 8.5 光伏运维与故障 → 8.5.4 极端天气应对",
+      "category": "台风与大风应对",
+      "riskLevel": "高",
+      "credibility": "B"
+    },
+    {
+      "id": "KN-1060",
+      "title": "暴雪和雷电对光伏有什么影响？极端天气防护",
+      "stage": "8. 楼顶光伏系统 → 8.5 光伏运维与故障 → 8.5.4 极端天气应对",
+      "category": "暴雪与雷击应对",
+      "riskLevel": "高",
+      "credibility": "A"
+    }
+  ]
+}
