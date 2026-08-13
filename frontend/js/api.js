@@ -306,7 +306,7 @@ const API = {
 // ============ D9.2: 版本号与GIT号 ============
 
 var APP_VERSION = 'v9.2';
-var GIT_HASH = 'cd6156a';
+var GIT_HASH = '7a2dc69';
 
 // 自动在导航栏右侧注入版本号
 (function injectVersionBadge() {
