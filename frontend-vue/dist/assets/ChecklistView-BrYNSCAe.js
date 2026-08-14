@@ -1,0 +1,1 @@
+import{a as s,c as a,f as t}from"./index-BxsQZFHT.js";const n={class:"page-container"},l={__name:"ChecklistView",setup(o){return(r,e)=>(s(),a("div",n,[...e[0]||(e[0]=[t("h2",null,"验收检查",-1),t("p",null,"D11.6 将实现：验收清单 + 多轮检查 + 结果标记",-1)])]))}};export{l as default};

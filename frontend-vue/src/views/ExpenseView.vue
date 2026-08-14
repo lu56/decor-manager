@@ -1,0 +1,474 @@
+<template>
+  <div class="expense-page">
+    <!-- 加载中 -->
+    <div v-if="loading" class="loading-wrapper">
+      <el-skeleton :rows="8" animated />
+    </div>
+
+    <!-- 错误状态 -->
+    <EmptyState
+      v-else-if="error"
+      mode="error"
+      icon="⚠️"
+      title="加载失败"
+      :description="error"
+      action-text="刷新重试"
+      @action="loadData"
+    />
+
+    <!-- 缺少参数 -->
+    <EmptyState
+      v-else-if="!projectId"
+      mode="error"
+      icon="⚠️"
+      title="缺少项目参数"
+      description="请从项目详情页进入费用档案"
+      action-text="返回首页"
+      @action="router.push('/home')"
+    />
+
+    <!-- 正常渲染 -->
+    <template v-else>
+      <!-- 面包屑 -->
+      <el-breadcrumb separator="/" class="page-breadcrumb">
+        <el-breadcrumb-item :to="{ path: '/home' }">首页</el-breadcrumb-item>
+        <el-breadcrumb-item :to="{ path: `/project/${projectId}` }">{{ projectName || '项目详情' }}</el-breadcrumb-item>
+        <el-breadcrumb-item>费用档案</el-breadcrumb-item>
+      </el-breadcrumb>
+
+      <!-- 统计卡片 -->
+      <div v-if="stats" class="stat-grid">
+        <StatCard label="费用总数" :value="String(stats.total || 0)" />
+        <StatCard label="总金额" :value="formatMoney(stats.total_amount)" color="#f59e0b" />
+        <StatCard label="已支付" :value="formatMoney(stats.paid_amount)" color="#10b981" />
+        <StatCard label="待支付" :value="formatMoney(stats.unpaid_amount)" color="#6b7280" />
+      </div>
+
+      <!-- 费用分析卡片 -->
+      <el-card v-if="categoryAnalysis.length > 0" shadow="never" class="analysis-card">
+        <template #header>
+          <span class="card-title">📊 费用分析</span>
+        </template>
+        <div v-if="topCategory" class="top-category">
+          <div class="top-cat-item">
+            <div class="top-cat-label">最大支出类别</div>
+            <div class="top-cat-value" style="color: #f59e0b">{{ topCategory.category }}</div>
+          </div>
+          <div class="top-cat-item">
+            <div class="top-cat-label">金额</div>
+            <div class="top-cat-value">{{ formatMoney(topCategory.total_amount) }}</div>
+          </div>
+          <div class="top-cat-item">
+            <div class="top-cat-label">占比</div>
+            <div class="top-cat-value" style="color: #2f6fed">{{ topCategoryPct }}%</div>
+          </div>
+        </div>
+        <div class="cat-bars">
+          <div v-for="cat in categoryAnalysis" :key="cat.category" class="cat-bar-item">
+            <div class="cat-bar-header">
+              <span class="cat-bar-name">{{ getCategoryIcon(cat.category) }} {{ cat.category }}</span>
+              <span class="cat-bar-amount">{{ formatMoney(cat.total_amount) }} ({{ getPct(cat.total_amount) }}%) · {{ cat.count }}笔</span>
+            </div>
+            <div class="cat-bar-track">
+              <div class="cat-bar-fill" :style="{ width: getBarPct(cat.total_amount) + '%' }"></div>
+            </div>
+          </div>
+        </div>
+      </el-card>
+
+      <!-- 筛选+搜索栏 -->
+      <el-card shadow="never" class="toolbar-card">
+        <div class="toolbar-row">
+          <el-input
+            v-model="keyword"
+            placeholder="搜索名称/付款对象"
+            size="small"
+            clearable
+            style="flex: 1; min-width: 200px"
+            @keyup.enter="applyKeyword"
+          />
+          <el-button size="small" @click="applyKeyword">🔍 搜索</el-button>
+          <el-button type="primary" size="small" @click="showCreate">➕ 新增费用</el-button>
+        </div>
+        <div class="filter-row">
+          <el-radio-group v-model="filterCategory" size="small" @change="loadExpenses">
+            <el-radio-button value="">全部分类</el-radio-button>
+            <el-radio-button
+              v-for="c in EXPENSE_CATEGORIES"
+              :key="c.key"
+              :value="c.key"
+            >{{ c.icon }} {{ c.key }}</el-radio-button>
+          </el-radio-group>
+        </div>
+        <div class="filter-row">
+          <el-radio-group v-model="filterStatus" size="small" @change="loadExpenses">
+            <el-radio-button value="">全部状态</el-radio-button>
+            <el-radio-button
+              v-for="s in EXPENSE_STATUSES"
+              :key="s.key"
+              :value="s.key"
+            >{{ s.icon }} {{ s.key }}</el-radio-button>
+          </el-radio-group>
+        </div>
+        <div class="count-text">共 {{ expenses.length }} 项费用</div>
+      </el-card>
+
+      <!-- 费用列表 -->
+      <el-card v-if="expenses.length > 0" shadow="never">
+        <el-table :data="expenses" stripe class="expense-table">
+          <el-table-column label="名称" min-width="160">
+            <template #default="{ row }">
+              <strong>{{ row.name }}</strong>
+              <template v-if="row.event_id || row.material_id">
+                <span class="link-tags">
+                  <router-link
+                    v-if="row.event_id"
+                    :to="{ path: '/event', query: { id: projectId, highlight: row.event_id } }"
+                    class="inner-link"
+                  >🔗事件</router-link>
+                  <router-link
+                    v-if="row.material_id"
+                    :to="{ path: '/material', query: { id: projectId } }"
+                    class="inner-link"
+                  >🧱材料</router-link>
+                </span>
+              </template>
+            </template>
+          </el-table-column>
+          <el-table-column label="分类" width="100">
+            <template #default="{ row }">
+              <StatusBadge :status="row.category" :status-map="categoryMap" />
+            </template>
+          </el-table-column>
+          <el-table-column label="金额" width="120">
+            <template #default="{ row }">
+              <span style="font-weight: 600">{{ formatMoney(row.amount) }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column label="状态" width="90">
+            <template #default="{ row }">
+              <StatusBadge :status="row.status" :status-map="statusMap" />
+            </template>
+          </el-table-column>
+          <el-table-column label="付款日期" width="120">
+            <template #default="{ row }">{{ formatDate(row.payment_date) || '-' }}</template>
+          </el-table-column>
+          <el-table-column label="付款对象" width="130">
+            <template #default="{ row }">{{ row.payee || '-' }}</template>
+          </el-table-column>
+          <el-table-column label="支付方式" width="90">
+            <template #default="{ row }">{{ row.payment_method || '-' }}</template>
+          </el-table-column>
+          <el-table-column label="操作" width="100" fixed="right">
+            <template #default="{ row }">
+              <el-button size="small" @click="showEdit(row.id)">✏️</el-button>
+              <el-button size="small" type="danger" @click="doDelete(row.id)">🗑️</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </el-card>
+
+      <!-- 空数据 -->
+      <EmptyState
+        v-else
+        mode="empty"
+        icon="💰"
+        title="暂无费用记录"
+        description="记录每笔装修支出，掌握资金去向"
+        action-text="录入费用"
+        @action="showCreate"
+      />
+
+      <!-- 弹窗 -->
+      <ExpenseDialog
+        v-model="dialogVisible"
+        :edit-id="editId"
+        :project-id="projectId"
+        @saved="onSaved"
+      />
+    </template>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed, onMounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { expenseApi } from '@/api/expense'
+import { projectApi } from '@/api/project'
+import { EXPENSE_CATEGORIES, EXPENSE_STATUSES } from '@/utils/constants'
+import { formatMoney, formatDate, safeNumber } from '@/utils/format'
+import EmptyState from '@/components/EmptyState.vue'
+import StatusBadge from '@/components/StatusBadge.vue'
+import StatCard from '@/components/StatCard.vue'
+import ExpenseDialog from '@/components/ExpenseDialog.vue'
+
+const route = useRoute()
+const router = useRouter()
+
+const projectId = computed(() => route.query.project_id || route.query.id || '')
+
+const loading = ref(true)
+const error = ref('')
+const projectName = ref('')
+const expenses = ref([])
+const stats = ref(null)
+const keyword = ref('')
+const filterCategory = ref('')
+const filterStatus = ref('')
+
+const dialogVisible = ref(false)
+const editId = ref('')
+
+// 常量映射（StatusBadge 需要 { text, type } 格式）
+const categoryMap = computed(() => {
+  const map = {}
+  for (const c of EXPENSE_CATEGORIES) {
+    map[c.key] = { text: c.key, type: c.type }
+  }
+  return map
+})
+
+const statusMap = computed(() => {
+  const map = {}
+  for (const s of EXPENSE_STATUSES) {
+    map[s.key] = { text: s.key, type: s.type }
+  }
+  return map
+})
+
+// 费用分析计算
+const totalAmount = computed(() => safeNumber(stats.value?.total_amount))
+
+const categoryAnalysis = computed(() => {
+  const cats = stats.value?.by_category
+  return Array.isArray(cats) ? cats : []
+})
+
+const topCategory = computed(() => categoryAnalysis.value.length > 0 ? categoryAnalysis.value[0] : null)
+
+const topCategoryPct = computed(() => {
+  if (!topCategory.value || totalAmount.value === 0) return 0
+  return Math.round(safeNumber(topCategory.value.total_amount) / totalAmount.value * 100)
+})
+
+const maxCatAmount = computed(() => {
+  if (categoryAnalysis.value.length === 0) return 0
+  return Math.max(...categoryAnalysis.value.map(c => safeNumber(c.total_amount)))
+})
+
+function getPct(amount) {
+  if (totalAmount.value === 0) return 0
+  return Math.round(safeNumber(amount) / totalAmount.value * 100)
+}
+
+function getBarPct(amount) {
+  if (maxCatAmount.value === 0) return 0
+  return Math.round(safeNumber(amount) / maxCatAmount.value * 100)
+}
+
+function getCategoryIcon(cat) {
+  const c = EXPENSE_CATEGORIES.find(c => c.key === cat)
+  return c?.icon || '📌'
+}
+
+async function loadData() {
+  loading.value = true
+  error.value = ''
+  try {
+    const project = await projectApi.get(projectId.value)
+    if (!project) {
+      error.value = '项目不存在或加载失败'
+      return
+    }
+    projectName.value = project.name || ''
+    await Promise.all([loadExpenses(), loadStats()])
+  } catch {
+    error.value = '加载失败，请检查网络'
+  } finally {
+    loading.value = false
+  }
+}
+
+async function loadExpenses() {
+  try {
+    const params = {}
+    if (filterCategory.value) params.category = filterCategory.value
+    if (filterStatus.value) params.status = filterStatus.value
+    if (keyword.value) params.keyword = keyword.value
+    const data = await expenseApi.list(projectId.value, params)
+    expenses.value = data?.list || []
+  } catch {
+    expenses.value = []
+  }
+}
+
+async function loadStats() {
+  try {
+    stats.value = await expenseApi.stats(projectId.value)
+  } catch {
+    stats.value = null
+  }
+}
+
+function applyKeyword() {
+  loadExpenses()
+}
+
+function showCreate() {
+  editId.value = ''
+  dialogVisible.value = true
+}
+
+function showEdit(id) {
+  editId.value = id
+  dialogVisible.value = true
+}
+
+function onSaved() {
+  loadExpenses()
+  loadStats()
+}
+
+async function doDelete(id) {
+  try {
+    await ElMessageBox.confirm(
+      '确定删除此费用记录吗？删除后无法恢复。',
+      '确认删除',
+      { type: 'warning', confirmButtonText: '确定', cancelButtonText: '取消' },
+    )
+    await expenseApi.delete(id)
+    ElMessage.success('费用已删除')
+    loadExpenses()
+    loadStats()
+  } catch {
+    // 用户取消
+  }
+}
+
+onMounted(() => {
+  if (projectId.value) {
+    loadData()
+  } else {
+    loading.value = false
+  }
+})
+</script>
+
+<style lang="scss" scoped>
+@use '@/styles/variables' as *;
+
+.expense-page {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.loading-wrapper { padding: $spacing-6; }
+.page-breadcrumb { margin-bottom: $spacing-2; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-2;
+
+  @include respond-to(mobile) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.analysis-card {
+  .card-title { font-weight: 600; }
+}
+
+.top-category {
+  display: flex;
+  gap: $spacing-3;
+  margin-bottom: $spacing-3;
+  padding: $spacing-2;
+  background: $color-bg-secondary;
+  border-radius: $radius-sm;
+
+  .top-cat-item {
+    flex: 1;
+    .top-cat-label { font-size: $font-size-xs; color: $color-text-secondary; }
+    .top-cat-value { font-size: $font-size-lg; font-weight: 700; }
+  }
+
+  @include respond-to(mini) {
+    flex-direction: column;
+    gap: $spacing-1;
+  }
+}
+
+.cat-bars {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.cat-bar-item {
+  .cat-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+
+    .cat-bar-name { font-size: $font-size-sm; font-weight: 600; }
+    .cat-bar-amount { font-size: $font-size-sm; color: $color-text-secondary; }
+  }
+
+  .cat-bar-track {
+    height: 8px;
+    background: $color-bg;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .cat-bar-fill {
+    height: 100%;
+    background: $color-primary;
+    border-radius: 4px;
+    transition: width 0.3s;
+  }
+}
+
+.toolbar-card {
+  .toolbar-row {
+    display: flex;
+    gap: $spacing-2;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .filter-row {
+    margin-top: $spacing-2;
+
+    :deep(.el-radio-group) {
+      flex-wrap: wrap;
+    }
+  }
+
+  .count-text {
+    margin-top: $spacing-2;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+}
+
+.link-tags {
+  margin-left: $spacing-1;
+
+  .inner-link {
+    color: $color-primary;
+    font-size: $font-size-xs;
+    margin-right: $spacing-1;
+  }
+}
+
+@include respond-to(mobile) {
+  .expense-table {
+    :deep(.el-table) { font-size: $font-size-sm; }
+  }
+}
+</style>

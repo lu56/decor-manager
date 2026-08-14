@@ -1,0 +1,1 @@
+import{a,c as o,f as t}from"./index-BxsQZFHT.js";const s={class:"page-container"},l={__name:"ReportView",setup(n){return(r,e)=>(a(),o("div",s,[...e[0]||(e[0]=[t("h2",null,"装修总结",-1),t("p",null,"D11.6 将实现：报告生成 + 数据汇总展示",-1)])]))}};export{l as default};
