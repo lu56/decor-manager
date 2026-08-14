@@ -211,7 +211,7 @@
             v-for="p in recentProjects"
             :key="p.id"
             class="recent-card"
-            @click="router.push(`/project/${p.id}`)"
+            @click="projectStore.setCurrentProjectId(p.id); router.push(`/project/${p.id}`)"
           >
             <div class="recent-date">{{ formatDate(p.created_at) }}</div>
             <div class="recent-name">{{ p.name }}</div>
@@ -231,7 +231,7 @@
             <el-button type="primary" size="small" @click="router.push('/project/create')">+ 创建项目</el-button>
           </div>
         </template>
-        <el-table :data="projects" stripe style="width: 100%" @row-click="(row) => router.push(`/project/${row.id}`)">
+        <el-table :data="projects" stripe style="width: 100%" @row-click="(row) => { projectStore.setCurrentProjectId(row.id); router.push(`/project/${row.id}`) }">
           <el-table-column prop="name" label="项目名称" min-width="160">
             <template #default="{ row }"><strong>{{ row.name }}</strong></template>
           </el-table-column>

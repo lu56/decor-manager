@@ -15,7 +15,7 @@
       background-color="#304156"
       text-color="#bfcbd9"
       active-text-color="#409eff"
-      router
+      @select="handleSelect"
     >
       <!-- 1. 首页 -->
       <el-menu-item index="/home">
@@ -88,7 +88,8 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { useProjectStore } from '@/stores/project'
 
 defineProps({
   collapsed: { type: Boolean, default: false },
@@ -96,9 +97,14 @@ defineProps({
 defineEmits(['toggle'])
 
 const route = useRoute()
+const router = useRouter()
+const projectStore = useProjectStore()
 
 // 子菜单默认展开（折叠模式下不生效，el-menu 自动处理）
 const defaultOpeneds = ['record', 'archive-group']
+
+// 需要携带项目 ID 的路由
+const PROJECT_ROUTES = ['/plan', '/expense', '/gallery', '/event', '/material', '/issue', '/archive', '/archive/report']
 
 const activeMenu = computed(() => {
   const path = route.path
@@ -119,6 +125,39 @@ const activeMenu = computed(() => {
   // 其他路由直接返回
   return path
 })
+
+// 点击菜单项时手动导航，注入项目 ID
+function handleSelect(index) {
+  if (index === '/home' || index === '/about') {
+    router.push(index)
+    return
+  }
+
+  // /plan 特殊处理：需要 stage_id + project_id，侧边栏无法提供 stage_id
+  // 有项目 ID 时跳到项目详情页让用户选阶段，无项目 ID 时跳首页
+  if (index === '/plan') {
+    const pid = projectStore.currentProjectId
+    if (pid) {
+      router.push(`/project/${pid}`)
+    } else {
+      router.push('/home')
+    }
+    return
+  }
+
+  // 需要项目 ID 的路由：从 store 读取，拼到 query
+  if (PROJECT_ROUTES.includes(index)) {
+    const pid = projectStore.currentProjectId
+    if (pid) {
+      router.push({ path: index, query: { project_id: pid } })
+    } else {
+      router.push(index)
+    }
+    return
+  }
+
+  router.push(index)
+}
 </script>
 
 <style lang="scss" scoped>

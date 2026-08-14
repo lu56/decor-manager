@@ -66,6 +66,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { projectApi } from '@/api/project'
+import { useProjectStore } from '@/stores/project'
 import EmptyState from '@/components/EmptyState.vue'
 import ProjectHeader from './components/ProjectHeader.vue'
 import DashboardStats from './components/DashboardStats.vue'
@@ -79,6 +80,7 @@ import ReportEntry from './components/ReportEntry.vue'
 
 const route = useRoute()
 const router = useRouter()
+const projectStore = useProjectStore()
 
 const projectId = computed(() => route.params.id)
 const loading = ref(true)
@@ -125,6 +127,11 @@ async function loadAll() {
     const projectData = await projectApi.get(projectId.value)
     project.value = projectData
     loading.value = false
+
+    // 同步到全局 store（侧边栏导航依赖此 ID）
+    if (projectData) {
+      projectStore.setCurrentProject(projectData)
+    }
 
     // 阶段2：并行加载 dashboard/stats + stages（不阻塞首屏）
     const [dashData, stagesData] = await Promise.all([

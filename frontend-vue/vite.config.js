@@ -1,9 +1,19 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { resolve } from 'path'
+import { readFileSync } from 'fs'
+import { execSync } from 'child_process'
+
+// 构建时注入版本号和 Git 短哈希
+const pkg = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf-8'))
+const gitHash = execSync('git rev-parse --short HEAD', { encoding: 'utf-8' }).trim()
 
 export default defineConfig({
   plugins: [vue()],
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+    __GIT_HASH__: JSON.stringify(gitHash),
+  },
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),

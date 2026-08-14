@@ -22,7 +22,7 @@
           </el-button>
         </div>
         <div class="header-right">
-          <span class="version-badge">v2.0 (d11)</span>
+          <span class="version-badge">v{{ appVersion }} <span class="git-hash">{{ gitHash }}</span></span>
           <el-button text @click="handleLogout">
             <el-icon><SwitchButton /></el-icon>
             退出
@@ -54,6 +54,10 @@ const router = useRouter()
 const route = useRoute()
 const authStore = useAuthStore()
 const isCollapsed = ref(false)
+
+// 版本号和 Git 号（构建时注入）
+const appVersion = __APP_VERSION__
+const gitHash = __GIT_HASH__
 
 // 移动端遮罩：仅在移动端 + 侧边栏展开时显示
 const isMobileSidebarOpen = computed(() =>
@@ -112,6 +116,12 @@ function handleLogout() {
     padding: 2px 8px;
     border-radius: $radius-sm;
     background: $color-bg-secondary;
+
+    .git-hash {
+      color: $color-text-secondary;
+      opacity: 0.6;
+      font-family: monospace;
+    }
   }
 
   @include respond-to(mobile) {

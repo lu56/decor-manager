@@ -13,8 +13,8 @@
         <h1 class="hero-title">新房装修数字管家</h1>
         <p class="hero-slogan">让装修过程清晰可控、有据可查</p>
         <div class="version-row">
-          <el-tag type="primary" size="large" effect="dark">V2.0</el-tag>
-          <span class="version-date">发布日期：2026-08-14</span>
+          <el-tag type="primary" size="large" effect="dark">V{{ appVersion }}</el-tag>
+          <span class="version-date">Git: {{ gitHash }} · 发布日期：2026-08-14</span>
         </div>
       </div>
     </el-card>
@@ -58,6 +58,10 @@
 </template>
 
 <script setup>
+// 版本号和 Git 号（构建时注入）
+const appVersion = __APP_VERSION__
+const gitHash = __GIT_HASH__
+
 const modules = [
   { icon: '📋', title: '装修计划', desc: '阶段管理 / 任务追踪 / 验收检查' },
   { icon: '📁', title: '装修档案', desc: '过程沉淀 / 经验总结' },
