@@ -1,0 +1,163 @@
+@use 'variables' as *;
+
+// ===== 重置 =====
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: $font-size;
+  background: $color-bg;
+  color: $color-text;
+  line-height: 1.6;
+}
+
+a { color: $color-primary; text-decoration: none; }
+a:hover { color: $color-primary-hover; }
+
+// ===== 布局 =====
+.app-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar-container { flex-shrink: 0; }
+
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+// ===== 内容区 =====
+.page-container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: $spacing-6;
+  width: 100%;
+
+  @include respond-to(mobile) {
+    padding: $spacing-3;
+  }
+  @include respond-to(mini) {
+    padding: $spacing-2;
+  }
+}
+
+// ===== 面包屑 =====
+.breadcrumb-nav {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: $spacing-3 $spacing-6 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+
+  @include respond-to(mobile) {
+    padding: $spacing-2 $spacing-3 0;
+  }
+
+  .sep { margin: 0 $spacing-1; color: $color-border; }
+  .el-link { font-size: $font-size-sm; }
+}
+
+// ===== 卡片 =====
+.stat-card {
+  cursor: default;
+  transition: box-shadow 0.2s;
+
+  &:hover.has-click {
+    box-shadow: $shadow-md;
+  }
+
+  .stat-label {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    margin-bottom: $spacing-1;
+  }
+
+  .stat-value {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+  }
+
+  .stat-subtext {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    margin-top: $spacing-1;
+  }
+}
+
+// ===== 空状态 =====
+.empty-state-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-8 $spacing-4;
+  text-align: center;
+
+  .empty-icon {
+    font-size: 64px;
+    margin-bottom: $spacing-4;
+  }
+
+  .empty-title {
+    font-size: $font-size-xl;
+    font-weight: 600;
+    margin-bottom: $spacing-2;
+    color: $color-text;
+  }
+
+  .empty-desc {
+    font-size: $font-size;
+    color: $color-text-secondary;
+    margin-bottom: $spacing-4;
+    max-width: 400px;
+  }
+
+  // onboarding 模式放大
+  &.onboarding {
+    .empty-icon { font-size: 80px; }
+    .empty-title { font-size: $font-size-2xl; }
+    .empty-steps {
+      display: flex;
+      gap: $spacing-6;
+      margin: $spacing-4 0 $spacing-6;
+      flex-wrap: wrap;
+      justify-content: center;
+
+      .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $spacing-1;
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+
+        .step-num {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          background: $color-primary;
+          color: #fff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 700;
+          font-size: $font-size-lg;
+        }
+      }
+
+      @include respond-to(mini) {
+        flex-direction: column;
+        gap: $spacing-3;
+      }
+    }
+  }
+
+  // error 模式
+  &.error .empty-icon { font-size: 56px; }
+}

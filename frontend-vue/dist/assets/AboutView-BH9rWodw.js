@@ -1,1 +1,0 @@
-import{a,c as o,f as t}from"./index-BxsQZFHT.js";const s={class:"page-container"},l={__name:"AboutView",setup(n){return(r,e)=>(a(),o("div",s,[...e[0]||(e[0]=[t("h2",null,"关于",-1),t("p",null,"D11.6 将实现：系统信息 + 版本v2.0 + 功能列表 + 开发历程",-1)])]))}};export{l as default};

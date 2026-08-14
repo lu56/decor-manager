@@ -1,1 +1,0 @@
-import{a,c as n,f as t}from"./index-BxsQZFHT.js";const s={class:"page-container"},l={__name:"IndexView",setup(o){return(r,e)=>(a(),n("div",s,[...e[0]||(e[0]=[t("h2",null,"装修档案",-1),t("p",null,"D11.6 将实现：阶段/任务/时间线只读展示",-1)])]))}};export{l as default};

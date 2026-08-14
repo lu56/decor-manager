@@ -1,0 +1,37 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import DefaultLayout from '@/layouts/DefaultLayout.vue'
+
+const routes = [
+  {
+    path: '/',
+    component: DefaultLayout,
+    redirect: '/home',
+    children: [
+      { path: 'home', name: 'Home', component: () => import('@/views/HomeView.vue'), meta: { title: '首页', icon: 'House' } },
+      { path: 'project/create', name: 'ProjectCreate', component: () => import('@/views/project/CreateView.vue'), meta: { title: '创建项目', icon: 'Plus' } },
+      { path: 'project/:id', name: 'ProjectDetail', component: () => import('@/views/project/DetailView.vue'), meta: { title: '项目详情' } },
+      { path: 'plan', name: 'Plan', component: () => import('@/views/PlanView.vue'), meta: { title: '装修计划', icon: 'Calendar' } },
+      { path: 'expense', name: 'Expense', component: () => import('@/views/ExpenseView.vue'), meta: { title: '费用管理', icon: 'Money' } },
+      { path: 'gallery', name: 'Gallery', component: () => import('@/views/GalleryView.vue'), meta: { title: '图片档案', icon: 'Picture' } },
+      { path: 'issue', name: 'Issue', component: () => import('@/views/IssueView.vue'), meta: { title: '问题管理', icon: 'Warning' } },
+      { path: 'event', name: 'Event', component: () => import('@/views/EventView.vue'), meta: { title: '事件记录', icon: 'Clock' } },
+      { path: 'material', name: 'Material', component: () => import('@/views/MaterialView.vue'), meta: { title: '材料档案', icon: 'Box' } },
+      { path: 'checklist', name: 'Checklist', component: () => import('@/views/ChecklistView.vue'), meta: { title: '验收检查', icon: 'CircleCheck' } },
+      { path: 'archive', name: 'Archive', component: () => import('@/views/archive/IndexView.vue'), meta: { title: '装修档案', icon: 'Folder' } },
+      { path: 'archive/report', name: 'ArchiveReport', component: () => import('@/views/archive/ReportView.vue'), meta: { title: '装修总结' } },
+      { path: 'about', name: 'About', component: () => import('@/views/AboutView.vue'), meta: { title: '关于', icon: 'InfoFilled' } },
+    ],
+  },
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+})
+
+// 设置页面标题
+router.afterEach((to) => {
+  document.title = (to.meta.title ? to.meta.title + ' - ' : '') + '新房装修数字管家'
+})
+
+export default router
