@@ -61,7 +61,13 @@
         <template #title>问题跟踪</template>
       </el-menu-item>
 
-      <!-- 6. 装修档案（组合入口） -->
+      <!-- 6. 知识搜索 -->
+      <el-menu-item index="/knowledge">
+        <el-icon><Search /></el-icon>
+        <template #title>知识搜索</template>
+      </el-menu-item>
+
+      <!-- 7. 装修档案（组合入口） -->
       <el-sub-menu index="archive-group">
         <template #title>
           <el-icon><Folder /></el-icon>
@@ -122,13 +128,16 @@ const activeMenu = computed(() => {
   if (path.startsWith('/archive/report')) return '/archive/report'
   if (path.startsWith('/archive')) return '/archive'
 
+  // 知识搜索/详情路由 → 高亮知识搜索
+  if (path.startsWith('/knowledge')) return '/knowledge'
+
   // 其他路由直接返回
   return path
 })
 
 // 点击菜单项时手动导航，注入项目 ID
 function handleSelect(index) {
-  if (index === '/home' || index === '/about') {
+  if (index === '/home' || index === '/about' || index === '/knowledge') {
     router.push(index)
     return
   }

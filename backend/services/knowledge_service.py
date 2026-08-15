@@ -664,3 +664,94 @@ def get_issue_analysis(issue_title: str) -> dict:
         "categories": categories,
         "total": len(matched),
     }
+
+
+# ============ D13(新) 装修智能助手 ============ #
+
+def get_stage_alerts(stage_name: str) -> dict:
+    """
+    D13.1: 获取当前阶段的高风险知识提醒。
+
+    复用 match_by_stage()，筛选 risk="高" 的节点。
+    高风险不足3条时补充中风险。
+    返回：{stage_name, alerts: [{id, title, risk, category, question_tags}], total}
+    """
+    matched = match_by_stage(stage_name)
+    if not matched:
+        return {"stage_name": stage_name, "alerts": [], "total": 0}
+
+    high = [n for n in matched if "高" in n.get("risk", "")]
+    medium = [n for n in matched if "中" in n.get("risk", "")]
+
+    alerts = high[:]
+    if len(alerts) < 3:
+        alerts.extend(medium[:3 - len(alerts)])
+
+    return {
+        "stage_name": stage_name,
+        "alerts": alerts[:5],
+        "total": len(alerts),
+    }
+
+
+def _format_node_full(node: dict) -> dict:
+    """格式化输出完整节点（含 keywords/material_tags/construction_tags，用于知识详情页）"""
+    return {
+        **_format_node(node),
+        "keywords": node.get("keywords", []),
+        "material_tags": node.get("material_tags", []),
+        "construction_tags": node.get("construction_tags", []),
+    }
+
+
+def get_knowledge_detail_full(kn_id: str) -> Optional[dict]:
+    """
+    D13.4: 获取知识节点完整信息（含全部字段）。
+    与原 get_knowledge_detail 的区别：返回 keywords/material_tags/construction_tags。
+    """
+    _ensure_loaded()
+    for node in _rag_nodes:
+        if node.get("id", "") == kn_id:
+            return _format_node_full(node)
+    return None
+
+
+def search_knowledge(query: str, stage: str = "", risk: str = "",
+                     page: int = 1, page_size: int = 20) -> dict:
+    """
+    D13.5: 知识库搜索。
+
+    搜索范围：title + keywords + question_tags
+    筛选：stage（精确匹配）、risk（包含匹配）
+    排序：匹配分数降序 → 风险等级降序
+    分页：page/page_size
+    """
+    _ensure_loaded()
+    if not _rag_nodes or not query.strip():
+        return {"total": 0, "page": page, "page_size": page_size, "items": []}
+
+    search_terms = _expand_terms(query)
+    scored = []
+    for node in _rag_nodes:
+        # 筛选条件
+        if stage and node.get("stage", "") != stage:
+            continue
+        if risk and risk not in node.get("risk", ""):
+            continue
+        # 匹配打分
+        score = _score_node(node, search_terms)
+        if score > 0:
+            scored.append((node, score))
+
+    scored.sort(key=lambda x: (-x[1], -_rank_by_risk(x[0])))
+
+    total = len(scored)
+    start = (page - 1) * page_size
+    end = start + page_size
+    items = []
+    for n, s in scored[start:end]:
+        item = _format_node(n)
+        item["_score"] = s
+        items.append(item)
+
+    return {"total": total, "page": page, "page_size": page_size, "items": items}

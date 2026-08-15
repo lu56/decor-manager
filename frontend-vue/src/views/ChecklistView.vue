@@ -125,7 +125,7 @@
           </div>
 
           <!-- 检查项表格 -->
-          <el-table :data="items" stripe class="checklist-table" row-key="checklist_template_id">
+          <el-table :data="items" stripe class="checklist-table" row-key="checklist_template_id" :expand-row-keys="highRiskRowKeys">
             <el-table-column type="expand">
               <template #default="{ row, $index }">
                 <div class="expand-detail">
@@ -147,7 +147,10 @@
                   </div>
                   <div v-if="row.knowledge_id" class="detail-row">
                     <span class="detail-label">知识编号</span>
-                    <span class="detail-text"><el-tag size="small" type="info" effect="plain">{{ row.knowledge_id }}</el-tag></span>
+                    <span class="detail-text">
+                      <el-tag size="small" type="info" effect="plain">{{ row.knowledge_id }}</el-tag>
+                      <el-button v-if="row.knowledge_id" text size="small" class="kn-detail-link" @click="goToKnowledgeDetail(row.knowledge_id)">查看详情 ></el-button>
+                    </span>
                   </div>
                   <div v-if="row.latest_result" class="detail-row">
                     <span class="detail-label">上次结果</span>
@@ -165,6 +168,8 @@
             <el-table-column label="检查项" min-width="160">
               <template #default="{ row }">
                 <strong>{{ row.check_name || row.name || '检查项' }}</strong>
+                <el-tag v-if="row.risk && row.risk.includes('高')" size="small" type="danger" effect="dark" class="risk-tag">高风险</el-tag>
+                <el-tag v-else-if="row.risk && row.risk.includes('中')" size="small" type="warning" effect="plain" class="risk-tag">中风险</el-tag>
                 <el-tag v-if="row.knowledge_id" size="small" type="info" effect="plain" class="knowledge-tag">📖</el-tag>
               </template>
             </el-table-column>
@@ -270,6 +275,13 @@ const canSubmit = computed(() => {
   return task.value.status === 'pending_inspection' || task.value.status === 'in_rework'
 })
 
+// D13.3: 高风险检查项默认展开
+const highRiskRowKeys = computed(() => {
+  return items.value
+    .filter(item => item.risk && item.risk.includes('高'))
+    .map(item => item.checklist_template_id)
+})
+
 const stats = computed(() => {
   let pass = 0, fail = 0, na = 0, unfilled = 0
   for (const r of results) {
@@ -339,6 +351,10 @@ function clearAll() {
     r.result = ''
     r.remark = ''
   }
+}
+
+function goToKnowledgeDetail(knId) {
+  router.push(`/knowledge/${knId}`)
 }
 
 async function submitForm() {
@@ -525,6 +541,10 @@ onMounted(() => {
     margin-left: 4px;
     cursor: help;
   }
+
+  .risk-tag {
+    margin-left: 4px;
+  }
 }
 
 .expand-detail {
@@ -546,12 +566,17 @@ onMounted(() => {
       text-align: right;
     }
 
-    .detail-text {
-      font-size: $font-size-sm;
-      color: $color-text;
-      flex: 1;
+      .detail-text {
+        font-size: $font-size-sm;
+        color: $color-text;
+        flex: 1;
 
-      .detail-meta {
+        .kn-detail-link {
+          margin-left: $spacing-1;
+          color: $color-primary;
+        }
+
+        .detail-meta {
         margin-left: $spacing-2;
         color: $color-text-secondary;
         font-size: $font-size-xs;

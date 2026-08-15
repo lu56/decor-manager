@@ -37,6 +37,13 @@
         <StatCard label="事件/图片" :value="`${archiveStats.events} / ${archiveStats.images}`" />
       </div>
 
+      <!-- 阶段避坑指南（D13 知识提醒） -->
+      <KnowledgeAlertCard
+        v-if="stageKnowledgeAlerts"
+        :stage-name="stageKnowledgeAlerts.stage_name"
+        :alerts="stageKnowledgeAlerts.alerts"
+      />
+
       <!-- 装修进度概览（横向阶段进度条） -->
       <el-card v-if="stageNavigation?.stages?.length > 0" class="section-card stage-overview-card" shadow="never">
         <template #header>
@@ -320,6 +327,7 @@ import { useProjectStore } from '@/stores/project'
 import StatCard from '@/components/StatCard.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import KnowledgeAlertCard from '@/components/KnowledgeAlertCard.vue'
 import { formatDate, formatDateTime, safeNumber } from '@/utils/format'
 import { PROJECT_STATUS, renoTypeText, getStatusInfo } from '@/utils/constants'
 
@@ -363,6 +371,7 @@ const todos = computed(() => myProjectStatus.value?.todo || [])
 const recentActivity = computed(() => archiveStats.value.recentActivity || [])
 const todayActions = computed(() => archiveStats.value.today_actions || [])
 const stageNavigation = computed(() => archiveStats.value.stage_navigation)
+const stageKnowledgeAlerts = computed(() => archiveStats.value.stageKnowledgeAlerts || null)
 const nextStagePrepare = computed(() => stageNavigation.value?.next_stage?.prepare_items || [])
 const currentProjectId = computed(() => myProjectStatus.value?.project_id || null)
 const navCurrentStageId = computed(() => stageNavigation.value?.current_stage?.id || null)
@@ -464,6 +473,7 @@ async function loadHomeData() {
         myProjectStatus: summary.my_project_status || null,
         recentActivity: summary.recent_activity || [],
         stage_navigation: summary.stage_navigation || null,
+        stageKnowledgeAlerts: summary.stage_knowledge_alerts || null,
         today_actions: summary.today_actions || [],
         pendingIssueCount: summary.pending_issue_count || 0,
         overdueIssueTotal: summary.overdue_issue_total || 0,

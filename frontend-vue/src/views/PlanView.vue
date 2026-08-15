@@ -201,6 +201,9 @@
       :placeholder2="inputConfig.placeholder2"
       @confirm="onInputConfirm"
     />
+
+    <!-- D13.2: 任务启动知识提醒弹窗 -->
+    <TaskStartKnowledgeDialog ref="taskStartKnDialog" />
   </div>
 </template>
 
@@ -218,6 +221,7 @@ import StatusBadge from '@/components/StatusBadge.vue'
 import InputDialog from '@/components/InputDialog.vue'
 import TaskDetailDialog from '@/components/TaskDetailDialog.vue'
 import TaskKnowledgeDialog from '@/components/TaskKnowledgeDialog.vue'
+import TaskStartKnowledgeDialog from '@/components/TaskStartKnowledgeDialog.vue'
 
 const SearchIcon = Search
 
@@ -244,6 +248,7 @@ const detailVisible = ref(false)
 const knowledgeVisible = ref(false)
 const activeTaskId = ref('')
 const inputVisible = ref(false)
+const taskStartKnDialog = ref(null)
 const inputConfig = shallowRef({
   title: '',
   label: '',
@@ -332,8 +337,12 @@ function onFilterChange() {
 
 async function handleStart(taskId) {
   try {
-    await taskApi.startTask(taskId, { responsible_person: '业主' })
+    const result = await taskApi.startTask(taskId, { responsible_person: '业主' })
     ElMessage.success('任务已启动')
+    // D13.2: 启动后检查关联知识是否含高风险，有则弹窗
+    if (result && result.related_knowledge) {
+      taskStartKnDialog.value.show(result.name || '', result.related_knowledge)
+    }
     await loadData()
   } catch {
     // request 拦截器已处理错误提示

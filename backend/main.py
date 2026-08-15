@@ -17,7 +17,7 @@ from fastapi.responses import JSONResponse
 from config import settings
 from database import init_pool, close_pool
 from middleware.auth import APIKeyMiddleware
-from routers import init, templates, projects, stages, tasks, checklists, issues, images, events, materials, expenses
+from routers import init, templates, projects, stages, tasks, checklists, issues, images, events, materials, expenses, knowledge
 from services.project_service import get_dashboard_summary
 
 
@@ -76,6 +76,7 @@ app.include_router(images.router)
 app.include_router(events.router)
 app.include_router(materials.router)
 app.include_router(expenses.router)
+app.include_router(knowledge.router)
 
 # 前端入口重定向（pages/ 子目录结构适配）
 @app.get("/", include_in_schema=False)

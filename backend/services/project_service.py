@@ -1302,6 +1302,14 @@ async def get_dashboard_summary() -> dict:
         # D9.2: 首页今日行动（复用最近活跃项目的 progress_summary + stage_navigation）
         today_actions = _build_today_actions(my_project_status, stage_navigation) if recent_active_project else []
 
+        # D13(新): 首页知识提醒 — 当前阶段高风险知识
+        stage_knowledge_alerts = None
+        if my_project_status and my_project_status.get("current_stage"):
+            cs_name = my_project_status["current_stage"].get("name", "")
+            if cs_name:
+                from services.knowledge_service import get_stage_alerts
+                stage_knowledge_alerts = get_stage_alerts(cs_name)
+
         # 8. D8.9: 首页最近动态（跨项目最近事件+图片+费用+问题）
         recent_activity = await conn.fetch(f"""
             (
@@ -1374,6 +1382,8 @@ async def get_dashboard_summary() -> dict:
         "stage_navigation": stage_navigation,
         # D9.2 新增
         "today_actions": today_actions,
+        # D13(新) 新增：当前阶段高风险知识提醒
+        "stage_knowledge_alerts": stage_knowledge_alerts,
     }
 
 

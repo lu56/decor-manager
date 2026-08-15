@@ -94,6 +94,19 @@ async def get_checklist_items(task_instance_id: str) -> dict:
                 "latest_result": latest,
             })
 
+        # D13(新): 对有 knowledge_id 的检查项附加 risk 字段
+        from services.knowledge_service import get_knowledge_detail
+        for item in items:
+            kn_id = item.get("knowledge_id")
+            if kn_id:
+                kn = get_knowledge_detail(kn_id)
+                if kn:
+                    item["risk"] = kn.get("risk", "")
+                else:
+                    item["risk"] = ""
+            else:
+                item["risk"] = ""
+
     return {
         "task_instance_id": task_instance_id,
         "task_status": t["status"],
