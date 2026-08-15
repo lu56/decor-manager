@@ -1,1 +1,0 @@
-import{r as t}from"./request-CSmj5Bt7.js";const s={getStats:a=>t.get(`/api/projects/${a}/dashboard/stats`),getSummary:()=>t.get("/api/dashboard/summary"),getTemplates:()=>t.get("/api/templates/stages"),getTaskTemplates:a=>t.get(`/api/templates/stages/${a}/tasks`),health:()=>t.get("/api/health"),getInitStatus:()=>t.get("/api/init/status")};export{s as d};
