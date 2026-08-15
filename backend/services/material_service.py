@@ -104,7 +104,41 @@ async def create_material(project_id: str, data: dict) -> dict:
             data.get("remark"),
         )
 
-    return _row_to_dict(row)
+    # D12.1: 未指定 event_id 时自动创建"材料购买"事件并回填关联
+    result = _row_to_dict(row)
+    if not event_id:
+        from services.event_service import create_event
+        try:
+            material_name = data["name"]
+            brand_str = f" {data.get('brand', '')}" if data.get("brand") else ""
+            event_title = f"【材料购买】{material_name}{brand_str}".strip()
+            parts = [f"分类: {category}"]
+            if data.get("specification"):
+                parts.append(f"规格: {data['specification']}")
+            if data.get("supplier"):
+                parts.append(f"供应商: {data['supplier']}")
+            if total_price is not None:
+                parts.append(f"总价: ¥{total_price}")
+            event_desc = ", ".join(parts)
+
+            new_event = await create_event(
+                project_id=project_id,
+                stage_id=None,
+                task_id=None,
+                event_type="材料购买",
+                title=event_title,
+                description=event_desc,
+                event_time=parsed_date.isoformat() if parsed_date else None,
+            )
+            # 回填 event_id 到材料记录
+            if new_event and new_event.get("id"):
+                await _link_event_to_material(str(row["id"]), new_event["id"])
+                result["event_id"] = new_event["id"]
+        except Exception:
+            # 自动事件创建失败不影响主业务
+            pass
+
+    return result
 
 
 async def get_materials(project_id: str,
@@ -347,6 +381,16 @@ async def get_material_stats(project_id: str) -> dict:
 
 
 # ============ 工具函数 ============
+
+async def _link_event_to_material(material_id: str, event_id: str):
+    """回填 event_id 到材料记录"""
+    pool = get_pool()
+    async with pool.acquire() as conn:
+        await conn.execute(
+            f"UPDATE {_P}.material_records SET event_id = $1 WHERE id = $2",
+            uuid.UUID(event_id), uuid.UUID(material_id),
+        )
+
 
 def _row_to_dict(row) -> dict | None:
     if row is None:

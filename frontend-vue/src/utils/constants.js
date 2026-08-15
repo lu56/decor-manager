@@ -105,7 +105,7 @@ export const EVENT_TYPES = [
 
 /** 事件来源映射（后端 events.source 英文值 → 中文显示） */
 export const EVENT_SOURCE_MAP = {
-  manual: { text: '手动创建', type: 'info' },
+  manual: { text: '手动', type: 'info' },
   auto_checklist: { text: '自动验收', type: 'primary' },
   auto_issue: { text: '自动问题', type: 'warning' },
 }

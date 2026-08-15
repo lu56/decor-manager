@@ -17,4 +17,4 @@ class ChecklistResultItem(BaseModel):
 
 class SubmitChecklistReq(BaseModel):
     checked_by: str = Field(..., min_length=1, description="检查人（必填）")
-    results: list[ChecklistResultItem] = Field(..., min_length=1, description="检查结果列表（至少1项）")
+    results: list[ChecklistResultItem] = Field(default_factory=list, description="检查结果列表（可为空，空表示无检查项直接通过）")

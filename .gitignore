@@ -24,3 +24,8 @@ venv/
 tmp/
 *.tmp
 *.log
+
+frontend-vue/node_modules/
+frontend-vue/.temp-vite-stderr.txt
+frontend-vue/.temp-vite-stdout.txt
+backend/decor-data/

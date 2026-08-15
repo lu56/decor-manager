@@ -1,1 +1,0 @@
-import{r as t}from"./request-CGqVxwGs.js";import{c as p}from"./EmptyState-DNJB_LAp.js";const i={list:(e,s)=>t.get(`/api/projects/${e}/events${p(s)}`),stats:e=>t.get(`/api/projects/${e}/events/stats`),get:e=>t.get(`/api/events/${e}`),create:(e,s)=>t.post(`/api/projects/${e}/events`,s),update:(e,s)=>t.put(`/api/events/${e}`,s),delete:e=>t.delete(`/api/events/${e}`)};export{i as e};

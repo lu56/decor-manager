@@ -12,7 +12,7 @@ from models.common import success, error, ErrorCode
 from models.event import CreateEventReq, UpdateEventReq
 from services.event_service import (
     create_event, get_events, get_event_detail,
-    update_event, delete_event, get_event_stats, EventError,
+    update_event, delete_event, get_event_stats, get_event_timeline, EventError,
 )
 
 router = APIRouter(tags=["events"])
@@ -63,6 +63,22 @@ async def get_event_stats_route(project_id: str):
         return success(data=result)
     except Exception as e:
         return error(ErrorCode.DATABASE_ERROR, f"统计失败: {str(e)}", http_status=500)
+
+
+@router.get("/api/projects/{project_id}/events/timeline")
+async def get_event_timeline_route(
+    project_id: str,
+    event_type: Optional[str] = Query(default=None),
+    source: Optional[str] = Query(default=None),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=50, ge=1, le=200),
+):
+    """D12.4: 获取事件时间线（按日期分组 + 关联资源摘要）"""
+    try:
+        result = await get_event_timeline(project_id, event_type, source, page, page_size)
+        return success(data=result)
+    except Exception as e:
+        return error(ErrorCode.DATABASE_ERROR, f"查询失败: {str(e)}", http_status=500)
 
 
 @router.get("/api/events/{event_id}")

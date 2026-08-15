@@ -374,7 +374,7 @@ async function submitEmpty() {
 
   try {
     await checklistApi.submit(taskId.value, {
-      checked_by: '业主',
+      checked_by: checkedBy.value.trim() || '业主',
       results: [],
     })
     ElMessage.success('验收通过！任务已完成')

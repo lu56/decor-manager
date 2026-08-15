@@ -186,8 +186,8 @@ async def submit_checklists(task_instance_id: str, req: dict) -> dict:
         checked_by = req.get("checked_by", "")
         results = req.get("results", [])
 
-        if not results:
-            raise ChecklistError(ErrorCode.PARAM_MISSING, "检查结果不能为空")
+        if not checked_by:
+            raise ChecklistError(ErrorCode.PARAM_MISSING, "检查人不能为空")
 
         # --- 步骤1: 计算新轮次 ---
         max_round = await conn.fetchval(f"""
@@ -202,92 +202,115 @@ async def submit_checklists(task_instance_id: str, req: dict) -> dict:
         fail_items = []
         first_result_id = None  # D8.5.1: 记录第一个 result id，用于自动事件 ref_id
 
-        async with conn.transaction():
-            for item in results:
-                cl_template_id = item.get("checklist_template_id", "")
-                result = item.get("result", "")
-                remark = item.get("remark", "")
-                photo_refs = item.get("photo_refs", [])
-
-                pr_json = json.dumps(photo_refs, ensure_ascii=False)
-
-                result_id = uuid.uuid4()
-                if first_result_id is None:
-                    first_result_id = result_id
-
-                await conn.execute(f"""
-                    INSERT INTO {_P}.checklist_results
-                        (id, task_instance_id, checklist_template_id,
-                         check_round, result, remark, photo_refs, checked_by)
-                    VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8)
-                """, result_id, uuid.UUID(task_instance_id),
-                      cl_template_id, new_round, result, remark,
-                      pr_json, checked_by)
-
-                if result == "fail":
-                    has_fail = True
-                    fail_items.append({
-                        "checklist_template_id": cl_template_id,
-                        "remark": remark,
-                    })
-
-            # --- 步骤4: 联动任务状态 ---
-            from services.task_service import complete_task, rework_task
-
-            if not has_fail:
-                # 全部 pass / not_applicable → 任务完成
+        # D12.0: 无检查项时直接通过验收
+        if not results:
+            async with conn.transaction():
                 await _complete_task_internal(conn, task_instance_id)
-            else:
-                # 有 fail → 任务整改
-                fail_details = json.dumps(fail_items, ensure_ascii=False)
-                await _rework_task_internal(conn, task_instance_id, fail_details)
+        else:
+            async with conn.transaction():
+                for item in results:
+                    cl_template_id = item.get("checklist_template_id", "")
+                    result = item.get("result", "")
+                    remark = item.get("remark", "")
+                    photo_refs = item.get("photo_refs", [])
 
-                # --- 步骤5: fail 自动创建 Issue ---
-                risk_level = t["risk_level"]
-                severity_map = {"high": "severe", "medium": "normal", "low": "minor"}
-                severity = severity_map.get(risk_level, "normal")
+                    pr_json = json.dumps(photo_refs, ensure_ascii=False)
 
-                issue_id = uuid.uuid4()
-                fail_summary = "; ".join(
-                    f"{f['checklist_template_id']}: {f['remark'] or '不合格'}"
-                    for f in fail_items
-                )
-                issue_title = f"验收不通过: {t['name']}"
-                issue_desc = f"任务 {t['name']} 第 {new_round} 轮验收不通过。\n失败检查项: {fail_summary}"
+                    result_id = uuid.uuid4()
+                    if first_result_id is None:
+                        first_result_id = result_id
 
-                await conn.execute(f"""
-                    INSERT INTO {_P}.issues
-                        (id, project_id, title, description, issue_type, severity,
-                         status, task_instance_id, stage_instance_id,
-                         discovered_by)
-                    VALUES ($1, $2, $3, $4, 'inspection', $5,
-                            'pending', $6, $7, $8)
-                """, issue_id, t["project_id"], issue_title, issue_desc,
-                      severity, uuid.UUID(task_instance_id),
-                      t["stage_instance_id"], checked_by)
+                    await conn.execute(f"""
+                        INSERT INTO {_P}.checklist_results
+                            (id, task_instance_id, checklist_template_id,
+                             check_round, result, remark, photo_refs, checked_by)
+                        VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8)
+                    """, result_id, uuid.UUID(task_instance_id),
+                          cl_template_id, new_round, result, remark,
+                          pr_json, checked_by)
 
-                # 写 issue_log
-                await conn.execute(f"""
-                    INSERT INTO {_P}.issue_logs
-                        (id, issue_id, from_status, to_status, action, content, operator)
-                    VALUES ($1, $2, NULL, 'pending', 'created', $3, $4)
-                """, uuid.uuid4(), issue_id, issue_desc, checked_by)
+                    if result == "fail":
+                        has_fail = True
+                        fail_items.append({
+                            "checklist_template_id": cl_template_id,
+                            "remark": remark,
+                        })
+
+                # --- 步骤4: 联动任务状态 ---
+                if not has_fail:
+                    # 全部 pass / not_applicable → 任务完成
+                    await _complete_task_internal(conn, task_instance_id)
+                else:
+                    # 有 fail → 任务整改
+                    fail_details = json.dumps(fail_items, ensure_ascii=False)
+                    await _rework_task_internal(conn, task_instance_id, fail_details)
+
+                    # --- 步骤5: fail 自动创建 Issue ---
+                    risk_level = t["risk_level"]
+                    severity_map = {"high": "severe", "medium": "normal", "low": "minor"}
+                    severity = severity_map.get(risk_level, "normal")
+
+                    issue_id = uuid.uuid4()
+                    fail_summary = "; ".join(
+                        f"{f['checklist_template_id']}: {f['remark'] or '不合格'}"
+                        for f in fail_items
+                    )
+                    issue_title = f"验收不通过: {t['name']}"
+                    issue_desc = f"任务 {t['name']} 第 {new_round} 轮验收不通过。\n失败检查项: {fail_summary}"
+
+                    await conn.execute(f"""
+                        INSERT INTO {_P}.issues
+                            (id, project_id, title, description, issue_type, severity,
+                             status, task_instance_id, stage_instance_id,
+                             discovered_by)
+                        VALUES ($1, $2, $3, $4, 'inspection', $5,
+                                'pending', $6, $7, $8)
+                    """, issue_id, t["project_id"], issue_title, issue_desc,
+                          severity, uuid.UUID(task_instance_id),
+                          t["stage_instance_id"], checked_by)
+
+                    # 写 issue_log
+                    await conn.execute(f"""
+                        INSERT INTO {_P}.issue_logs
+                            (id, issue_id, from_status, to_status, action, content, operator)
+                        VALUES ($1, $2, NULL, 'pending', 'created', $3, $4)
+                    """, uuid.uuid4(), issue_id, issue_desc, checked_by)
+
+                    # D12.3: 验收失败也自动生成事件（ref_id 指向 issue_id）
+                    from services.event_service import create_auto_event
+                    await create_auto_event(
+                        project_id=str(t["project_id"]),
+                        stage_id=str(t["stage_instance_id"]) if t["stage_instance_id"] else None,
+                        task_id=task_instance_id,
+                        event_type="问题记录",
+                        title=f"【验收不通过】{t['name']} - 第{new_round}轮验收",
+                        description=f"检查人: {checked_by}, 不通过: {len(fail_items)}项, 已自动创建Issue",
+                        source="auto_checklist",
+                        ref_id=str(issue_id),
+                    )
 
     # ============================================================
-    # D8.5.1: 自动事件生成（事务完成后，独立操作）
-    # 仅验收通过时生成；失败时不生成（Issue 关闭时再生成）
+    # D8.5.1 + D12.0: 自动事件生成（事务完成后，独立操作）
+    # 验收通过时生成；验收失败已在事务内生成（D12.3）
+    # 无检查项时 first_result_id 为 None，用 task_instance_id 作为 ref_id
     # 使用 create_auto_event 幂等插入，失败不影响主业务
     # ============================================================
     verification_result = "fail" if has_fail else "pass"
-    if verification_result == "pass" and first_result_id:
+    if verification_result == "pass":
         from services.event_service import create_auto_event
 
         event_title = f"【验收通过】{t['name']} - 第{new_round}轮验收"
-        event_desc = (
-            f"检查人: {checked_by}, "
-            f"通过: {len(results) - len(fail_items)}项, "
-            f"不通过: {len(fail_items)}项"
-        )
+        if results:
+            event_desc = (
+                f"检查人: {checked_by}, "
+                f"通过: {len(results) - len(fail_items)}项, "
+                f"不通过: {len(fail_items)}项"
+            )
+        else:
+            event_desc = f"检查人: {checked_by}, 无检查项直接通过"
+
+        # ref_id: 有结果时用第一个 result_id，无结果时用 task_instance_id
+        ref_id = str(first_result_id) if first_result_id else task_instance_id
         await create_auto_event(
             project_id=str(t["project_id"]),
             stage_id=str(t["stage_instance_id"]) if t["stage_instance_id"] else None,
@@ -296,7 +319,7 @@ async def submit_checklists(task_instance_id: str, req: dict) -> dict:
             title=event_title,
             description=event_desc,
             source="auto_checklist",
-            ref_id=str(first_result_id),
+            ref_id=ref_id,
         )
 
     return {
