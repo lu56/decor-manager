@@ -174,7 +174,7 @@
         mode="empty"
         icon="💰"
         title="暂无费用记录"
-        description="记录每笔装修支出，掌握资金去向"
+          description="记录每笔装修支出，掌握资金去向，所有费用会自动归入时间线"
         action-text="录入费用"
         @action="showCreate"
       />

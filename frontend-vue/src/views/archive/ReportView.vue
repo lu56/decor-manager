@@ -20,7 +20,7 @@
     <EmptyState
       v-else-if="!projectId"
       mode="error"
-      icon="📊"
+      icon="⚠️"
       title="未指定项目"
       description="请从项目详情页进入装修总结"
       action-text="返回首页"
@@ -148,7 +148,7 @@
             </div>
           </div>
         </template>
-        <EmptyState v-else mode="empty" icon="📸" title="暂未上传装修照片" description="记录施工过程，方便以后复盘" />
+        <EmptyState v-else mode="empty" icon="📸" title="暂未上传装修照片" description="记录施工过程，方便以后复盘。点击「照片档案」上传第一张现场照片" />
       </el-card>
 
       <!-- 6. 我的经验 -->
@@ -161,7 +161,7 @@
               <div class="experience-text">{{ text }}</div>
             </div>
           </template>
-          <EmptyState v-else mode="empty" icon="💡" title="暂无经验总结" />
+          <EmptyState v-else mode="empty" icon="💡" title="暂无经验总结" description="装修完成后，在装修总结页写下你的经验心得" />
         </div>
       </el-card>
     </template>

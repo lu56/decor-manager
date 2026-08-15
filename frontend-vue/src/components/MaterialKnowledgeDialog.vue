@@ -1,60 +1,78 @@
 <template>
   <el-dialog
     v-model="visible"
-    :title="`📖 ${materialName} — 相关知识`"
-    width="550px"
+    :title="`📖 ${materialName} — 知识辅助`"
+    width="600px"
     :close-on-click-modal="true"
     @close="onClose"
   >
     <!-- 加载中 -->
     <div v-if="loading" class="dialog-loading">
-      <el-skeleton :rows="4" animated />
+      <el-skeleton :rows="5" animated />
     </div>
 
     <!-- 内容 -->
     <div v-else class="knowledge-body">
-      <!-- 决策辅助 -->
-      <div v-if="hasDecision" class="decision-section">
-        <div class="section-title">🎯 材料决策辅助</div>
-        <div v-if="buyTips.length > 0" class="tip-block buy-block">
-          <div class="tip-block-title">🛒 购买关注点</div>
+      <!-- 选购建议 -->
+      <div v-if="buyTips.length > 0" class="section">
+        <div class="section-header buy-header">
+          <span class="section-icon">🛒</span>
+          <span class="section-title">选购建议</span>
+        </div>
+        <div class="section-content">
           <div v-for="(t, i) in buyTips" :key="'b' + i" class="tip-item">
-            <div class="tip-text">🛒 {{ t.tip }}</div>
-            <div v-if="t.source_title" class="tip-source">
-              来源：{{ t.source_title }}
-              <span :class="riskTextClass(t.risk)">[{{ t.risk || '' }}风险]</span>
+            <span :class="riskDotClass(t.risk)">{{ riskEmoji(t.risk) }}</span>
+            <div class="tip-body">
+              <div class="tip-text">{{ t.tip }}</div>
+              <div v-if="t.source_title" class="tip-source">来源：{{ t.source_title }}</div>
             </div>
           </div>
         </div>
-        <div v-if="acceptanceTips.length > 0" class="tip-block accept-block">
-          <div class="tip-block-title">🔍 验收关注点</div>
+      </div>
+
+      <!-- 风险提示（从验收关注点中提取风险项） -->
+      <div v-if="acceptanceTips.length > 0" class="section">
+        <div class="section-header accept-header">
+          <span class="section-icon">⚠️</span>
+          <span class="section-title">验收关注点</span>
+        </div>
+        <div class="section-content">
           <div v-for="(t, i) in acceptanceTips" :key="'a' + i" class="tip-item">
-            <div class="tip-text">🔍 {{ t.tip }}</div>
-            <div v-if="t.source_title" class="tip-source">
-              来源：{{ t.source_title }}
-              <span :class="riskTextClass(t.risk)">[{{ t.risk || '' }}风险]</span>
+            <span :class="riskDotClass(t.risk)">{{ riskEmoji(t.risk) }}</span>
+            <div class="tip-body">
+              <div class="tip-text">{{ t.tip }}</div>
+              <div v-if="t.source_title" class="tip-source">来源：{{ t.source_title }}</div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- 知识库关联 -->
-      <div class="knowledge-list">
-        <div class="section-title" :class="{ 'has-decision': hasDecision }">📚 知识库关联</div>
-        <div v-if="knowledge.length > 0">
-          <div v-for="(n, i) in knowledge" :key="i" class="knowledge-item">
-            <span :class="riskDotClass(n.risk)">{{ riskEmoji(n.risk) }}</span>
-            <div class="knowledge-content">
-              <div class="knowledge-title">{{ n.title }}</div>
-              <div class="knowledge-meta">
-                {{ n.category || '' }} {{ n.source_level ? '· 可信度 ' + n.source_level : '' }}
+      <div class="section">
+        <div class="section-header knowledge-header">
+          <span class="section-icon">📚</span>
+          <span class="section-title">知识库关联 <span v-if="knowledge.length > 0" class="count-badge">{{ knowledge.length }}</span></span>
+        </div>
+        <div class="section-content">
+          <div v-if="knowledge.length > 0">
+            <div v-for="(n, i) in knowledge" :key="i" class="knowledge-item">
+              <span :class="riskDotClass(n.risk)">{{ riskEmoji(n.risk) }}</span>
+              <div class="knowledge-content">
+                <div class="knowledge-title">{{ n.title }}</div>
+                <div class="knowledge-meta">
+                  {{ n.category || '' }}
+                  <template v-if="n.source_level"> · 可信度 {{ n.source_level }}</template>
+                </div>
               </div>
             </div>
           </div>
+          <div v-else class="empty-hint">暂无相关知识</div>
         </div>
-        <div v-else class="empty-knowledge">
-          <p>暂无相关知识</p>
-        </div>
+      </div>
+
+      <!-- 无任何数据 -->
+      <div v-if="!hasDecision && knowledge.length === 0" class="empty-hint">
+       暂无该材料的知识辅助信息
       </div>
     </div>
 
@@ -133,12 +151,6 @@ function riskDotClass(risk) {
   return 'risk-low'
 }
 
-function riskTextClass(risk) {
-  if (risk === '高') return 'risk-text-high'
-  if (risk === '中') return 'risk-text-medium'
-  return 'risk-text-low'
-}
-
 function onClose() {
   emit('update:modelValue', false)
 }
@@ -155,54 +167,58 @@ function onClose() {
   gap: $spacing-3;
 }
 
-.section-title {
-  font-size: $font-size-sm;
-  font-weight: 600;
-  color: $color-primary;
-
-  &.has-decision { color: $color-text; }
+.section {
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  overflow: hidden;
 }
 
-.decision-section {
+.section-header {
   display: flex;
-  flex-direction: column;
-  gap: $spacing-2;
-}
+  align-items: center;
+  gap: $spacing-1;
+  padding: $spacing-2 $spacing-3;
+  font-weight: 600;
+  font-size: $font-size-sm;
 
-.tip-block {
-  padding: $spacing-2;
-  border-radius: $radius-sm;
+  .section-icon { font-size: $font-size; }
 
-  &.buy-block { background: rgba($color-primary, 0.06); }
-  &.accept-block { background: rgba($color-warning, 0.06); }
+  &.buy-header {
+    background: rgba($color-primary, 0.06);
+    color: $color-primary;
+  }
 
-  .tip-block-title {
-    font-size: $font-size-sm;
-    font-weight: 600;
-    margin-bottom: $spacing-1;
+  &.accept-header {
+    background: rgba($color-warning, 0.06);
+    color: $color-warning;
+  }
 
-    &.buy-block { color: $color-primary; }
+  &.knowledge-header {
+    background: $color-bg-secondary;
+    color: $color-text;
   }
 }
 
+.section-content {
+  padding: $spacing-2 $spacing-3;
+}
+
 .tip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
   padding: 6px 0;
   border-bottom: 1px solid $color-border;
 
   &:last-child { border-bottom: none; }
 
-  .tip-text { font-weight: 600; font-size: $font-size-sm; }
+  .tip-body { flex: 1; min-width: 0; }
+  .tip-text { font-size: $font-size-sm; }
   .tip-source {
     font-size: $font-size-xs;
     color: $color-text-secondary;
     margin-top: 2px;
   }
-}
-
-.knowledge-list {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-2;
 }
 
 .knowledge-item {
@@ -214,24 +230,39 @@ function onClose() {
 
   &:last-child { border-bottom: none; }
 
-  .knowledge-content { flex: 1; }
+  .knowledge-content { flex: 1; min-width: 0; }
   .knowledge-title { font-weight: 600; font-size: $font-size-sm; }
-  .knowledge-meta { font-size: $font-size-xs; color: $color-text-secondary; margin-top: 2px; }
+  .knowledge-meta {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    margin-top: 2px;
+  }
 }
 
-.empty-knowledge {
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: $color-text-secondary;
+  color: white;
+  font-size: $font-size-xs;
+  font-weight: 600;
+}
+
+.empty-hint {
   text-align: center;
   color: $color-text-secondary;
   padding: $spacing-3;
   font-size: $font-size-sm;
 }
 
-.risk-high { color: $color-danger; }
-.risk-medium { color: $color-warning; }
-.risk-low { color: $color-success; }
-.risk-text-high { color: $color-danger; }
-.risk-text-medium { color: $color-warning; }
-.risk-text-low { color: $color-success; }
+.risk-high { color: $color-danger; flex-shrink: 0; }
+.risk-medium { color: $color-warning; flex-shrink: 0; }
+.risk-low { color: $color-success; flex-shrink: 0; }
 
 @media (max-width: 480px) {
   :deep(.el-dialog) { width: 92% !important; }

@@ -626,3 +626,41 @@ def get_next_stage_prepare(stage_name: str) -> dict:
         "stage": stage_name,
         "prepare_items": prepare_items,
     }
+
+
+# ============ D13.1 问题知识分析（按分类分组） ============
+
+def get_issue_analysis(issue_title: str) -> dict:
+    """
+    D13.1: 问题知识分析 — 将 match_by_issue 结果按 category 自然分组。
+
+    与 match_by_issue 不同，本函数返回分组结构，便于前端按卡片展示：
+    - categories: [{category, nodes: [{id, title, risk, question_tags}]}]
+    - total: 匹配到的知识节点总数
+
+    分组逻辑：按知识节点的 category 字段自然分组，不硬编码分类名。
+    """
+    matched = match_by_issue(issue_title)
+    if not matched:
+        return {"categories": [], "total": 0}
+
+    # 按 category 分组
+    from collections import OrderedDict
+    groups = OrderedDict()
+    for node in matched:
+        cat = node.get("category", "其他")
+        if cat not in groups:
+            groups[cat] = []
+        groups[cat].append(node)
+
+    categories = []
+    for cat, nodes in groups.items():
+        categories.append({
+            "category": cat,
+            "nodes": nodes,
+        })
+
+    return {
+        "categories": categories,
+        "total": len(matched),
+    }

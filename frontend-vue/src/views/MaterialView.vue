@@ -137,7 +137,7 @@
         mode="empty"
         icon="🧱"
         title="暂无材料记录"
-        description="记录装修材料，跟踪采购进度与验收知识"
+          description="添加装修材料记录，跟踪采购进度，查看选购与验收知识"
         action-text="新增材料"
         @action="showCreate"
       />

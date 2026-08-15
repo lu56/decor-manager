@@ -125,16 +125,52 @@
           </div>
 
           <!-- 检查项表格 -->
-          <el-table :data="items" stripe class="checklist-table">
+          <el-table :data="items" stripe class="checklist-table" row-key="checklist_template_id">
+            <el-table-column type="expand">
+              <template #default="{ row, $index }">
+                <div class="expand-detail">
+                  <div v-if="row.check_method" class="detail-row">
+                    <span class="detail-label">检查方法</span>
+                    <span class="detail-text">{{ row.check_method }}</span>
+                  </div>
+                  <div v-if="row.acceptance_standard" class="detail-row">
+                    <span class="detail-label">验收标准</span>
+                    <span class="detail-text">{{ row.acceptance_standard }}</span>
+                  </div>
+                  <div v-if="row.common_problems" class="detail-row">
+                    <span class="detail-label">常见问题</span>
+                    <span class="detail-text">{{ row.common_problems }}</span>
+                  </div>
+                  <div v-if="row.rectification_method" class="detail-row">
+                    <span class="detail-label">整改方式</span>
+                    <span class="detail-text">{{ row.rectification_method }}</span>
+                  </div>
+                  <div v-if="row.knowledge_id" class="detail-row">
+                    <span class="detail-label">知识编号</span>
+                    <span class="detail-text"><el-tag size="small" type="info" effect="plain">{{ row.knowledge_id }}</el-tag></span>
+                  </div>
+                  <div v-if="row.latest_result" class="detail-row">
+                    <span class="detail-label">上次结果</span>
+                    <span class="detail-text">
+                      <el-tag :type="row.latest_result.result === 'pass' ? 'success' : 'danger'" size="small">
+                        {{ row.latest_result.result === 'pass' ? '通过' : '不通过' }}
+                      </el-tag>
+                      <span v-if="row.latest_result.checked_by" class="detail-meta">检查人: {{ row.latest_result.checked_by }}</span>
+                    </span>
+                  </div>
+                </div>
+              </template>
+            </el-table-column>
             <el-table-column label="#" width="50" type="index" />
             <el-table-column label="检查项" min-width="160">
               <template #default="{ row }">
-                <strong>{{ row.name || row.check_item || '检查项' }}</strong>
+                <strong>{{ row.check_name || row.name || '检查项' }}</strong>
+                <el-tag v-if="row.knowledge_id" size="small" type="info" effect="plain" class="knowledge-tag">📖</el-tag>
               </template>
             </el-table-column>
-            <el-table-column label="标准" min-width="200" show-overflow-tooltip>
+            <el-table-column label="验收标准" min-width="200" show-overflow-tooltip>
               <template #default="{ row }">
-                {{ row.description || row.standard || '-' }}
+                {{ row.acceptance_standard || row.description || row.standard || '-' }}
               </template>
             </el-table-column>
             <el-table-column label="结果" width="280">
@@ -483,6 +519,44 @@ onMounted(() => {
     display: flex;
     flex-wrap: wrap;
     gap: $spacing-1;
+  }
+
+  .knowledge-tag {
+    margin-left: 4px;
+    cursor: help;
+  }
+}
+
+.expand-detail {
+  padding: $spacing-2 $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+
+  .detail-row {
+    display: flex;
+    gap: $spacing-2;
+    align-items: flex-start;
+
+    .detail-label {
+      flex-shrink: 0;
+      width: 70px;
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+      text-align: right;
+    }
+
+    .detail-text {
+      font-size: $font-size-sm;
+      color: $color-text;
+      flex: 1;
+
+      .detail-meta {
+        margin-left: $spacing-2;
+        color: $color-text-secondary;
+        font-size: $font-size-xs;
+      }
+    }
   }
 }
 

@@ -2,7 +2,7 @@
   <el-dialog
     v-model="visible"
     title="问题详情"
-    width="600px"
+    width="640px"
     :close-on-click-modal="true"
     @close="onClose"
   >
@@ -18,59 +18,40 @@
 
     <!-- 详情内容 -->
     <div v-else class="issue-detail-body">
-      <!-- 基础信息网格 -->
-      <div class="info-grid">
-        <div class="info-item">
-          <div class="info-label">标题</div>
-          <div class="info-value">{{ issue.title }}</div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">状态</div>
-          <div class="info-value">
-            <StatusBadge :status="issue.status" :status-map="ISSUE_STATUS" />
-          </div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">严重度</div>
-          <div class="info-value">
-            <el-tag :type="severityInfo.type" size="small" effect="light">{{ severityInfo.text }}</el-tag>
-          </div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">类型</div>
-          <div class="info-value">{{ ISSUE_TYPES[issue.issue_type] || issue.issue_type }}</div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">发现人</div>
-          <div class="info-value">{{ issue.discovered_by || '-' }}</div>
-        </div>
-        <div class="info-item">
-          <div class="info-label">创建时间</div>
-          <div class="info-value">{{ formatDateTime(issue.created_at) }}</div>
-        </div>
+      <!-- 标题 -->
+      <div class="issue-title-row">
+        <span class="issue-title">{{ issue.title }}</span>
+      </div>
+
+      <!-- 基础信息标签行 -->
+      <div class="meta-tags">
+        <el-tag :type="severityInfo.type" size="small" effect="light">{{ severityInfo.text }}</el-tag>
+        <el-tag size="small" effect="plain">{{ ISSUE_TYPES[issue.issue_type] || issue.issue_type }}</el-tag>
+        <StatusBadge :status="issue.status" :status-map="ISSUE_STATUS" />
+        <span v-if="issue.discovered_by" class="meta-text">发现人: {{ issue.discovered_by }}</span>
       </div>
 
       <!-- 描述 -->
       <div v-if="issue.description" class="detail-block">
-        <div class="block-label">描述</div>
+        <div class="block-label">📋 问题描述</div>
         <div class="block-content">{{ issue.description }}</div>
       </div>
 
       <!-- 整改计划 -->
       <div v-if="issue.rectification_plan" class="detail-block">
-        <div class="block-label">整改计划</div>
+        <div class="block-label">🔧 整改计划</div>
         <div class="block-content">{{ issue.rectification_plan }}</div>
       </div>
 
       <!-- 整改负责人 -->
       <div v-if="issue.responsible_person" class="detail-block">
-        <div class="block-label">整改负责人</div>
+        <div class="block-label">👤 整改负责人</div>
         <div class="block-content">{{ issue.responsible_person }}</div>
       </div>
 
       <!-- 状态时间线 -->
       <div class="detail-block">
-        <div class="block-label">状态时间线</div>
+        <div class="block-label">📍 状态流转</div>
         <div class="issue-timeline">
           <div
             v-for="(s, idx) in statusFlow"
@@ -87,8 +68,40 @@
         </div>
       </div>
 
-      <!-- 相关知识 -->
-      <div v-if="knowledgeList.length > 0" class="detail-block">
+      <!-- 知识分析（按分类分组展示） -->
+      <div v-if="knowledgeCategories.length > 0" class="detail-block">
+        <div class="block-label">📖 知识分析 <span class="block-count">共 {{ knowledgeTotal }} 条</span></div>
+        <div class="knowledge-sections">
+          <div
+            v-for="(cat, ci) in knowledgeCategories"
+            :key="ci"
+            class="knowledge-section"
+          >
+            <div class="ks-header" @click="toggleSection(ci)">
+              <span class="ks-arrow" :class="{ expanded: expandedSections[ci] }">▶</span>
+              <span class="ks-title">{{ cat.category }}</span>
+              <span class="ks-count">{{ cat.nodes.length }} 条</span>
+            </div>
+            <div v-if="expandedSections[ci]" class="ks-body">
+              <div v-for="(n, ni) in cat.nodes" :key="ni" class="knowledge-item">
+                <span class="risk-icon">{{ riskIcon(n.risk) }}</span>
+                <div class="knowledge-content">
+                  <div class="knowledge-title">{{ n.title }}</div>
+                  <div class="knowledge-meta">
+                    <template v-if="n.source_level">可信度 {{ n.source_level }}</template>
+                    <template v-if="n.question_tags && n.question_tags.length > 0">
+                      {{ n.source_level ? ' · ' : '' }}{{ n.question_tags.join('、') }}
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 关联知识（兼容旧版扁平列表，当 knowledge_analysis 为空时回退） -->
+      <div v-else-if="knowledgeList.length > 0" class="detail-block">
         <div class="block-label">📖 相关知识（可能原因与处理建议）</div>
         <div class="knowledge-list">
           <div v-for="(n, idx) in knowledgeList" :key="idx" class="knowledge-item">
@@ -115,7 +128,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, reactive } from 'vue'
 import { issueApi } from '@/api/issue'
 import { ISSUE_STATUS, ISSUE_SEVERITY, ISSUE_TYPES } from '@/utils/constants'
 import { formatDateTime } from '@/utils/format'
@@ -131,6 +144,7 @@ const emit = defineEmits(['update:modelValue'])
 const visible = ref(props.modelValue)
 const loading = ref(false)
 const issue = ref(null)
+const expandedSections = reactive({})
 
 watch(() => props.modelValue, (val) => {
   visible.value = val
@@ -148,6 +162,10 @@ async function loadIssue() {
   issue.value = null
   try {
     issue.value = await issueApi.getIssue(props.issueId)
+    // 默认展开第一个知识分类
+    if (knowledgeCategories.value.length > 0) {
+      expandedSections[0] = true
+    }
   } catch {
     issue.value = null
   } finally {
@@ -203,11 +221,26 @@ const severityInfo = computed(() => {
   return ISSUE_SEVERITY[s] || { text: s || '-', type: 'info' }
 })
 
-// 相关知识
+// D13.1: 知识分析（按分类分组）
+const knowledgeCategories = computed(() => {
+  const ka = issue.value?.knowledge_analysis
+  return (ka && Array.isArray(ka.categories)) ? ka.categories : []
+})
+
+const knowledgeTotal = computed(() => {
+  const ka = issue.value?.knowledge_analysis
+  return ka?.total || 0
+})
+
+// 兼容旧版：扁平知识列表
 const knowledgeList = computed(() => {
   const kn = issue.value?.related_knowledge
   return Array.isArray(kn) ? kn : []
 })
+
+function toggleSection(idx) {
+  expandedSections[idx] = !expandedSections[idx]
+}
 
 function riskIcon(risk) {
   if (risk === '高') return '🔴'
@@ -231,29 +264,41 @@ function onClose() {
 .issue-detail-body {
   display: flex;
   flex-direction: column;
-  gap: $spacing-4;
+  gap: $spacing-3;
 }
 
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: $spacing-3;
-
-  @include respond-to(mini) {
-    grid-template-columns: 1fr;
+.issue-title-row {
+  .issue-title {
+    font-size: $font-size-lg;
+    font-weight: 700;
   }
 }
 
-.info-item {
-  .info-label { font-size: $font-size-xs; color: $color-text-secondary; }
-  .info-value { font-weight: 600; margin-top: 2px; }
+.meta-tags {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  flex-wrap: wrap;
+
+  .meta-text {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
 }
 
 .detail-block {
   .block-label {
     font-size: $font-size-sm;
+    font-weight: 600;
     color: $color-text-secondary;
     margin-bottom: $spacing-1;
+
+    .block-count {
+      font-weight: 400;
+      color: $color-text-secondary;
+      font-size: $font-size-xs;
+      margin-left: $spacing-1;
+    }
   }
   .block-content { font-size: $font-size; }
 }
@@ -290,8 +335,54 @@ function onClose() {
   &.tl-pending .tl-content { color: $color-text-secondary; }
 }
 
+// 知识分析分区
+.knowledge-sections {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+}
+
+.knowledge-section {
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  overflow: hidden;
+
+  .ks-header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-1;
+    padding: $spacing-1 $spacing-2;
+    background: $color-bg-secondary;
+    cursor: pointer;
+    user-select: none;
+
+    .ks-arrow {
+      font-size: 10px;
+      transition: transform 0.2s;
+      color: $color-text-secondary;
+
+      &.expanded { transform: rotate(90deg); }
+    }
+
+    .ks-title {
+      font-size: $font-size-sm;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .ks-count {
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+    }
+  }
+
+  .ks-body {
+    padding: $spacing-1 $spacing-2;
+  }
+}
+
 // 知识列表
-.knowledge-list {
+.knowledge-list, .ks-body {
   display: flex;
   flex-direction: column;
 }
@@ -303,9 +394,11 @@ function onClose() {
   padding: 8px 0;
   border-bottom: 1px solid $color-border;
 
+  &:last-child { border-bottom: none; }
+
   .risk-icon { flex-shrink: 0; }
   .knowledge-content { flex: 1; min-width: 0; }
-  .knowledge-title { font-weight: 600; }
+  .knowledge-title { font-weight: 600; font-size: $font-size-sm; }
   .knowledge-meta {
     font-size: $font-size-xs;
     color: $color-text-secondary;

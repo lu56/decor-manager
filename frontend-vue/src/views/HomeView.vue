@@ -37,6 +37,61 @@
         <StatCard label="事件/图片" :value="`${archiveStats.events} / ${archiveStats.images}`" />
       </div>
 
+      <!-- 装修进度概览（横向阶段进度条） -->
+      <el-card v-if="stageNavigation?.stages?.length > 0" class="section-card stage-overview-card" shadow="never">
+        <template #header>
+          <div class="card-header-flex">
+            <span class="card-title">📈 装修进度</span>
+            <span class="header-count">{{ completedStageCount }}/{{ stageNavigation.stages.length }} 阶段完成</span>
+          </div>
+        </template>
+        <div class="stage-pill-bar">
+          <div
+            v-for="(s, i) in stageNavigation.stages"
+            :key="s.id"
+            class="stage-pill"
+            :class="['pill-' + s.status, { 'pill-current': s.id === navCurrentStageId }]"
+            :title="s.name + ' — ' + (s.status === 'completed' ? '已完成' : s.status === 'in_progress' ? '进行中 (' + s.progress + '%)' : '待开始') + ' (' + s.task_completed + '/' + s.task_total + '任务)'"
+            @click="goToStage(s.id)"
+          >
+            <span class="pill-num">{{ i + 1 }}</span>
+            <span class="pill-name">{{ s.name }}</span>
+            <span v-if="s.status === 'completed'" class="pill-check">✓</span>
+            <span v-else-if="s.status === 'in_progress'" class="pill-pct">{{ s.progress }}%</span>
+          </div>
+        </div>
+      </el-card>
+
+      <!-- 快速开始引导（新项目无数据时显示） -->
+      <el-card v-if="showQuickStart" class="section-card quick-start-card" shadow="never">
+        <template #header>
+          <span class="card-title">🚀 快速开始</span>
+        </template>
+        <p class="quick-start-tip">项目已创建，开始记录你的装修过程吧！</p>
+        <div class="quick-start-grid">
+          <div class="quick-start-item" @click="router.push({ path: '/event', query: { project_id: currentProjectId } })">
+            <div class="quick-start-icon">📝</div>
+            <div class="quick-start-label">记录事件</div>
+            <div class="quick-start-desc">添加施工日志</div>
+          </div>
+          <div class="quick-start-item" @click="router.push({ path: '/expense', query: { project_id: currentProjectId } })">
+            <div class="quick-start-icon">💰</div>
+            <div class="quick-start-label">录入费用</div>
+            <div class="quick-start-desc">记一笔支出</div>
+          </div>
+          <div class="quick-start-item" @click="router.push({ path: '/gallery', query: { project_id: currentProjectId } })">
+            <div class="quick-start-icon">📷</div>
+            <div class="quick-start-label">上传照片</div>
+            <div class="quick-start-desc">拍张现场照</div>
+          </div>
+          <div class="quick-start-item" @click="router.push({ path: '/material', query: { project_id: currentProjectId } })">
+            <div class="quick-start-icon">🧱</div>
+            <div class="quick-start-label">添加材料</div>
+            <div class="quick-start-desc">记录采购信息</div>
+          </div>
+        </div>
+      </el-card>
+
       <!-- 我的装修进度（有 summary 数据时显示） -->
       <el-card v-if="myProjectStatus" class="section-card" shadow="never">
         <template #header>
@@ -310,6 +365,17 @@ const todayActions = computed(() => archiveStats.value.today_actions || [])
 const stageNavigation = computed(() => archiveStats.value.stage_navigation)
 const nextStagePrepare = computed(() => stageNavigation.value?.next_stage?.prepare_items || [])
 const currentProjectId = computed(() => myProjectStatus.value?.project_id || null)
+const navCurrentStageId = computed(() => stageNavigation.value?.current_stage?.id || null)
+const completedStageCount = computed(() => {
+  const stages = stageNavigation.value?.stages || []
+  return stages.filter(s => s.status === 'completed').length
+})
+const showQuickStart = computed(() => {
+  if (!currentProjectId.value) return false
+  return archiveStats.value.events === 0
+    && archiveStats.value.images === 0
+    && archiveStats.value.materials === 0
+})
 
 const recentProjects = computed(() => {
   return [...projects.value]
@@ -417,6 +483,10 @@ async function loadHomeData() {
 
 function goToPlan() {
   router.push({ path: '/plan', query: { project_id: currentProjectId.value } })
+}
+
+function goToStage(stageId) {
+  router.push({ path: '/plan', query: { project_id: currentProjectId.value, stage_id: stageId } })
 }
 
 onMounted(() => {
@@ -732,6 +802,141 @@ onMounted(() => {
       gap: 4px;
       align-items: center;
       .recent-type { font-size: $font-size-sm; color: $color-text-secondary; }
+    }
+  }
+}
+
+// 阶段进度条
+.stage-overview-card {
+  .stage-pill-bar {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+
+    .stage-pill {
+      flex: 1;
+      min-width: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: $spacing-2 $spacing-1;
+      border-radius: $radius-sm;
+      cursor: pointer;
+      border: 1px solid $color-border;
+      transition: all 0.2s;
+      position: relative;
+
+      &:hover {
+        box-shadow: $shadow;
+      }
+
+      &.pill-completed {
+        background: rgba(16, 185, 129, 0.08);
+        border-color: rgba(16, 185, 129, 0.3);
+
+        .pill-num { background: #10b981; color: #fff; }
+        .pill-check { color: #10b981; font-weight: 700; }
+      }
+
+      &.pill-in_progress {
+        background: rgba(245, 158, 11, 0.08);
+        border-color: rgba(245, 158, 11, 0.3);
+
+        .pill-num { background: #f59e0b; color: #fff; }
+        .pill-pct { color: #f59e0b; font-size: $font-size-xs; font-weight: 600; }
+      }
+
+      &.pill-pending {
+        background: $color-bg-secondary;
+
+        .pill-num { background: $color-text-secondary; color: #fff; }
+      }
+
+      &.pill-current {
+        border-width: 2px;
+        box-shadow: 0 0 0 2px rgba(47, 111, 237, 0.15);
+      }
+
+      .pill-num {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: $font-size-xs;
+        font-weight: 700;
+      }
+
+      .pill-name {
+        font-size: $font-size-xs;
+        font-weight: 600;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+    }
+
+    @include respond-to(mobile) {
+      .stage-pill {
+        min-width: 70px;
+      }
+    }
+  }
+}
+
+// 快速开始引导
+.quick-start-card {
+  border-left: 3px solid $color-primary;
+
+  .quick-start-tip {
+    font-size: $font-size;
+    color: $color-text-secondary;
+    margin-bottom: $spacing-3;
+  }
+
+  .quick-start-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-3;
+
+    @include respond-to(mobile) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-start-item {
+      text-align: center;
+      cursor: pointer;
+      padding: $spacing-3 $spacing-2;
+      border-radius: $radius;
+      border: 1px solid $color-border;
+      transition: all 0.2s;
+
+      &:hover {
+        border-color: $color-primary;
+        box-shadow: $shadow;
+        transform: translateY(-2px);
+      }
+
+      .quick-start-icon {
+        font-size: 32px;
+        margin-bottom: $spacing-1;
+      }
+
+      .quick-start-label {
+        font-weight: 600;
+        font-size: $font-size;
+      }
+
+      .quick-start-desc {
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+        margin-top: 2px;
+      }
     }
   }
 }

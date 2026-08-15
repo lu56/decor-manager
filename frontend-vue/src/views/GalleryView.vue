@@ -108,7 +108,7 @@
         mode="empty"
         icon="📷"
         title="暂未上传装修照片"
-        description="记录施工过程，方便以后复盘"
+          description="上传施工过程照片，按阶段归档浏览，方便后期复盘"
         action-text="上传照片"
         @action="showUpload"
       />

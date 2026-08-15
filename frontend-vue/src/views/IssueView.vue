@@ -22,7 +22,7 @@
       mode="error"
       icon="⚠️"
       title="缺少项目参数"
-      description="请从首页或项目详情进入"
+          description="请从项目详情页进入问题管理"
       action-text="返回首页"
       @action="router.push('/home')"
     />
@@ -125,7 +125,7 @@
           mode="empty"
           icon="🔍"
           title="暂无问题记录"
-          description="装修过程中发现问题可在此记录和追踪"
+          description="发现问题可在此记录、指派和追踪，系统会自动匹配知识库给你解决方案"
           action-text="+ 新建问题"
           @action="showCreateForm"
         />

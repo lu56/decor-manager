@@ -49,15 +49,7 @@
           </el-table-column>
         </el-table>
       </el-card>
-      <EmptyState
-        v-else
-        mode="empty"
-        icon="📁"
-        title="暂无项目"
-        description="请先创建项目"
-        action-text="创建项目"
-        @action="router.push('/project/create')"
-      />
+<EmptyState v-else mode="empty" icon="📁" title="暂无项目" description="创建你的第一个装修项目，开始管理装修全流程" action-text="创建项目" @action="router.push('/project/create')" />
     </template>
 
     <!-- 正常渲染：档案统计 -->
@@ -136,7 +128,7 @@
             </div>
           </div>
         </div>
-        <EmptyState v-else mode="empty" icon="📊" title="暂无事件数据" />
+        <EmptyState v-else mode="empty" icon="📊" title="暂无事件数据" description="记录装修事件后，这里会展示事件趋势图" />
       </el-card>
 
       <!-- 分类分布 -->

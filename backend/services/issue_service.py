@@ -22,6 +22,15 @@ def _get_issue_related_knowledge(issue_title: str) -> list:
         return match_by_issue(issue_title)
     except Exception:
         return []
+
+# D13.1: 问题知识分析（按分类分组）
+def _get_issue_knowledge_analysis(issue_title: str) -> dict:
+    """获取问题知识分析（按 category 自然分组）"""
+    try:
+        from services.knowledge_service import get_issue_analysis
+        return get_issue_analysis(issue_title)
+    except Exception:
+        return {"categories": [], "total": 0}
 from models.common import ErrorCode
 
 _S = settings.DB_TEMPLATE_SCHEMA
@@ -177,6 +186,8 @@ async def get_issue_detail(issue_id: str) -> dict | None:
         ],
         # D8.10: 问题关联知识
         "related_knowledge": _get_issue_related_knowledge(i["title"]),
+        # D13.1: 问题知识分析（按分类分组）
+        "knowledge_analysis": _get_issue_knowledge_analysis(i["title"]),
     }
 
 
