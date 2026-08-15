@@ -9,7 +9,7 @@ from fastapi import APIRouter, Request
 from pydantic import BaseModel, Field
 from typing import Optional
 from models.common import success, error, ErrorCode
-from services.project_service import create_project, get_project_list, get_project_detail, get_dashboard_stats, ProjectError
+from services.project_service import create_project, get_project_list, get_project_detail, get_dashboard_stats, delete_project, ProjectError
 
 router = APIRouter(prefix="/api/projects", tags=["projects"])
 
@@ -95,8 +95,24 @@ async def update_project(project_id: str):
 
 @router.patch("/{project_id}/status")
 async def update_project_status(project_id: str):
-    """更新项目状态（D4/D5实现）"""
+    """更新项目状态（D4/D5阶段实现）"""
     return error(ErrorCode.INTERNAL_ERROR, "D4/D5阶段实现")
+
+
+@router.delete("/{project_id}")
+async def delete_project_route(project_id: str):
+    """删除项目（D16.2，级联删除全部关联数据和图片文件）"""
+    try:
+        result = await delete_project(project_id)
+        return success(data=result, msg="项目已删除")
+    except ProjectError as e:
+        return error(e.code, e.msg)
+    except Exception as e:
+        return error(
+            ErrorCode.DATABASE_ERROR,
+            f"项目删除失败: {str(e)}",
+            http_status=500,
+        )
 
 
 @router.get("/{project_id}/dashboard/stats")

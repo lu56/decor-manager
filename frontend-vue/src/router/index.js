@@ -22,6 +22,7 @@ const routes = [
       { path: 'about', name: 'About', component: () => import('@/views/AboutView.vue'), meta: { title: '关于', icon: 'InfoFilled' } },
       { path: 'knowledge', name: 'Knowledge', component: () => import('@/views/KnowledgeView.vue'), meta: { title: '知识搜索', icon: 'Search' } },
       { path: 'knowledge/:id', name: 'KnowledgeDetail', component: () => import('@/views/KnowledgeDetailView.vue'), meta: { title: '知识详情' } },
+      { path: 'global-search', name: 'GlobalSearch', component: () => import('@/views/GlobalSearchView.vue'), meta: { title: '全局搜索' } },
     ],
   },
 ]

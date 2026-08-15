@@ -15,6 +15,7 @@
         <el-button size="small" @click="$emit('navigate', { path: '/material', query: { id: projectId } })">材料档案</el-button>
         <el-button size="small" @click="$emit('navigate', { path: '/expense', query: { id: projectId } })">费用管理</el-button>
         <el-button size="small" @click="$emit('navigate', { path: '/issue', query: { id: projectId } })">问题跟踪</el-button>
+        <el-button size="small" type="danger" plain @click="$emit('delete')">删除项目</el-button>
       </div>
     </div>
 
@@ -50,7 +51,7 @@ const props = defineProps({
   projectId: { type: [String, Number], required: true },
 })
 
-defineEmits(['navigate'])
+defineEmits(['navigate', 'delete'])
 
 const houseExpanded = ref(false)
 const houseInfo = computed(() => props.project.house_info || {})

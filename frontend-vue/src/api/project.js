@@ -10,4 +10,5 @@ export const projectApi = {
   getProgress: (id) => request.get(`/api/projects/${id}/progress`),
   getStages: (projectId) => request.get(`/api/projects/${projectId}/stages`),
   getDashboardStats: (projectId) => request.get(`/api/projects/${projectId}/dashboard/stats`),
+  delete: (id) => request.delete(`/api/projects/${id}`),
 }

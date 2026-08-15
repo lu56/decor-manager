@@ -67,7 +67,19 @@
         <template #title>知识搜索</template>
       </el-menu-item>
 
-      <!-- 7. 装修档案（组合入口） -->
+      <!-- 6.5 全局搜索 -->
+      <el-menu-item index="/global-search">
+        <el-icon><ZoomIn /></el-icon>
+        <template #title>全局搜索</template>
+      </el-menu-item>
+
+      <!-- 7. 全局搜索 -->
+      <el-menu-item index="/global-search">
+        <el-icon><Search /></el-icon>
+        <template #title>全局搜索</template>
+      </el-menu-item>
+
+      <!-- 8. 装修档案（组合入口） -->
       <el-sub-menu index="archive-group">
         <template #title>
           <el-icon><Folder /></el-icon>
@@ -131,13 +143,16 @@ const activeMenu = computed(() => {
   // 知识搜索/详情路由 → 高亮知识搜索
   if (path.startsWith('/knowledge')) return '/knowledge'
 
+  // 全局搜索路由
+  if (path.startsWith('/global-search')) return '/global-search'
+
   // 其他路由直接返回
   return path
 })
 
 // 点击菜单项时手动导航，注入项目 ID
 function handleSelect(index) {
-  if (index === '/home' || index === '/about' || index === '/knowledge') {
+  if (index === '/home' || index === '/about' || index === '/knowledge' || index === '/global-search') {
     router.push(index)
     return
   }

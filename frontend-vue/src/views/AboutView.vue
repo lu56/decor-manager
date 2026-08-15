@@ -14,7 +14,7 @@
         <p class="hero-slogan">让装修过程清晰可控、有据可查</p>
         <div class="version-row">
           <el-tag type="primary" size="large" effect="dark">V{{ appVersion }}</el-tag>
-          <span class="version-date">Git: {{ gitHash }} · 发布日期：2026-08-14</span>
+          <span class="version-date">Git: {{ gitHash }} · 发布日期：2026-08-16</span>
         </div>
       </div>
     </el-card>

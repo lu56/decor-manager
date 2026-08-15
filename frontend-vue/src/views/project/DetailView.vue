@@ -28,7 +28,7 @@
 
     <!-- 正常渲染 -->
     <template v-else>
-      <ProjectHeader :project="project" :project-id="projectId" @navigate="handleNavigate" />
+      <ProjectHeader :project="project" :project-id="projectId" @navigate="handleNavigate" @delete="handleDelete" />
 
       <DashboardStats :stats="dashboard" :project="project" @navigate="handleNavigatePath" />
 
@@ -65,6 +65,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { projectApi } from '@/api/project'
 import { useProjectStore } from '@/stores/project'
 import EmptyState from '@/components/EmptyState.vue'
@@ -161,6 +162,26 @@ function handleNavigatePath(path) {
 
 function goArchiveReport() {
   router.push({ path: '/archive/report', query: { id: projectId.value } })
+}
+
+async function handleDelete() {
+  try {
+    await ElMessageBox.confirm(
+      `确定要删除项目「${project.value?.name || ''}」吗？\n该操作将永久删除所有关联的阶段、任务、事件、图片、材料、费用和问题记录，且不可恢复！`,
+      '删除确认',
+      { type: 'warning', confirmButtonText: '确认删除', cancelButtonText: '取消', confirmButtonClass: 'el-button--danger' },
+    )
+  } catch {
+    return
+  }
+  try {
+    await projectApi.delete(projectId.value)
+    ElMessage.success('项目已删除')
+    projectStore.clearCurrentProject()
+    router.replace('/home')
+  } catch (err) {
+    ElMessage.error(err?.message || '删除失败，请重试')
+  }
 }
 </script>
 

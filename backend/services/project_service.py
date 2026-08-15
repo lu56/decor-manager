@@ -2205,3 +2205,59 @@ async def get_smart_suggestions(project_id: str) -> dict | None:
         "current_stage": current_stage,
         "suggestions": suggestions,
     }
+
+
+# ------------------------------------------------------------------ #
+#  D16.2 项目删除（补齐生命周期）
+# ------------------------------------------------------------------ #
+
+async def delete_project(project_id: str) -> dict:
+    """
+    D16.2: 删除项目（先删图片物理文件，再 DB 级联删除）。
+
+    流程：
+    1. 查询项目下所有图片的 file_path
+    2. 逐个删除物理文件
+    3. DELETE FROM projects（ON DELETE CASCADE 级联清理全部子表）
+    """
+    import os as _os
+
+    pool = get_pool()
+    pid = uuid.UUID(project_id)
+
+    async with pool.acquire() as conn:
+        # 确认项目存在
+        exists = await conn.fetchval(f"SELECT COUNT(*) FROM {_P}.projects WHERE id = $1", pid)
+        if exists == 0:
+            raise ProjectError(ErrorCode.RECORD_NOT_FOUND, f"项目不存在: {project_id}")
+
+        # 查询所有图片路径
+        image_rows = await conn.fetch(f"""
+            SELECT file_path FROM {_P}.image_assets WHERE project_id = $1
+        """, pid)
+
+        # 删除物理文件
+        _data_root = _os.environ.get("DECOR_DATA_ROOT", _os.path.join(
+            _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),
+            "decor-data"
+        ))
+        deleted_files = 0
+        for row in image_rows:
+            rel_path = row["file_path"]
+            if rel_path:
+                abs_path = _os.path.join(_data_root, rel_path)
+                if _os.path.exists(abs_path):
+                    try:
+                        _os.remove(abs_path)
+                        deleted_files += 1
+                    except Exception:
+                        pass  # 文件删除失败不阻断流程
+
+        # 删除项目（CASCADE 级联清理 stage_instances / task_instances / events / image_assets / ...）
+        await conn.execute(f"DELETE FROM {_P}.projects WHERE id = $1", pid)
+
+    return {
+        "id": project_id,
+        "deleted": True,
+        "images_cleaned": deleted_files,
+    }
