@@ -14,12 +14,47 @@ import asyncpg
 from config import settings
 from database import get_pool
 
-# D8.10: 任务关联知识
-def _get_task_related_knowledge(task_name: str, knowledge_ids: list) -> list:
-    """获取任务关联知识（同步调用 knowledge_service）"""
+# D13.7: 任务关联知识（多维推荐，含推荐原因）
+async def _get_task_related_knowledge_enhanced(task_name: str, knowledge_ids: list,
+                                                stage_instance_id: str = None,
+                                                task_instance_id: str = None) -> list:
+    """
+    获取任务关联知识（D13.7 增强版：多维匹配 + 推荐原因）。
+    需要异步查询数据库获取阶段名和材料名，调用 recommend_knowledge_for_task。
+    """
     try:
-        from services.knowledge_service import match_by_task
-        return match_by_task(task_name, knowledge_ids)
+        from services.knowledge_service import recommend_knowledge_for_task
+
+        stage_name = ""
+        material_names = []
+
+        if stage_instance_id or task_instance_id:
+            pool = get_pool()
+            async with pool.acquire() as conn:
+                # 查阶段名
+                if stage_instance_id:
+                    row = await conn.fetchrow(f"""
+                        SELECT name FROM {_P}.stage_instances WHERE id = $1
+                    """, uuid.UUID(stage_instance_id))
+                    if row:
+                        stage_name = row["name"]
+
+                # 查当前任务关联的材料名称
+                if task_instance_id:
+                    mat_rows = await conn.fetch(f"""
+                        SELECT DISTINCT mr.name
+                        FROM {_P}.material_records mr
+                        JOIN {_P}.events e ON mr.event_id = e.id
+                        WHERE e.task_id = $1
+                    """, uuid.UUID(task_instance_id))
+                    material_names = [r["name"] for r in mat_rows if r["name"]]
+
+        return recommend_knowledge_for_task(
+            task_name=task_name,
+            stage_name=stage_name,
+            material_names=material_names if material_names else None,
+            knowledge_ids=knowledge_ids,
+        )
     except Exception:
         return []
 
@@ -207,8 +242,10 @@ async def get_task_detail(task_instance_id: str) -> dict | None:
         "issue_count": issue_count,
         "prerequisite_details": prereq_list,
         "checklist_templates": checklist_list,
-        # D8.10: 关联知识推荐
-        "related_knowledge": _get_task_related_knowledge(t["name"], kn_ids),
+        # D13.7: 关联知识推荐（多维匹配 + 推荐原因）
+        "related_knowledge": await _get_task_related_knowledge_enhanced(
+            t["name"], kn_ids, str(t["stage_instance_id"]), task_instance_id
+        ),
         # D8.11: 执行闭环统计
         "image_count": image_count,
         "event_count": event_count,

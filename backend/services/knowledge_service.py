@@ -671,10 +671,11 @@ def get_issue_analysis(issue_title: str) -> dict:
 def get_stage_alerts(stage_name: str) -> dict:
     """
     D13.1: 获取当前阶段的高风险知识提醒。
+    D13.7.2 增强：每条 alert 增加 reason 字段，说明推荐原因。
 
     复用 match_by_stage()，筛选 risk="高" 的节点。
     高风险不足3条时补充中风险。
-    返回：{stage_name, alerts: [{id, title, risk, category, question_tags}], total}
+    返回：{stage_name, alerts: [{id, title, risk, category, question_tags, reason}], total}
     """
     matched = match_by_stage(stage_name)
     if not matched:
@@ -686,6 +687,16 @@ def get_stage_alerts(stage_name: str) -> dict:
     alerts = high[:]
     if len(alerts) < 3:
         alerts.extend(medium[:3 - len(alerts)])
+
+    # D13.7.2: 为每条 alert 添加推荐原因
+    for a in alerts:
+        reasons = []
+        if "高" in a.get("risk", ""):
+            reasons.append("高风险事项")
+        elif "中" in a.get("risk", ""):
+            reasons.append("中风险事项")
+        reasons.append(f"当前阶段「{stage_name}」重点知识")
+        a["reason"] = "、".join(reasons)
 
     return {
         "stage_name": stage_name,
@@ -755,3 +766,98 @@ def search_knowledge(query: str, stage: str = "", risk: str = "",
         items.append(item)
 
     return {"total": total, "page": page, "page_size": page_size, "items": items}
+
+
+# ============ D13.7 知识智能推荐增强 ============ #
+
+def recommend_knowledge_for_task(
+    task_name: str,
+    stage_name: str = "",
+    material_names: Optional[list[str]] = None,
+    knowledge_ids: Optional[list[str]] = None,
+) -> list[dict]:
+    """
+    D13.7.1: 任务上下文知识推荐（多维匹配 + 推荐原因）。
+
+    合并 match_by_task + match_by_stage + match_by_material 三维度匹配结果，
+    加权排序，每条结果附带 reason 字段说明推荐理由。
+
+    权重设计：
+    - 模板预设关联: +12（最高优先级）
+    - 任务名称匹配: +10
+    - 当前阶段关联: +5
+    - 涉及材料相关: +3 per material
+    - 风险等级加权: 高+6 / 中+4 / 低+2
+
+    返回最多 MAX_RECOMMENDATIONS 条，每条含基础字段 + reason 字段。
+    """
+    _ensure_loaded()
+    if not _rag_nodes:
+        return []
+
+    # 1. 收集各维度匹配结果
+    task_results = match_by_task(task_name, knowledge_ids) if task_name else []
+    stage_results = match_by_stage(stage_name) if stage_name else []
+
+    material_results_map: dict[str, list[str]] = {}  # node_id → [material_names]
+    if material_names:
+        for mname in material_names:
+            for n in match_by_material(mname):
+                nid = n["id"]
+                if nid not in material_results_map:
+                    material_results_map[nid] = []
+                if mname not in material_results_map[nid]:
+                    material_results_map[nid].append(mname)
+
+    # 2. 合并加权
+    node_scores: dict[str, dict] = {}  # id → {node, score, reasons: list}
+
+    preset_id_set = set(knowledge_ids or [])
+
+    for n in task_results:
+        nid = n["id"]
+        if nid not in node_scores:
+            node_scores[nid] = {"node": dict(n), "score": 0, "reasons": []}
+        if nid in preset_id_set:
+            node_scores[nid]["score"] += 12
+            node_scores[nid]["reasons"].append("模板预设关联")
+        else:
+            node_scores[nid]["score"] += 10
+            node_scores[nid]["reasons"].append("任务名称匹配")
+
+    for n in stage_results:
+        nid = n["id"]
+        if nid not in node_scores:
+            node_scores[nid] = {"node": dict(n), "score": 0, "reasons": []}
+        node_scores[nid]["score"] += 5
+        node_scores[nid]["reasons"].append(f"当前阶段（{stage_name}）关联")
+
+    for nid, mnames in material_results_map.items():
+        # 需要从 stage_results 或 task_results 中找到节点信息
+        # 如果节点不在 node_scores 中，尝试从 _rag_nodes 查找
+        if nid not in node_scores:
+            for n in _rag_nodes:
+                if n.get("id", "") == nid:
+                    node_scores[nid] = {"node": _format_node(n), "score": 0, "reasons": []}
+                    break
+        if nid in node_scores:
+            node_scores[nid]["score"] += 3
+            mlabel = "、".join(mnames)
+            node_scores[nid]["reasons"].append(f"涉及材料「{mlabel}」相关")
+
+    # 3. 风险等级加权
+    for info in node_scores.values():
+        risk_rank = _rank_by_risk(info["node"])
+        info["score"] += risk_rank * 2
+
+    # 4. 排序
+    sorted_items = sorted(node_scores.values(), key=lambda x: -x["score"])
+
+    # 5. 构建结果（含 reason 字段）
+    result = []
+    for info in sorted_items[:MAX_RECOMMENDATIONS]:
+        node = info["node"]
+        node["reason"] = "、".join(info["reasons"])
+        result.append(node)
+
+    return result

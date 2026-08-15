@@ -20,6 +20,7 @@
             <el-tag type="danger" effect="dark" size="small">高风险</el-tag>
             <span class="kn-title" @click="goToDetail(kn.id)">{{ kn.title }}</span>
           </div>
+          <div v-if="kn.reason" class="kn-reason">{{ kn.reason }}</div>
           <div v-if="kn.question_tags && kn.question_tags.length" class="kn-tags">
             <el-tag v-for="t in kn.question_tags" :key="t" size="small" effect="plain" round>{{ t }}</el-tag>
           </div>
@@ -36,6 +37,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { filterUnviewed, markViewed } from '@/utils/knowledgeFeedback'
 
 const router = useRouter()
 const visible = ref(false)
@@ -43,16 +45,19 @@ const taskName = ref('')
 const highRiskNodes = ref([])
 
 function show(name, relatedKnowledge) {
-  taskName.value = name
-  highRiskNodes.value = (relatedKnowledge || []).filter(
+  // D13.7.3: 过滤掉已查看/已忽略的高风险知识
+  const filtered = filterUnviewed(relatedKnowledge || [])
+  highRiskNodes.value = filtered.filter(
     kn => kn.risk && kn.risk.includes('高')
   )
+  taskName.value = name
   if (highRiskNodes.value.length > 0) {
     visible.value = true
   }
 }
 
 function goToDetail(knId) {
+  markViewed(knId)
   router.push(`/knowledge/${knId}`)
 }
 
@@ -85,6 +90,13 @@ defineExpose({ show })
   border-radius: $radius-sm;
   background: $color-danger-light;
   border-left: 3px solid $color-danger;
+}
+
+.kn-reason {
+  margin-top: $spacing-1;
+  margin-left: 44px;
+  font-size: $font-size-xs;
+  color: $color-primary;
 }
 
 .kn-header {
