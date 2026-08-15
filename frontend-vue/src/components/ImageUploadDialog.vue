@@ -34,6 +34,39 @@
         <el-input v-model="form.sub_category" placeholder="如：开槽、布线、水管" />
       </el-form-item>
 
+      <el-form-item label="关联阶段">
+        <el-select
+          v-model="form.stage_id"
+          clearable
+          placeholder="选择装修阶段"
+          style="width: 100%"
+          @change="onStageChange"
+        >
+          <el-option
+            v-for="s in projectStages"
+            :key="s.id"
+            :label="s.name"
+            :value="s.id"
+          />
+        </el-select>
+      </el-form-item>
+
+      <el-form-item v-if="form.stage_id" label="关联任务">
+        <el-select
+          v-model="form.task_id"
+          clearable
+          placeholder="选择任务（可选）"
+          style="width: 100%"
+        >
+          <el-option
+            v-for="t in stageTasks"
+            :key="t.id"
+            :label="t.name"
+            :value="t.id"
+          />
+        </el-select>
+      </el-form-item>
+
       <el-form-item label="关联事件">
         <div class="event-row">
           <el-select
@@ -88,6 +121,8 @@ import axios from 'axios'
 import { useAuthStore } from '@/stores/auth'
 import { eventApi } from '@/api/event'
 import { imageApi } from '@/api/image'
+import { projectApi } from '@/api/project'
+import { taskApi } from '@/api/task'
 import { GALLERY_CATEGORIES, EVENT_TYPES } from '@/utils/constants'
 import { formatDate } from '@/utils/format'
 
@@ -109,10 +144,15 @@ const newEventType = ref('施工记录')
 
 const auth = useAuthStore()
 
+const projectStages = ref([])
+const stageTasks = ref([])
+
 const form = ref({
   file: null,
   category: '准备',
   sub_category: '',
+  stage_id: '',
+  task_id: '',
   event_id: '',
   description: '',
 })
@@ -132,14 +172,18 @@ watch(() => props.modelValue, async (val) => {
   visible.value = val
   if (val) {
     await loadEvents()
+    await loadStages()
     // Reset form
     form.value = {
       file: null,
       category: '准备',
       sub_category: '',
+      stage_id: '',
+      task_id: '',
       event_id: '',
       description: '',
     }
+    stageTasks.value = []
     showNewEventForm.value = false
     newEventTitle.value = ''
     newEventType.value = '施工记录'
@@ -155,6 +199,27 @@ async function loadEvents() {
     projectEvents.value = data?.list || []
   } catch {
     projectEvents.value = []
+  }
+}
+
+async function loadStages() {
+  try {
+    const data = await projectApi.getStages(props.projectId)
+    projectStages.value = data?.list || []
+  } catch {
+    projectStages.value = []
+  }
+}
+
+async function onStageChange() {
+  form.value.task_id = ''
+  stageTasks.value = []
+  if (!form.value.stage_id) return
+  try {
+    const data = await taskApi.getTasks(form.value.stage_id)
+    stageTasks.value = data?.list || []
+  } catch {
+    stageTasks.value = []
   }
 }
 
@@ -224,6 +289,8 @@ async function doUpload() {
   formData.append('category', form.value.category)
   if (form.value.sub_category) formData.append('sub_category', form.value.sub_category)
   if (form.value.description) formData.append('description', form.value.description)
+  if (form.value.stage_id) formData.append('stage_id', form.value.stage_id)
+  if (form.value.task_id) formData.append('task_id', form.value.task_id)
   if (form.value.event_id) formData.append('event_id', form.value.event_id)
 
   try {

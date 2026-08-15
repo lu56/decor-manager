@@ -37,7 +37,74 @@
           </div>
         </template>
 
+        <!-- 用户问题 -->
+        <div v-if="detail.user_question" class="info-block highlight-block">
+          <div class="block-label">用户问题</div>
+          <div class="block-text">{{ detail.user_question }}</div>
+        </div>
+
+        <!-- 知识说明 -->
+        <div v-if="detail.content" class="info-block">
+          <div class="block-label">知识说明</div>
+          <div class="block-text">{{ detail.content }}</div>
+        </div>
+
+        <!-- 推荐做法 -->
+        <div v-if="detail.recommended_practice" class="info-block practice-block">
+          <div class="block-label">推荐做法</div>
+          <div class="block-text">{{ detail.recommended_practice }}</div>
+        </div>
+
+        <!-- 错误做法 -->
+        <div v-if="detail.wrong_practice" class="info-block warning-block">
+          <div class="block-label">错误做法</div>
+          <div class="block-text">{{ detail.wrong_practice }}</div>
+        </div>
+
+        <!-- 常见坑 -->
+        <div v-if="detail.common_pitfalls" class="info-block warning-block">
+          <div class="block-label">常见坑</div>
+          <div class="block-text">{{ detail.common_pitfalls }}</div>
+        </div>
+
+        <!-- 风险说明 -->
+        <div v-if="detail.risk_explanation" class="info-block">
+          <div class="block-label">风险说明</div>
+          <div class="block-text">{{ detail.risk_explanation }}</div>
+        </div>
+
+        <!-- 验收方法 -->
+        <div v-if="detail.inspection_method" class="info-block practice-block">
+          <div class="block-label">验收方法</div>
+          <div class="block-text">{{ detail.inspection_method }}</div>
+        </div>
+
+        <!-- 行业标准 -->
+        <div v-if="detail.industry_standard" class="info-block">
+          <div class="block-label">行业标准</div>
+          <div class="block-text">{{ detail.industry_standard }}</div>
+        </div>
+
+        <!-- 预算影响 -->
+        <div v-if="detail.budget_impact" class="info-block">
+          <div class="block-label">预算影响</div>
+          <div class="block-text">{{ detail.budget_impact }}</div>
+        </div>
+
+        <!-- 真实案例 -->
+        <div v-if="detail.real_case" class="info-block">
+          <div class="block-label">真实案例</div>
+          <div class="block-text">{{ detail.real_case }}</div>
+        </div>
+
+        <!-- 适用时间 -->
+        <div v-if="detail.applicable_time" class="info-block">
+          <div class="block-label">适用时间</div>
+          <div class="block-text">{{ detail.applicable_time }}</div>
+        </div>
+
         <!-- 基础信息 -->
+        <el-divider content-position="left">分类信息</el-divider>
         <div class="info-grid">
           <div class="info-item">
             <div class="info-label">阶段分类</div>
@@ -52,8 +119,13 @@
             <div class="info-value">{{ detail.source_level || '-' }}</div>
           </div>
         </div>
+        <div v-if="detail.source" class="info-item source-item">
+          <div class="info-label">来源</div>
+          <div class="info-value source-value">{{ detail.source }}</div>
+        </div>
 
-        <!-- 关键词 -->
+        <!-- 标签区 -->
+        <el-divider content-position="left">标签</el-divider>
         <div v-if="detail.keywords && detail.keywords.length" class="tag-section">
           <span class="tag-label">关键词</span>
           <div class="tag-list">
@@ -61,7 +133,6 @@
           </div>
         </div>
 
-        <!-- 常见问题标签 -->
         <div v-if="detail.question_tags && detail.question_tags.length" class="tag-section">
           <span class="tag-label">常见问题</span>
           <div class="tag-list">
@@ -69,7 +140,6 @@
           </div>
         </div>
 
-        <!-- 材料标签 -->
         <div v-if="detail.material_tags && detail.material_tags.length" class="tag-section">
           <span class="tag-label">材料标签</span>
           <div class="tag-list">
@@ -77,7 +147,6 @@
           </div>
         </div>
 
-        <!-- 施工标签 -->
         <div v-if="detail.construction_tags && detail.construction_tags.length" class="tag-section">
           <span class="tag-label">施工标签</span>
           <div class="tag-list">
@@ -177,6 +246,52 @@ onMounted(() => {
   }
 }
 
+// 正文内容区块
+.info-block {
+  margin-bottom: $spacing-4;
+
+  .block-label {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-text-secondary;
+    margin-bottom: $spacing-1;
+    padding-left: $spacing-2;
+    border-left: 3px solid $color-border;
+  }
+
+  .block-text {
+    font-size: $font-size;
+    line-height: 1.8;
+    color: $color-text;
+    padding-left: $spacing-2 + 3px;
+  }
+
+  &.highlight-block {
+    .block-label {
+      color: $color-primary;
+      border-left-color: $color-primary;
+    }
+    .block-text {
+      color: $color-text;
+      font-weight: 500;
+    }
+  }
+
+  &.practice-block {
+    .block-label {
+      color: $color-success;
+      border-left-color: $color-success;
+    }
+  }
+
+  &.warning-block {
+    .block-label {
+      color: $color-danger;
+      border-left-color: $color-danger;
+    }
+  }
+}
+
 .info-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -197,6 +312,16 @@ onMounted(() => {
   .info-value {
     font-size: $font-size;
     font-weight: 500;
+  }
+
+  &.source-item {
+    margin-bottom: $spacing-4;
+
+    .source-value {
+      font-size: $font-size-xs;
+      font-weight: 400;
+      color: $color-text-secondary;
+    }
   }
 }
 

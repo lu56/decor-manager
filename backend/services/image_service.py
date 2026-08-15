@@ -159,24 +159,25 @@ async def get_images(project_id: str,
     """查询项目图片列表（分页）"""
     pool = get_pool()
     async with pool.acquire() as conn:
-        conditions = [f"project_id = $1"]
+        # D14.2: 使用 ia 表别名避免 JOIN 后字段歧义
+        conditions = [f"ia.project_id = $1"]
         params = [uuid.UUID(project_id)]
         idx = 2
 
         if category:
-            conditions.append(f"category = ${idx}")
+            conditions.append(f"ia.category = ${idx}")
             params.append(category)
             idx += 1
         if stage_id:
-            conditions.append(f"stage_id = ${idx}")
+            conditions.append(f"ia.stage_id = ${idx}")
             params.append(uuid.UUID(stage_id))
             idx += 1
         if task_id:
-            conditions.append(f"task_id = ${idx}")
+            conditions.append(f"ia.task_id = ${idx}")
             params.append(uuid.UUID(task_id))
             idx += 1
         if event_id:
-            conditions.append(f"event_id = ${idx}")
+            conditions.append(f"ia.event_id = ${idx}")
             params.append(uuid.UUID(event_id))
             idx += 1
 
@@ -184,21 +185,33 @@ async def get_images(project_id: str,
 
         # 总数
         total = await conn.fetchval(
-            f"SELECT COUNT(*) FROM {_P}.image_assets WHERE {where}", *params)
+            f"SELECT COUNT(*) FROM {_P}.image_assets ia WHERE {where}", *params)
 
-        # 分页
+        # 分页 — D14.2: JOIN task/stage/event 获取关联名称
         offset = (page - 1) * page_size
         rows = await conn.fetch(f"""
-            SELECT id, project_id, stage_id, task_id, event_id, category, sub_category,
-                   file_name, file_path, file_size, mime_type,
-                   taken_time, description, tags, created_at
-            FROM {_P}.image_assets
+            SELECT ia.id, ia.project_id, ia.stage_id, ia.task_id, ia.event_id,
+                   ia.category, ia.sub_category,
+                   ia.file_name, ia.file_path, ia.file_size, ia.mime_type,
+                   ia.taken_time, ia.description, ia.tags, ia.created_at,
+                   ti.name AS task_name,
+                   si.name AS stage_name,
+                   e.title AS event_title
+            FROM {_P}.image_assets ia
+            LEFT JOIN {_P}.task_instances ti ON ia.task_id = ti.id
+            LEFT JOIN {_P}.stage_instances si ON ia.stage_id = si.id
+            LEFT JOIN {_P}.events e ON ia.event_id = e.id
             WHERE {where}
-            ORDER BY created_at DESC
+            ORDER BY ia.created_at DESC
             LIMIT ${idx} OFFSET ${idx + 1}
         """, *params, page_size, offset)
 
     items = [_row_to_dict(r) for r in rows]
+    # D14.2: 附加关联名称到列表项
+    for item, row in zip(items, rows):
+        item["task_name"] = row["task_name"] if row.get("task_name") else None
+        item["stage_name"] = row["stage_name"] if row.get("stage_name") else None
+        item["event_title"] = row["event_title"] if row.get("event_title") else None
     return {"list": items, "total": total, "page": page, "page_size": page_size}
 
 

@@ -22,6 +22,7 @@ from typing import Optional
 
 _DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")
 _RAG_INDEX_PATH = os.path.join(_DATA_DIR, "rag_index.json")
+_KNOWLEDGE_NODES_PATH = os.path.join(_DATA_DIR, "knowledge_nodes.json")
 
 MAX_RECOMMENDATIONS = 5
 
@@ -63,27 +64,39 @@ _COMMON_KEYWORDS = {
 
 # ============ 全局索引 ============
 
-_rag_nodes: list[dict] = []       # 全量节点列表
+_rag_nodes: list[dict] = []       # 全量节点列表（检索索引，轻量字段）
+_kn_nodes: dict[str, dict] = {}   # 完整知识节点映射（knowledge_nodes.json，含正文）
 _rag_loaded: bool = False
 
 
 def _ensure_loaded():
     """确保索引已加载到内存"""
-    global _rag_nodes, _rag_loaded
+    global _rag_nodes, _kn_nodes, _rag_loaded
     if _rag_loaded:
         return
 
-    if not os.path.exists(_RAG_INDEX_PATH):
-        # 索引文件不存在时静默返回空
-        _rag_loaded = True
-        return
+    # 1. 加载检索索引（轻量字段，用于匹配/搜索）
+    if os.path.exists(_RAG_INDEX_PATH):
+        try:
+            with open(_RAG_INDEX_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            _rag_nodes = data.get("index", [])
+        except Exception:
+            _rag_nodes = []
 
-    try:
-        with open(_RAG_INDEX_PATH, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        _rag_nodes = data.get("index", [])
-    except Exception:
-        _rag_nodes = []
+    # 2. 加载完整知识节点（含正文内容，用于详情页展示）
+    if os.path.exists(_KNOWLEDGE_NODES_PATH):
+        try:
+            with open(_KNOWLEDGE_NODES_PATH, "r", encoding="utf-8") as f:
+                kn_list = json.load(f)
+            if isinstance(kn_list, list):
+                for n in kn_list:
+                    nid = n.get("编号", "")
+                    if nid:
+                        _kn_nodes[nid] = n
+        except Exception:
+            _kn_nodes = {}
+
     _rag_loaded = True
 
 
@@ -706,19 +719,38 @@ def get_stage_alerts(stage_name: str) -> dict:
 
 
 def _format_node_full(node: dict) -> dict:
-    """格式化输出完整节点（含 keywords/material_tags/construction_tags，用于知识详情页）"""
-    return {
+    """格式化输出完整节点（含 keywords/material_tags/construction_tags + 正文内容）"""
+    base = {
         **_format_node(node),
         "keywords": node.get("keywords", []),
         "material_tags": node.get("material_tags", []),
         "construction_tags": node.get("construction_tags", []),
     }
 
+    # D14.1: 合并 knowledge_nodes.json 的完整正文字段
+    kn_id = node.get("id", "")
+    full_node = _kn_nodes.get(kn_id)
+    if full_node:
+        base["content"] = full_node.get("知识说明", "")
+        base["recommended_practice"] = full_node.get("推荐做法", "")
+        base["wrong_practice"] = full_node.get("错误做法", "")
+        base["common_pitfalls"] = full_node.get("常见坑", "")
+        base["industry_standard"] = full_node.get("行业标准", "")
+        base["risk_explanation"] = full_node.get("风险说明", "")
+        base["inspection_method"] = full_node.get("验收方法", "")
+        base["real_case"] = full_node.get("真实案例", "")
+        base["budget_impact"] = full_node.get("预算影响", "")
+        base["user_question"] = full_node.get("用户问题", "")
+        base["applicable_time"] = full_node.get("适用时间", "")
+        base["source"] = full_node.get("来源", "")
+
+    return base
+
 
 def get_knowledge_detail_full(kn_id: str) -> Optional[dict]:
     """
-    D13.4: 获取知识节点完整信息（含全部字段）。
-    与原 get_knowledge_detail 的区别：返回 keywords/material_tags/construction_tags。
+    D13.4 + D14.1: 获取知识节点完整信息。
+    返回基础字段 + keywords/material_tags/construction_tags + 正文内容字段。
     """
     _ensure_loaded()
     for node in _rag_nodes:

@@ -99,6 +99,11 @@
             <span class="gallery-time">{{ img.taken_time ? formatDate(img.taken_time) : formatDate(img.created_at) }}</span>
           </div>
           <p class="gallery-desc">{{ img.description || img.file_name }}</p>
+          <!-- D14.2: 关联任务/事件标签 -->
+          <div v-if="img.task_name || img.event_title" class="gallery-links">
+            <span v-if="img.task_name" class="link-tag link-task">🔨 {{ img.task_name }}</span>
+            <span v-if="img.event_title" class="link-tag link-event">📋 {{ img.event_title }}</span>
+          </div>
         </div>
       </div>
 
@@ -399,5 +404,32 @@ onMounted(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.gallery-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 $spacing-2 $spacing-2;
+
+  .link-tag {
+    font-size: $font-size-xs;
+    padding: 2px 6px;
+    border-radius: $radius-sm;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .link-task {
+    color: $color-primary;
+    background: rgba(64, 158, 255, 0.08);
+  }
+
+  .link-event {
+    color: $color-text-secondary;
+    background: $color-bg;
+  }
 }
 </style>
