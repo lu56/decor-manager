@@ -18,7 +18,7 @@ from config import settings
 from database import init_pool, close_pool
 from middleware.auth import APIKeyMiddleware
 from routers import init, templates, projects, stages, tasks, checklists, issues, images, events, materials, expenses, knowledge
-from services.project_service import get_dashboard_summary
+from services.project_service import get_dashboard_summary, get_smart_suggestions
 
 
 @asynccontextmanager
@@ -98,6 +98,20 @@ async def get_dashboard_summary_route():
         return success(data=result)
     except Exception as e:
         return error(ErrorCode.DATABASE_ERROR, f"汇总统计失败: {str(e)}", http_status=500)
+
+
+# D15 装修驾驶舱智能建议
+@app.get("/api/dashboard/smart-suggestions", tags=["dashboard"])
+async def get_smart_suggestions_route(project_id: str):
+    """装修驾驶舱智能建议（D15，纯规则引擎）"""
+    from models.common import success, error, ErrorCode
+    try:
+        result = await get_smart_suggestions(project_id)
+        if result is None:
+            return error(ErrorCode.RECORD_NOT_FOUND, f"项目不存在: {project_id}")
+        return success(data=result)
+    except Exception as e:
+        return error(ErrorCode.DATABASE_ERROR, f"智能建议查询失败: {str(e)}", http_status=500)
 
 # 静态文件（前端）
 app.mount("/", StaticFiles(directory="static", html=True), name="static")

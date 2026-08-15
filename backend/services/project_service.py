@@ -1990,3 +1990,218 @@ def _build_archive_report(
         "image_stage_count": len(image_archive) if image_archive else 0,
         "expense_category_count": len(expense_summary) if expense_summary else 0,
     }
+
+
+# ------------------------------------------------------------------ #
+#  D15 装修驾驶舱 — 智能建议（纯规则引擎，禁止调用 AI 接口）
+# ------------------------------------------------------------------ #
+
+async def get_smart_suggestions(project_id: str) -> dict | None:
+    """
+    D15: 装修驾驶舱智能建议。
+
+    基于当前项目状态，生成3类规则建议：
+    - rule_1: 当前阶段进行中任务 → 推荐相关知识
+    - rule_2: 待验收任务 → 推荐验收标准知识
+    - rule_3: 有未解决 Issue → 推荐问题处理知识
+
+    纯规则生成，不依赖大模型。
+    返回：{ project_id, current_stage, suggestions: [...] }
+    """
+    pool = get_pool()
+    pid = uuid.UUID(project_id)
+
+    async with pool.acquire() as conn:
+        # 确认项目存在
+        exists = await conn.fetchval(f"SELECT COUNT(*) FROM {_P}.projects WHERE id = $1", pid)
+        if exists == 0:
+            return None
+
+        # 获取当前阶段信息
+        stages = await conn.fetch(f"""
+            SELECT si.id, si.name, si.status, si.sort_order,
+                   (SELECT COUNT(*) FROM {_P}.task_instances ti WHERE ti.stage_instance_id = si.id AND ti.is_skip = false) AS task_total,
+                   (SELECT COUNT(*) FROM {_P}.task_instances ti WHERE ti.stage_instance_id = si.id AND ti.status = 'in_progress' AND ti.is_skip = false) AS task_in_progress,
+                   (SELECT COUNT(*) FROM {_P}.task_instances ti WHERE ti.stage_instance_id = si.id AND ti.status = 'pending_inspection' AND ti.is_skip = false) AS task_pending_inspection,
+                   (SELECT COUNT(*) FROM {_P}.task_instances ti WHERE ti.stage_instance_id = si.id AND ti.status = 'completed' AND ti.is_skip = false) AS task_completed
+            FROM {_P}.stage_instances si
+            WHERE si.project_id = $1
+            ORDER BY si.sort_order
+        """, pid)
+
+        current_stage = None
+        for s in stages:
+            if s["status"] != "completed":
+                progress = round(s["task_completed"] / s["task_total"] * 100) if s["task_total"] > 0 else 0
+                current_stage = {
+                    "id": str(s["id"]),
+                    "name": s["name"],
+                    "status": s["status"],
+                    "progress": progress,
+                    "task_total": s["task_total"],
+                    "task_completed": s["task_completed"],
+                    "task_in_progress": s["task_in_progress"],
+                    "task_pending_inspection": s["task_pending_inspection"],
+                }
+                break
+
+        if not current_stage:
+            # 全部阶段完成，返回空建议
+            return {
+                "project_id": project_id,
+                "current_stage": None,
+                "suggestions": [],
+            }
+
+        stage_id = current_stage["id"]
+        stage_name = current_stage["name"]
+
+        # 查询当前阶段的进行中任务和待验收任务
+        tasks = await conn.fetch(f"""
+            SELECT ti.id, ti.name, ti.status, ti.knowledge_ids,
+                   ti.risk_level, ti.importance, ti.is_skip, ti.is_milestone,
+                   ti.stage_instance_id
+            FROM {_P}.task_instances ti
+            WHERE ti.stage_instance_id = $1 AND ti.is_skip = false
+        """, uuid.UUID(stage_id))
+
+        suggestions = []
+
+        # --- 规则1: 进行中任务 → 推荐相关知识 ---
+        in_progress_tasks = [t for t in tasks if t["status"] == "in_progress"]
+        for t in in_progress_tasks[:3]:  # 最多取3个进行中任务
+            task_name = t["name"]
+            knowledge_ids = t["knowledge_ids"] if t["knowledge_ids"] else []
+            task_instance_id = str(t["id"])
+            stage_instance_id = str(t["stage_instance_id"])
+
+            # 复用推荐函数
+            from services.knowledge_service import recommend_knowledge_for_task
+            recs = recommend_knowledge_for_task(
+                task_name=task_name,
+                stage_name=stage_name,
+                knowledge_ids=knowledge_ids,
+            )
+
+            if recs:
+                suggestions.append({
+                    "rule": "rule_1",
+                    "rule_label": "正在进行任务知识推荐",
+                    "priority": "P1",
+                    "task_id": task_instance_id,
+                    "task_name": task_name,
+                    "risk_level": t["risk_level"],
+                    "message": f"「{task_name}」正在进行中，建议了解以下知识",
+                    "knowledge": [
+                        {
+                            "id": r.get("id", ""),
+                            "title": r.get("title", ""),
+                            "category": r.get("category", ""),
+                            "risk": r.get("risk", ""),
+                            "reason": r.get("reason", ""),
+                        }
+                        for r in recs[:3]  # 每个任务最多3条知识
+                    ],
+                })
+
+        # --- 规则2: 待验收任务 → 推荐验收标准知识 ---
+        pending_inspection_tasks = [t for t in tasks if t["status"] == "pending_inspection"]
+        for t in pending_inspection_tasks[:3]:  # 最多取3个待验收任务
+            task_name = t["name"]
+            knowledge_ids = t["knowledge_ids"] if t["knowledge_ids"] else []
+            task_instance_id = str(t["id"])
+            stage_instance_id = str(t["stage_instance_id"])
+
+            from services.knowledge_service import recommend_knowledge_for_task
+            recs = recommend_knowledge_for_task(
+                task_name=task_name,
+                stage_name=stage_name,
+                knowledge_ids=knowledge_ids,
+            )
+
+            if recs:
+                suggestions.append({
+                    "rule": "rule_2",
+                    "rule_label": "待验收任务验收标准",
+                    "priority": "P0",
+                    "task_id": task_instance_id,
+                    "task_name": task_name,
+                    "risk_level": t["risk_level"],
+                    "message": f"「{task_name}」待验收，请参考以下验收要点",
+                    "knowledge": [
+                        {
+                            "id": r.get("id", ""),
+                            "title": r.get("title", ""),
+                            "category": r.get("category", ""),
+                            "risk": r.get("risk", ""),
+                            "reason": r.get("reason", ""),
+                        }
+                        for r in recs[:3]
+                    ],
+                })
+
+        # --- 规则3: 有未解决 Issue → 推荐问题处理知识 ---
+        from services.issue_service import get_issues
+        open_issues = await get_issues(project_id, status=None)
+        active_issues = [i for i in open_issues if i.get("status") not in ("closed", "rejected")]
+
+        if active_issues:
+            for issue in active_issues[:2]:  # 最多取2个未解决Issue
+                issue_title = issue.get("title", "")
+                issue_task_id = issue.get("task_instance_id")
+                issue_task = None  # 初始化，避免后续引用未定义变量
+
+                # 如果 Issue 关联了任务，推荐该任务相关知识
+                if issue_task_id:
+                    # 查询关联任务的信息
+                    issue_task = None
+                    for t in tasks:
+                        if str(t["id"]) == issue_task_id:
+                            issue_task = t
+                            break
+
+                    if issue_task:
+                        task_name = issue_task["name"]
+                        knowledge_ids = issue_task["knowledge_ids"] if issue_task["knowledge_ids"] else []
+                        from services.knowledge_service import recommend_knowledge_for_task
+                        recs = recommend_knowledge_for_task(
+                            task_name=task_name,
+                            stage_name=stage_name,
+                            knowledge_ids=knowledge_ids,
+                        )
+                    else:
+                        recs = []
+                else:
+                    # Issue 未关联任务，用阶段名推荐
+                    from services.knowledge_service import match_by_stage
+                    stage_recs = match_by_stage(stage_name)
+                    recs = stage_recs[:3] if stage_recs else []
+
+                if recs:
+                    suggestions.append({
+                        "rule": "rule_3",
+                        "rule_label": "问题处理知识推荐",
+                        "priority": "P2",
+                        "issue_id": issue.get("id", ""),
+                        "issue_title": issue_title,
+                        "task_id": issue_task_id or "",
+                        "task_name": issue_task["name"] if issue_task else "",
+                        "risk_level": issue.get("severity", ""),
+                        "message": f"问题「{issue_title}」待处理，建议了解相关知识",
+                        "knowledge": [
+                            {
+                                "id": r.get("id", ""),
+                                "title": r.get("title", ""),
+                                "category": r.get("category", ""),
+                                "risk": r.get("risk", ""),
+                                "reason": r.get("reason", ""),
+                            }
+                            for r in recs[:3]
+                        ],
+                    })
+
+    return {
+        "project_id": project_id,
+        "current_stage": current_stage,
+        "suggestions": suggestions,
+    }

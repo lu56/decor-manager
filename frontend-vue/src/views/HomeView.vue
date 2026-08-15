@@ -161,6 +161,9 @@
         </div>
       </el-card>
 
+      <!-- 智能建议（D15 装修驾驶舱） -->
+      <SuggestionPanel :suggestions="smartSuggestions" />
+
       <!-- 今日装修行动 -->
       <el-card v-if="todayActions.length > 0" class="section-card action-card" shadow="never">
         <template #header>
@@ -328,6 +331,7 @@ import StatCard from '@/components/StatCard.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import KnowledgeAlertCard from '@/components/KnowledgeAlertCard.vue'
+import SuggestionPanel from '@/components/SuggestionPanel.vue'
 import { formatDate, formatDateTime, safeNumber } from '@/utils/format'
 import { PROJECT_STATUS, renoTypeText, getStatusInfo } from '@/utils/constants'
 
@@ -385,6 +389,9 @@ const showQuickStart = computed(() => {
     && archiveStats.value.images === 0
     && archiveStats.value.materials === 0
 })
+
+// ===== 智能建议 =====
+const smartSuggestions = ref([])
 
 const recentProjects = computed(() => {
   return [...projects.value]
@@ -482,6 +489,10 @@ async function loadHomeData() {
       // 同步到 projectStore
       if (summary.my_project_status?.project_id) {
         projectStore.setCurrentProject({ id: summary.my_project_status.project_id })
+        // D15: 加载智能建议（不阻塞首页渲染）
+        dashboardApi.getSmartSuggestions(summary.my_project_status.project_id)
+          .then(res => { smartSuggestions.value = res?.suggestions || [] })
+          .catch(() => { smartSuggestions.value = [] })
       }
     }
   } catch (err) {
