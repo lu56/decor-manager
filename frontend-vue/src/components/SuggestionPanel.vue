@@ -1,12 +1,13 @@
 <template>
-  <el-card v-if="suggestions.length > 0" class="section-card suggestion-panel" shadow="never">
+  <el-card class="section-card suggestion-panel" shadow="never">
     <template #header>
       <div class="card-header-flex">
         <span class="card-title">🤖 智能建议</span>
-        <span class="header-count">{{ suggestions.length }} 条建议</span>
+        <span class="header-count">{{ suggestions.length > 0 ? suggestions.length + ' 条建议' : '暂无建议' }}</span>
       </div>
     </template>
-    <div class="suggestion-list">
+    <!-- 有建议时 -->
+    <div v-if="suggestions.length > 0" class="suggestion-list">
       <div
         v-for="(s, i) in suggestions"
         :key="i"
@@ -45,6 +46,11 @@
           </div>
         </div>
       </div>
+    </div>
+    <!-- 无建议时 -->
+    <div v-else class="suggestion-empty">
+      <span class="empty-icon">💡</span>
+      <span class="empty-text">当前暂无智能建议，当有进行中任务、待验收任务或未解决问题时将自动推荐相关知识</span>
     </div>
   </el-card>
 </template>
@@ -198,6 +204,23 @@ function goToDetail(knId) {
     .knowledge-body .knowledge-title {
       white-space: normal;
     }
+  }
+}
+
+.suggestion-empty {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-4;
+  color: $color-text-secondary;
+
+  .empty-icon {
+    font-size: $font-size-lg;
+  }
+
+  .empty-text {
+    font-size: $font-size-sm;
+    line-height: 1.5;
   }
 }
 </style>
