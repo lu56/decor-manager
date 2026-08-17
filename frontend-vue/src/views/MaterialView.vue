@@ -21,8 +21,8 @@
       v-else-if="!projectId"
       mode="error"
       icon="⚠️"
-      title="缺少项目参数"
-      description="请从项目详情页进入材料档案"
+      title="请先选择项目"
+      description="请从首页选择一个装修项目"
       action-text="返回首页"
       @action="router.push('/home')"
     />
@@ -163,6 +163,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { materialApi } from '@/api/material'
 import { projectApi } from '@/api/project'
+import { useProjectStore } from '@/stores/project'
 import { MATERIAL_CATEGORIES, MATERIAL_STATUSES } from '@/utils/constants'
 import { formatMoney, formatDate, safeNumber } from '@/utils/format'
 import EmptyState from '@/components/EmptyState.vue'
@@ -173,8 +174,9 @@ import MaterialKnowledgeDialog from '@/components/MaterialKnowledgeDialog.vue'
 
 const route = useRoute()
 const router = useRouter()
+const projectStore = useProjectStore()
 
-const projectId = computed(() => route.query.project_id || route.query.id || '')
+const projectId = computed(() => route.query.project_id || route.query.id || projectStore.currentProjectId || '')
 
 const loading = ref(true)
 const error = ref('')

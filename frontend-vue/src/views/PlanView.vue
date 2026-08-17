@@ -18,11 +18,11 @@
 
     <!-- 缺少参数 -->
     <EmptyState
-      v-else-if="!stageId || !projectId"
+      v-else-if="!projectId"
       mode="error"
       icon="⚠️"
-      title="缺少阶段ID或项目ID参数"
-      description="请从项目详情页进入装修计划"
+      title="请先选择项目"
+      description="请从首页选择一个装修项目"
       action-text="返回首页"
       @action="router.push('/home')"
     />
@@ -214,6 +214,7 @@ import { ElMessage } from 'element-plus'
 import { Search } from '@element-plus/icons-vue'
 import { projectApi } from '@/api/project'
 import { taskApi } from '@/api/task'
+import { useProjectStore } from '@/stores/project'
 import { TASK_STATUS, TASK_STATUS_FILTERS } from '@/utils/constants'
 import { safeNumber, formatMoney, formatDate } from '@/utils/format'
 import EmptyState from '@/components/EmptyState.vue'
@@ -227,10 +228,15 @@ const SearchIcon = Search
 
 const route = useRoute()
 const router = useRouter()
+const projectStore = useProjectStore()
 
-// URL 参数
-const stageId = computed(() => route.query.stage_id || '')
-const projectId = computed(() => route.query.project_id || '')
+// project_id 来源优先级：route.query.project_id > route.query.id > projectStore.currentProjectId
+const projectId = computed(() => route.query.project_id || route.query.id || projectStore.currentProjectId || '')
+
+// stage_id 来源优先级：route.query.stage_id > 自动获取
+const routeStageId = computed(() => route.query.stage_id || '')
+const autoStageId = ref('')
+const stageId = computed(() => routeStageId.value || autoStageId.value)
 
 // 页面状态
 const loading = ref(true)
@@ -314,13 +320,15 @@ async function loadData() {
 
     allTasks.value = taskResult?.list || []
 
-    // 异步加载阶段名（不阻塞首屏）
-    try {
-      const stages = await projectApi.getStages(projectId.value)
-      const stage = stages?.list?.find(s => s.id === stageId.value)
-      stageName.value = stage?.name || '未知阶段'
-    } catch {
-      stageName.value = '未知阶段'
+    // 异步加载阶段名（自动选阶段时已获取则跳过）
+    if (!stageName.value) {
+      try {
+        const stages = await projectApi.getStages(projectId.value)
+        const stage = stages?.list?.find(s => s.id === stageId.value)
+        stageName.value = stage?.name || '未知阶段'
+      } catch {
+        stageName.value = '未知阶段'
+      }
     }
   } catch (err) {
     error.value = err?.message || '页面数据加载失败，请刷新重试'
@@ -443,8 +451,31 @@ function onDetailShowKnowledge() {
   knowledgeVisible.value = true
 }
 
-onMounted(() => {
-  if (stageId.value && projectId.value) {
+onMounted(async () => {
+  if (!projectId.value) {
+    loading.value = false
+    return
+  }
+  // 同步到 store（侧边栏导航依赖此 ID）
+  projectStore.setCurrentProjectId(projectId.value)
+  // 无 stage_id 时自动选择阶段
+  if (!routeStageId.value) {
+    try {
+      const stages = await projectApi.getStages(projectId.value)
+      const list = stages?.list || []
+      // 优先级：当前进行中阶段 > 第一个未完成阶段 > 第一个阶段
+      const current = list.find(s => s.status === 'in_progress')
+                 || list.find(s => s.status !== 'completed')
+                 || list[0]
+      if (current) {
+        autoStageId.value = current.id
+        stageName.value = current.name || ''
+      }
+    } catch {
+      // 阶段加载失败，不影响后续 loadData
+    }
+  }
+  if (stageId.value) {
     loadData()
   } else {
     loading.value = false

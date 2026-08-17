@@ -176,6 +176,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useProjectStore } from '@/stores/project'
 import { projectApi } from '@/api/project'
 import { imageApi } from '@/api/image'
 import { eventApi } from '@/api/event'
@@ -188,8 +189,9 @@ import StatusBadge from '@/components/StatusBadge.vue'
 
 const route = useRoute()
 const router = useRouter()
+const projectStore = useProjectStore()
 
-const projectId = computed(() => route.query.project_id || route.query.id || '')
+const projectId = computed(() => route.query.project_id || route.query.id || projectStore.currentProjectId || '')
 
 const loading = ref(true)
 const error = ref('')

@@ -23,16 +23,16 @@
         <template #title>首页</template>
       </el-menu-item>
 
-      <!-- 2. 装修过程 -->
+      <!-- 2. 装修计划 -->
       <el-menu-item index="/plan">
         <el-icon><Calendar /></el-icon>
-        <template #title>装修过程</template>
+        <template #title>装修计划</template>
       </el-menu-item>
 
       <!-- 3. 装修账本 -->
       <el-menu-item index="/expense">
         <el-icon><Money /></el-icon>
-        <template #title>装修账本</template>
+        <template #title>账本</template>
       </el-menu-item>
 
       <!-- 4. 装修记录（组合入口） -->
@@ -43,43 +43,25 @@
         </template>
         <el-menu-item index="/gallery">
           <el-icon><PictureFilled /></el-icon>
-          <template #title>图片档案</template>
+          <template #title>照片</template>
         </el-menu-item>
         <el-menu-item index="/event">
           <el-icon><Clock /></el-icon>
-          <template #title>事件记录</template>
+          <template #title>事件</template>
         </el-menu-item>
         <el-menu-item index="/material">
           <el-icon><Box /></el-icon>
-          <template #title>材料档案</template>
+          <template #title>材料</template>
         </el-menu-item>
       </el-sub-menu>
 
       <!-- 5. 问题跟踪 -->
       <el-menu-item index="/issue">
         <el-icon><Warning /></el-icon>
-        <template #title>问题跟踪</template>
+        <template #title>问题</template>
       </el-menu-item>
 
-      <!-- 6. 知识搜索 -->
-      <el-menu-item index="/knowledge">
-        <el-icon><Search /></el-icon>
-        <template #title>知识搜索</template>
-      </el-menu-item>
-
-      <!-- 6.5 全局搜索 -->
-      <el-menu-item index="/global-search">
-        <el-icon><ZoomIn /></el-icon>
-        <template #title>全局搜索</template>
-      </el-menu-item>
-
-      <!-- 7. 全局搜索 -->
-      <el-menu-item index="/global-search">
-        <el-icon><Search /></el-icon>
-        <template #title>全局搜索</template>
-      </el-menu-item>
-
-      <!-- 8. 装修档案（组合入口） -->
+      <!-- 6. 装修档案（组合入口） -->
       <el-sub-menu index="archive-group">
         <template #title>
           <el-icon><Folder /></el-icon>
@@ -140,12 +122,6 @@ const activeMenu = computed(() => {
   if (path.startsWith('/archive/report')) return '/archive/report'
   if (path.startsWith('/archive')) return '/archive'
 
-  // 知识搜索/详情路由 → 高亮知识搜索
-  if (path.startsWith('/knowledge')) return '/knowledge'
-
-  // 全局搜索路由
-  if (path.startsWith('/global-search')) return '/global-search'
-
   // 其他路由直接返回
   return path
 })
@@ -157,12 +133,11 @@ function handleSelect(index) {
     return
   }
 
-  // /plan 特殊处理：需要 stage_id + project_id，侧边栏无法提供 stage_id
-  // 有项目 ID 时跳到项目详情页让用户选阶段，无项目 ID 时跳首页
+  // /plan 跳转：有项目 ID 时直接进 PlanView（自动选阶段），无则回首页
   if (index === '/plan') {
     const pid = projectStore.currentProjectId
     if (pid) {
-      router.push(`/project/${pid}`)
+      router.push({ path: '/plan', query: { project_id: pid } })
     } else {
       router.push('/home')
     }

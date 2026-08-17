@@ -20,8 +20,32 @@
           <el-button text @click="isCollapsed = !isCollapsed">
             <el-icon :size="20"><Fold v-if="!isCollapsed" /><Expand v-else /></el-icon>
           </el-button>
+
+          <!-- 当前项目标识 -->
+          <div
+            v-if="projectStore.currentProjectId && displayProjectName"
+            class="current-project"
+            @click="goToProjectDetail"
+          >
+            <el-icon :size="14"><HomeFilled /></el-icon>
+            <span class="project-name">{{ displayProjectName }}</span>
+          </div>
         </div>
         <div class="header-right">
+          <!-- 知识搜索入口 -->
+          <el-tooltip content="知识搜索" placement="bottom" :show-after="300">
+            <el-button text class="search-btn" :class="{ active: isKnowledgeActive }" @click="goToKnowledge">
+              <el-icon :size="18"><Document /></el-icon>
+            </el-button>
+          </el-tooltip>
+
+          <!-- 全局搜索入口 -->
+          <el-tooltip content="全局搜索" placement="bottom" :show-after="300">
+            <el-button text class="search-btn" :class="{ active: isGlobalSearchActive }" @click="goToGlobalSearch">
+              <el-icon :size="18"><Search /></el-icon>
+            </el-button>
+          </el-tooltip>
+
           <span class="version-badge">v{{ appVersion }} <span class="git-hash">{{ gitHash }}</span></span>
           <el-button text @click="handleLogout">
             <el-icon><SwitchButton /></el-icon>
@@ -45,6 +69,8 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { useProjectStore } from '@/stores/project'
+import { projectApi } from '@/api/project'
 import AppSidebar from '@/components/AppSidebar.vue'
 import AppBreadcrumb from '@/components/AppBreadcrumb.vue'
 
@@ -53,11 +79,81 @@ const MOBILE_BP = 768
 const router = useRouter()
 const route = useRoute()
 const authStore = useAuthStore()
+const projectStore = useProjectStore()
 const isCollapsed = ref(false)
 
 // 版本号和 Git 号（构建时注入）
 const appVersion = __APP_VERSION__
 const gitHash = __GIT_HASH__
+
+// ── 当前项目名称 ──
+const projectNameLoading = ref(false)
+
+// 展示用项目名：优先从 store.currentProject.name 读取
+const displayProjectName = computed(() => projectStore.currentProject?.name || '')
+
+// 搜索按钮高亮
+const isKnowledgeActive = computed(() => route.path.startsWith('/knowledge'))
+const isGlobalSearchActive = computed(() => route.path.startsWith('/global-search'))
+
+/**
+ * 补全项目信息：当 currentProjectId 存在但 currentProject 缺 name 时，
+ * 调用 projectApi.get(id) 获取详情并更新 store。
+ * 用 loading flag 防并发；失败静默不阻塞页面。
+ */
+async function ensureProjectName(id) {
+  if (!id) return
+  if (projectStore.currentProject?.name) return  // 已有 name
+  if (projectNameLoading.value) return            // 防并发
+  projectNameLoading.value = true
+  try {
+    const data = await projectApi.get(id)
+    if (data && data.name && projectStore.currentProjectId === id) {
+      projectStore.setCurrentProject(data)
+    }
+  } catch {
+    // 静默失败，不影响页面正常使用
+  } finally {
+    projectNameLoading.value = false
+  }
+}
+
+// 监听 currentProjectId：处理浏览器刷新 / 直接 URL 访问场景
+// 此场景下 currentProject=null 但 currentProjectId 从 localStorage 恢复有值
+watch(
+  () => projectStore.currentProjectId,
+  (id) => { if (id && !projectStore.currentProject?.name) ensureProjectName(id) },
+  { immediate: true },
+)
+
+// 监听 currentProject 对象：处理 HomeView onMounted 用 { id } 覆盖完整数据的场景
+// 此时 currentProjectId 不变但 currentProject 被 replaces，需要重新补全
+watch(
+  () => projectStore.currentProject,
+  (proj) => {
+    const id = proj?.id
+    if (id && !proj.name) ensureProjectName(id)
+  },
+  { immediate: true, deep: false },
+)
+
+// 跳转项目详情页
+function goToProjectDetail() {
+  const pid = projectStore.currentProjectId
+  if (pid) {
+    router.push(`/project/${pid}`)
+  }
+}
+
+// 跳转知识搜索
+function goToKnowledge() {
+  router.push('/knowledge')
+}
+
+// 跳转全局搜索
+function goToGlobalSearch() {
+  router.push('/global-search')
+}
 
 // 移动端遮罩：仅在移动端 + 侧边栏展开时显示
 const isMobileSidebarOpen = computed(() =>
@@ -104,10 +200,55 @@ function handleLogout() {
   padding: 0 $spacing-4;
   flex-shrink: 0;
 
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+  }
+
+  .current-project {
+    display: flex;
+    align-items: center;
+    gap: $spacing-1;
+    cursor: pointer;
+    padding: 2px $spacing-2;
+    border-radius: $radius-sm;
+    background: $color-primary-light;
+    color: $color-primary;
+    transition: background 0.2s, color 0.2s;
+
+    .project-name {
+      font-size: $font-size-sm;
+      font-weight: 500;
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &:hover {
+      background: $color-primary;
+      color: #fff;
+    }
+  }
+
   .header-right {
     display: flex;
     align-items: center;
-    gap: $spacing-3;
+    gap: $spacing-2;
+
+    .search-btn {
+      padding: 6px;
+      color: $color-text-secondary;
+
+      &:hover {
+        color: $color-primary;
+      }
+
+      &.active {
+        color: $color-primary;
+      }
+    }
   }
 
   .version-badge {
@@ -126,6 +267,16 @@ function handleLogout() {
 
   @include respond-to(mobile) {
     .header-left .el-button { padding: 4px; }
+
+    .current-project {
+      .project-name {
+        max-width: 80px;
+      }
+    }
+
+    .header-right {
+      gap: 2px;
+    }
   }
 }
 

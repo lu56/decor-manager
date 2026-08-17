@@ -21,8 +21,8 @@
       v-else-if="!projectId"
       mode="error"
       icon="⚠️"
-      title="缺少项目参数"
-          description="请从项目详情页进入问题管理"
+      title="请先选择项目"
+      description="请从首页选择一个装修项目"
       action-text="返回首页"
       @action="router.push('/home')"
     />
@@ -200,6 +200,7 @@ import { ref, computed, onMounted, shallowRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { issueApi } from '@/api/issue'
+import { useProjectStore } from '@/stores/project'
 import { ISSUE_STATUS, ISSUE_SEVERITY, ISSUE_TYPES, ISSUE_STATUS_FILTERS } from '@/utils/constants'
 import { formatDateTime } from '@/utils/format'
 import EmptyState from '@/components/EmptyState.vue'
@@ -210,9 +211,10 @@ import IssueKnowledgeDialog from '@/components/IssueKnowledgeDialog.vue'
 
 const route = useRoute()
 const router = useRouter()
+const projectStore = useProjectStore()
 
-// URL 参数（兼容 id 和 project_id）
-const projectId = computed(() => route.query.project_id || route.query.id || '')
+// project_id 来源优先级：route.query.project_id > route.query.id > projectStore.currentProjectId
+const projectId = computed(() => route.query.project_id || route.query.id || projectStore.currentProjectId || '')
 
 // 页面状态
 const loading = ref(true)

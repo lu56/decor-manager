@@ -21,8 +21,8 @@
       v-else-if="!projectId"
       mode="error"
       icon="⚠️"
-      title="缺少项目参数"
-      description="请从项目详情页进入图片浏览"
+      title="请先选择项目"
+      description="请从首页选择一个装修项目"
       action-text="返回首页"
       @action="router.push('/home')"
     />
@@ -140,6 +140,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { imageApi } from '@/api/image'
 import { projectApi } from '@/api/project'
 import { dashboardApi } from '@/api/dashboard'
+import { useProjectStore } from '@/stores/project'
 import { GALLERY_CATEGORIES } from '@/utils/constants'
 import { formatDate } from '@/utils/format'
 import EmptyState from '@/components/EmptyState.vue'
@@ -148,8 +149,9 @@ import ImageDetailDialog from '@/components/ImageDetailDialog.vue'
 
 const route = useRoute()
 const router = useRouter()
+const projectStore = useProjectStore()
 
-const projectId = computed(() => route.query.project_id || route.query.id || '')
+const projectId = computed(() => route.query.project_id || route.query.id || projectStore.currentProjectId || '')
 
 const loading = ref(true)
 const error = ref('')

@@ -21,8 +21,8 @@
       v-else-if="!projectId"
       mode="error"
       icon="⚠️"
-      title="缺少项目参数"
-      description="请从项目详情页进入事件档案"
+      title="请先选择项目"
+      description="请从首页选择一个装修项目"
       action-text="返回首页"
       @action="router.push('/home')"
     />
@@ -224,6 +224,7 @@ import { ElMessage } from 'element-plus'
 import { eventApi } from '@/api/event'
 import { imageApi } from '@/api/image'
 import { projectApi } from '@/api/project'
+import { useProjectStore } from '@/stores/project'
 import { EVENT_TYPES, EVENT_SOURCE_MAP } from '@/utils/constants'
 import { safeNumber, formatDateTime, formatDate } from '@/utils/format'
 import EmptyState from '@/components/EmptyState.vue'
@@ -233,8 +234,9 @@ import EventDetailDialog from '@/components/EventDetailDialog.vue'
 
 const route = useRoute()
 const router = useRouter()
+const projectStore = useProjectStore()
 
-const projectId = computed(() => route.query.project_id || route.query.id || '')
+const projectId = computed(() => route.query.project_id || route.query.id || projectStore.currentProjectId || '')
 const highlightId = computed(() => route.query.highlight || '')
 
 const loading = ref(true)

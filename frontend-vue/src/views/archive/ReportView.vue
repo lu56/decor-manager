@@ -21,8 +21,8 @@
       v-else-if="!projectId"
       mode="error"
       icon="⚠️"
-      title="未指定项目"
-      description="请从项目详情页进入装修总结"
+      title="请先选择项目"
+      description="请从首页选择一个装修项目"
       action-text="返回首页"
       @action="router.push('/home')"
     />
@@ -172,13 +172,15 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { dashboardApi } from '@/api/dashboard'
+import { useProjectStore } from '@/stores/project'
 import { formatMoney } from '@/utils/format'
 import EmptyState from '@/components/EmptyState.vue'
 
 const route = useRoute()
 const router = useRouter()
+const projectStore = useProjectStore()
 
-const projectId = computed(() => route.query.project_id || route.query.id || '')
+const projectId = computed(() => route.query.project_id || route.query.id || projectStore.currentProjectId || '')
 
 const loading = ref(true)
 const error = ref('')
