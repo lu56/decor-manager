@@ -39,9 +39,9 @@
       <!-- 统计卡片 -->
       <div v-if="stats" class="stat-grid">
         <StatCard label="费用总数" :value="String(stats.total || 0)" />
-        <StatCard label="总金额" :value="formatMoney(stats.total_amount)" color="#f59e0b" />
-        <StatCard label="已支付" :value="formatMoney(stats.paid_amount)" color="#10b981" />
-        <StatCard label="待支付" :value="formatMoney(stats.unpaid_amount)" color="#6b7280" />
+        <StatCard label="预算总额" :value="formatMoney(totalBudget)" color="#f59e0b" />
+        <StatCard label="实际支出" :value="formatMoney(totalActual)" color="#2f6fed" />
+        <StatCard label="已付款" :value="formatMoney(totalPaid)" color="#10b981" />
       </div>
 
       <!-- 费用分析卡片 -->
@@ -55,8 +55,8 @@
             <div class="top-cat-value" style="color: #f59e0b">{{ topCategory.category }}</div>
           </div>
           <div class="top-cat-item">
-            <div class="top-cat-label">金额</div>
-            <div class="top-cat-value">{{ formatMoney(topCategory.total_amount) }}</div>
+            <div class="top-cat-label">实际支出</div>
+            <div class="top-cat-value">{{ formatMoney(topCategory.actual_amount) }}</div>
           </div>
           <div class="top-cat-item">
             <div class="top-cat-label">占比</div>
@@ -67,10 +67,10 @@
           <div v-for="cat in categoryAnalysis" :key="cat.category" class="cat-bar-item">
             <div class="cat-bar-header">
               <span class="cat-bar-name">{{ getCategoryIcon(cat.category) }} {{ cat.category }}</span>
-              <span class="cat-bar-amount">{{ formatMoney(cat.total_amount) }} ({{ getPct(cat.total_amount) }}%) · {{ cat.count }}笔</span>
+              <span class="cat-bar-amount">{{ formatMoney(cat.actual_amount) }} ({{ getPct(cat.actual_amount) }}%) · {{ cat.count }}笔</span>
             </div>
             <div class="cat-bar-track">
-              <div class="cat-bar-fill" :style="{ width: getBarPct(cat.total_amount) + '%' }"></div>
+              <div class="cat-bar-fill" :style="{ width: getBarPct(cat.actual_amount) + '%' }"></div>
             </div>
           </div>
         </div>
@@ -140,9 +140,14 @@
               <StatusBadge :status="row.category" :status-map="categoryMap" />
             </template>
           </el-table-column>
-          <el-table-column label="金额" width="120">
+          <el-table-column label="预算金额" width="120">
             <template #default="{ row }">
-              <span style="font-weight: 600">{{ formatMoney(row.amount) }}</span>
+              <span style="font-weight: 600; color: #f59e0b">{{ formatMoney(row.budget_amount ?? row.amount) }}</span>
+            </template>
+          </el-table-column>
+          <el-table-column label="实际支出" width="120">
+            <template #default="{ row }">
+              <span style="font-weight: 600; color: #2f6fed">{{ formatMoney(row.actual_amount ?? row.paid_amount ?? 0) }}</span>
             </template>
           </el-table-column>
           <el-table-column label="状态" width="90">
@@ -150,17 +155,12 @@
               <StatusBadge :status="row.status" :status-map="statusMap" />
             </template>
           </el-table-column>
-          <el-table-column label="付款日期" width="120">
-            <template #default="{ row }">{{ formatDate(row.payment_date) || '-' }}</template>
-          </el-table-column>
           <el-table-column label="付款对象" width="130">
             <template #default="{ row }">{{ row.payee || '-' }}</template>
           </el-table-column>
-          <el-table-column label="支付方式" width="90">
-            <template #default="{ row }">{{ row.payment_method || '-' }}</template>
-          </el-table-column>
-          <el-table-column label="操作" width="100" fixed="right">
+          <el-table-column label="操作" width="140" fixed="right">
             <template #default="{ row }">
+              <el-button size="small" @click="showPayments(row)">💰</el-button>
               <el-button size="small" @click="showEdit(row.id)">✏️</el-button>
               <el-button size="small" type="danger" @click="doDelete(row.id)">🗑️</el-button>
             </template>
@@ -179,12 +179,23 @@
         @action="showCreate"
       />
 
-      <!-- 弹窗 -->
+      <!-- 费用编辑弹窗 -->
       <ExpenseDialog
         v-model="dialogVisible"
         :edit-id="editId"
         :project-id="projectId"
         @saved="onSaved"
+      />
+
+      <!-- 付款流水弹窗 -->
+      <PaymentDialog
+        v-model="paymentVisible"
+        :expense-id="paymentExpense.id"
+        :expense-name="paymentExpense.name"
+        :budget-amount="paymentExpense.budget_amount"
+        :paid-amount="paymentExpense.paid_amount"
+        :refund-amount="paymentExpense.refund_amount"
+        @saved="onPaymentSaved"
       />
     </template>
   </div>
@@ -203,6 +214,7 @@ import EmptyState from '@/components/EmptyState.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import StatCard from '@/components/StatCard.vue'
 import ExpenseDialog from '@/components/ExpenseDialog.vue'
+import PaymentDialog from '@/components/PaymentDialog.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -222,6 +234,9 @@ const filterStatus = ref('')
 const dialogVisible = ref(false)
 const editId = ref('')
 
+const paymentVisible = ref(false)
+const paymentExpense = ref({})
+
 // 常量映射（StatusBadge 需要 { text, type } 格式）
 const categoryMap = computed(() => {
   const map = {}
@@ -239,9 +254,12 @@ const statusMap = computed(() => {
   return map
 })
 
-// 费用分析计算
-const totalAmount = computed(() => safeNumber(stats.value?.total_amount))
+// 统计金额计算
+const totalBudget = computed(() => safeNumber(stats.value?.total_budget ?? stats.value?.total_amount))
+const totalActual = computed(() => safeNumber(stats.value?.total_actual ?? stats.value?.total_amount ?? stats.value?.actual_amount))
+const totalPaid = computed(() => safeNumber(stats.value?.total_paid ?? stats.value?.paid_amount))
 
+// 费用分析计算
 const categoryAnalysis = computed(() => {
   const cats = stats.value?.by_category
   return Array.isArray(cats) ? cats : []
@@ -250,18 +268,18 @@ const categoryAnalysis = computed(() => {
 const topCategory = computed(() => categoryAnalysis.value.length > 0 ? categoryAnalysis.value[0] : null)
 
 const topCategoryPct = computed(() => {
-  if (!topCategory.value || totalAmount.value === 0) return 0
-  return Math.round(safeNumber(topCategory.value.total_amount) / totalAmount.value * 100)
+  if (!topCategory.value || totalActual.value === 0) return 0
+  return Math.round(safeNumber(topCategory.value.actual_amount) / totalActual.value * 100)
 })
 
 const maxCatAmount = computed(() => {
   if (categoryAnalysis.value.length === 0) return 0
-  return Math.max(...categoryAnalysis.value.map(c => safeNumber(c.total_amount)))
+  return Math.max(...categoryAnalysis.value.map(c => safeNumber(c.actual_amount)))
 })
 
 function getPct(amount) {
-  if (totalAmount.value === 0) return 0
-  return Math.round(safeNumber(amount) / totalAmount.value * 100)
+  if (totalActual.value === 0) return 0
+  return Math.round(safeNumber(amount) / totalActual.value * 100)
 }
 
 function getBarPct(amount) {
@@ -327,7 +345,23 @@ function showEdit(id) {
   dialogVisible.value = true
 }
 
+function showPayments(row) {
+  paymentExpense.value = {
+    id: row.id,
+    name: row.name,
+    budget_amount: safeNumber(row.budget_amount ?? row.amount),
+    paid_amount: safeNumber(row.paid_amount),
+    refund_amount: safeNumber(row.refund_amount),
+  }
+  paymentVisible.value = true
+}
+
 function onSaved() {
+  loadExpenses()
+  loadStats()
+}
+
+function onPaymentSaved() {
   loadExpenses()
   loadStats()
 }

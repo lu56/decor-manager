@@ -21,9 +21,9 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="金额（元）" prop="amount">
+        <el-form-item label="预算金额（元）" prop="budget_amount">
           <el-input-number
-            v-model="form.amount"
+            v-model="form.budget_amount"
             :step="0.01"
             :min="0"
             :max="99999999"
@@ -41,23 +41,25 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="付款日期">
-          <el-date-picker
-            v-model="form.payment_date"
-            type="date"
-            placeholder="选择付款日期"
-            value-format="YYYY-MM-DD"
-            style="width: 100%"
-          />
-        </el-form-item>
         <el-form-item label="付款对象">
           <el-input v-model="form.payee" placeholder="如：马可波罗瓷砖店" />
         </el-form-item>
-        <el-form-item label="支付方式">
-          <el-select v-model="form.payment_method" clearable placeholder="未选择" style="width: 100%">
-            <el-option v-for="m in PAYMENT_METHODS" :key="m" :label="m" :value="m" />
-          </el-select>
-        </el-form-item>
+      </div>
+
+      <!-- 编辑模式：已付/实际支出只读展示 -->
+      <div v-if="isEdit" class="paid-info">
+        <div class="paid-info-item">
+          <span class="paid-label">已付款</span>
+          <span class="paid-value" style="color: #10b981">{{ formatMoney(form.paid_amount) }}</span>
+        </div>
+        <div class="paid-info-item">
+          <span class="paid-label">已退款</span>
+          <span class="paid-value" style="color: #ef4444">{{ formatMoney(form.refund_amount) }}</span>
+        </div>
+        <div class="paid-info-item">
+          <span class="paid-label">实际支出</span>
+          <span class="paid-value" style="color: #2f6fed; font-weight: 700">{{ formatMoney(form.actual_amount) }}</span>
+        </div>
       </div>
 
       <el-form-item label="关联事件">
@@ -100,7 +102,8 @@ import { ElMessage } from 'element-plus'
 import { expenseApi } from '@/api/expense'
 import { eventApi } from '@/api/event'
 import { materialApi } from '@/api/material'
-import { EXPENSE_CATEGORIES, EXPENSE_STATUSES, PAYMENT_METHODS } from '@/utils/constants'
+import { EXPENSE_CATEGORIES, EXPENSE_STATUSES } from '@/utils/constants'
+import { formatMoney, safeNumber } from '@/utils/format'
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
@@ -120,11 +123,12 @@ const projectMaterials = ref([])
 const form = ref({
   name: '',
   category: '材料费',
-  amount: null,
-  status: '待支付',
-  payment_date: '',
+  budget_amount: null,
+  status: '预算中',
   payee: '',
-  payment_method: '',
+  paid_amount: 0,
+  refund_amount: 0,
+  actual_amount: 0,
   event_id: '',
   material_id: '',
   remark: '',
@@ -133,7 +137,7 @@ const form = ref({
 const rules = {
   name: [{ required: true, message: '请输入费用名称', trigger: 'blur' }],
   category: [{ required: true, message: '请选择分类', trigger: 'change' }],
-  amount: [{ required: true, message: '请输入金额', trigger: 'blur' }],
+  budget_amount: [{ required: true, message: '请输入预算金额', trigger: 'blur' }],
   status: [{ required: true, message: '请选择状态', trigger: 'change' }],
 }
 
@@ -147,10 +151,9 @@ watch(() => props.modelValue, async (val) => {
       await loadExpense()
     } else {
       isEdit.value = false
-      const today = new Date().toISOString().substring(0, 10)
       form.value = {
-        name: '', category: '材料费', amount: null, status: '待支付',
-        payment_date: today, payee: '', payment_method: '',
+        name: '', category: '材料费', budget_amount: null, status: '预算中',
+        payee: '', paid_amount: 0, refund_amount: 0, actual_amount: 0,
         event_id: '', material_id: '', remark: '',
       }
     }
@@ -180,11 +183,12 @@ async function loadExpense() {
       form.value = {
         name: e.name || '',
         category: e.category || '材料费',
-        amount: e.amount != null ? Number(e.amount) : null,
-        status: e.status || '待支付',
-        payment_date: e.payment_date || '',
+        budget_amount: e.budget_amount != null ? Number(e.budget_amount) : (e.amount != null ? Number(e.amount) : null),
+        status: e.status || '预算中',
         payee: e.payee || '',
-        payment_method: e.payment_method || '',
+        paid_amount: safeNumber(e.paid_amount),
+        refund_amount: safeNumber(e.refund_amount),
+        actual_amount: safeNumber(e.actual_amount),
         event_id: e.event_id || '',
         material_id: e.material_id || '',
         remark: e.remark || '',
@@ -203,11 +207,9 @@ async function doSave() {
     const payload = {
       name: form.value.name,
       category: form.value.category,
-      amount: form.value.amount,
+      budget_amount: form.value.budget_amount,
       status: form.value.status,
-      payment_date: form.value.payment_date || undefined,
       payee: form.value.payee || undefined,
-      payment_method: form.value.payment_method || undefined,
       event_id: form.value.event_id || undefined,
       material_id: form.value.material_id || undefined,
       remark: form.value.remark || undefined,
@@ -245,6 +247,35 @@ function onClose() {
 
   @media (max-width: 480px) {
     grid-template-columns: 1fr;
+  }
+}
+
+.paid-info {
+  display: flex;
+  gap: $spacing-3;
+  padding: $spacing-2 $spacing-3;
+  background: $color-bg-secondary;
+  border-radius: $radius-sm;
+  margin-bottom: $spacing-3;
+
+  .paid-info-item {
+    flex: 1;
+
+    .paid-label {
+      display: block;
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+      margin-bottom: 2px;
+    }
+    .paid-value {
+      font-size: $font-size;
+      font-weight: 600;
+    }
+  }
+
+  @include respond-to(mobile) {
+    flex-direction: column;
+    gap: $spacing-1;
   }
 }
 
