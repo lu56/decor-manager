@@ -136,13 +136,13 @@ async def global_search(
 
             elif stype == "expense":
                 rows = await conn.fetch(f"""
-                    SELECT er.id, er.name, er.amount, er.category, er.created_at,
-                           er.project_id, p.name AS project_name
-                    FROM {_P}.expense_records er
-                    LEFT JOIN {_P}.projects p ON p.id = er.project_id
-                    WHERE (er.name ILIKE ${param_idx} OR er.category ILIKE ${param_idx})
+                    SELECT ei.id, ei.name, ei.budget_amount, ei.category, ei.created_at,
+                           ei.project_id, p.name AS project_name
+                    FROM {_P}.expense_items ei
+                    LEFT JOIN {_P}.projects p ON p.id = ei.project_id
+                    WHERE (ei.name ILIKE ${param_idx} OR ei.category ILIKE ${param_idx})
                     {project_filter}
-                    ORDER BY er.created_at DESC
+                    ORDER BY ei.created_at DESC
                     LIMIT 50
                 """, keyword, *query_params)
 
@@ -150,7 +150,7 @@ async def global_search(
                     {
                         "id": str(r["id"]),
                         "title": r["name"],
-                        "amount": float(r["amount"] or 0),
+                        "amount": float(r["budget_amount"] or 0),
                         "category": r["category"] or "",
                         "project_id": str(r["project_id"]),
                         "project_name": r["project_name"] or "",

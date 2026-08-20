@@ -129,7 +129,7 @@ async def get_events(project_id: str,
                    e.source, e.ref_id,
                     (SELECT count(*) FROM {_P}.image_assets ia WHERE ia.event_id = e.id) AS image_count,
                     (SELECT count(*) FROM {_P}.material_records mr WHERE mr.event_id = e.id) AS material_count,
-                    (SELECT count(*) FROM {_P}.expense_records er WHERE er.event_id = e.id) AS expense_count
+                    (SELECT count(*) FROM {_P}.expense_items ei WHERE ei.event_id = e.id) AS expense_count
             FROM {_P}.events e
             WHERE {where}
             ORDER BY e.event_time DESC
@@ -150,7 +150,7 @@ async def get_event_detail(event_id: str) -> dict | None:
                    e.source, e.ref_id,
                     (SELECT count(*) FROM {_P}.image_assets ia WHERE ia.event_id = e.id) AS image_count,
                     (SELECT count(*) FROM {_P}.material_records mr WHERE mr.event_id = e.id) AS material_count,
-                    (SELECT count(*) FROM {_P}.expense_records er WHERE er.event_id = e.id) AS expense_count
+                    (SELECT count(*) FROM {_P}.expense_items ei WHERE ei.event_id = e.id) AS expense_count
             FROM {_P}.events e
             WHERE e.id = $1
         """, uuid.UUID(event_id))
@@ -258,7 +258,7 @@ async def delete_event(event_id: str) -> dict:
 
         # 解除费用关联（event_id 置空）
         await conn.execute(
-            f"UPDATE {_P}.expense_records SET event_id = NULL WHERE event_id = $1",
+            f"UPDATE {_P}.expense_items SET event_id = NULL WHERE event_id = $1",
             uuid.UUID(event_id))
 
         await conn.execute(
@@ -306,8 +306,8 @@ async def get_event_timeline(project_id: str,
                  WHERE e2.project_id = $1) AS images,
                 (SELECT COUNT(*) FROM {_P}.material_records mr
                  WHERE mr.project_id = $1 AND mr.event_id IS NOT NULL) AS materials,
-                (SELECT COUNT(*) FROM {_P}.expense_records er
-                 WHERE er.project_id = $1 AND er.event_id IS NOT NULL) AS expenses,
+                (SELECT COUNT(*) FROM {_P}.expense_items ei
+                 WHERE ei.project_id = $1 AND ei.event_id IS NOT NULL) AS expenses,
                 (SELECT COUNT(*) FROM {_P}.events WHERE project_id = $1
                  AND source != 'manual') AS auto_count,
                 (SELECT COUNT(*) FROM {_P}.events WHERE project_id = $1
@@ -324,9 +324,9 @@ async def get_event_timeline(project_id: str,
                    tk.name AS task_name,
                    (SELECT count(*) FROM {_P}.image_assets ia WHERE ia.event_id = e.id) AS image_count,
                    (SELECT count(*) FROM {_P}.material_records mr WHERE mr.event_id = e.id) AS material_count,
-                   (SELECT count(*) FROM {_P}.expense_records er WHERE er.event_id = e.id) AS expense_count,
-                   (SELECT COALESCE(SUM(er.amount), 0) FROM {_P}.expense_records er
-                    WHERE er.event_id = e.id) AS expense_total,
+                    (SELECT count(*) FROM {_P}.expense_items ei WHERE ei.event_id = e.id) AS expense_count,
+                    (SELECT COALESCE(SUM(ei.paid_amount - ei.refund_amount), 0) FROM {_P}.expense_items ei
+                     WHERE ei.event_id = e.id) AS expense_total,
                    (SELECT COALESCE(SUM(mr.total_price), 0) FROM {_P}.material_records mr
                     WHERE mr.event_id = e.id) AS material_total
             FROM {_P}.events e
@@ -384,8 +384,8 @@ async def get_event_timeline(project_id: str,
         expense_map = {}
         if event_ids:
             exp_rows = await conn.fetch(f"""
-                SELECT event_id, name, amount, category
-                FROM {_P}.expense_records
+                SELECT event_id, name, budget_amount, paid_amount, refund_amount, category
+                FROM {_P}.expense_items
                 WHERE event_id = ANY($1::uuid[])
                 ORDER BY created_at DESC
             """, event_ids)
@@ -394,9 +394,16 @@ async def get_event_timeline(project_id: str,
                 if eid not in expense_map:
                     expense_map[eid] = []
                 if len(expense_map[eid]) < 3:
+                    budget = float(er["budget_amount"]) if er["budget_amount"] else 0
+                    paid = float(er["paid_amount"]) if er["paid_amount"] else 0
+                    refund = float(er["refund_amount"]) if er["refund_amount"] else 0
                     expense_map[eid].append({
                         "name": er["name"],
-                        "amount": float(er["amount"]) if er["amount"] else None,
+                        "amount": budget,
+                        "budget_amount": budget,
+                        "paid_amount": paid,
+                        "refund_amount": refund,
+                        "actual_amount": round(paid - refund, 2),
                         "category": er["category"],
                     })
 

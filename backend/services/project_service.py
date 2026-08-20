@@ -1102,8 +1102,8 @@ async def get_progress_summary(project_id: str) -> dict | None:
         recent_events = await conn.fetch(f"""
             SELECT e.id, e.title, e.event_type, e.event_time,
                    (SELECT COUNT(*) FROM {_P}.image_assets ia WHERE ia.event_id = e.id) AS img_count,
-                   (SELECT COUNT(*) FROM {_P}.expense_records er WHERE er.event_id = e.id) AS exp_count,
-                   (SELECT COALESCE(SUM(er.amount), 0) FROM {_P}.expense_records er WHERE er.event_id = e.id) AS exp_amount,
+                   (SELECT COUNT(*) FROM {_P}.expense_items ei WHERE ei.event_id = e.id) AS exp_count,
+                   (SELECT COALESCE(SUM(ei.paid_amount - ei.refund_amount), 0) FROM {_P}.expense_items ei WHERE ei.event_id = e.id) AS exp_amount,
                    (SELECT COUNT(*) FROM {_P}.issues iss WHERE iss.task_instance_id = e.task_id) AS issue_count
             FROM {_P}.events e
             WHERE e.project_id = $1
@@ -1137,8 +1137,10 @@ async def get_progress_summary(project_id: str) -> dict | None:
             SELECT ed.event_date, ed.event_count, ed.event_titles,
                    (SELECT COUNT(*) FROM {_P}.image_assets ia
                     WHERE ia.project_id = $1 AND ia.taken_time::date = ed.event_date) AS img_count,
-                   (SELECT COALESCE(SUM(amount), 0) FROM {_P}.expense_records er
-                    WHERE er.project_id = $1 AND er.payment_date = ed.event_date) AS exp_amount,
+                    (SELECT COALESCE(SUM(ep.amount * CASE WHEN ep.is_refund THEN -1 ELSE 1 END), 0)
+                     FROM {_P}.expense_payments ep
+                     JOIN {_P}.expense_items ei ON ep.expense_item_id = ei.id
+                     WHERE ei.project_id = $1 AND ep.payment_date = ed.event_date) AS exp_amount,
                    (SELECT COUNT(*) FROM {_P}.issues iss
                     WHERE iss.project_id = $1 AND iss.created_at::date = ed.event_date) AS issue_count
             FROM event_days ed
@@ -1186,7 +1188,7 @@ async def get_dashboard_summary() -> dict:
                 (SELECT COUNT(*) FROM {_P}.events) AS event_total,
                 (SELECT COUNT(*) FROM {_P}.image_assets) AS image_total,
                 (SELECT COUNT(*) FROM {_P}.material_records) AS material_total,
-                COALESCE((SELECT SUM(amount) FROM {_P}.expense_records), 0) AS expense_total_amount,
+                COALESCE((SELECT SUM(paid_amount - refund_amount) FROM {_P}.expense_items), 0) AS expense_total_amount,
                 (SELECT COUNT(*) FROM {_P}.issues WHERE status != 'closed') AS pending_issue_count
         """)
 
@@ -1329,10 +1331,10 @@ async def get_dashboard_summary() -> dict:
             )
             UNION ALL
             (
-                SELECT er.id AS item_id, 'expense' AS activity_type,
-                       er.name AS title, er.created_at AS activity_time, er.project_id
-                FROM {_P}.expense_records er
-                ORDER BY er.created_at DESC
+                SELECT ei.id AS item_id, 'expense' AS activity_type,
+                       ei.name AS title, ei.created_at AS activity_time, ei.project_id
+                FROM {_P}.expense_items ei
+                ORDER BY ei.created_at DESC
                 LIMIT 5
             )
             UNION ALL
@@ -1507,8 +1509,8 @@ async def get_knowledge_recommendations(project_id: str, conn_out=None) -> dict:
                     SELECT
                         (SELECT COUNT(*) FROM {_P}.image_assets ia WHERE ia.task_id = ti.id) AS img_count,
                         (SELECT COUNT(*) FROM {_P}.events e WHERE e.task_id = ti.id) AS event_count,
-                        (SELECT COALESCE(SUM(er.amount), 0) FROM {_P}.expense_records er
-                         JOIN {_P}.events e ON er.event_id = e.id WHERE e.task_id = ti.id) AS exp_amount,
+                        (SELECT COALESCE(SUM(ei.paid_amount - ei.refund_amount), 0) FROM {_P}.expense_items ei
+                         JOIN {_P}.events e ON ei.event_id = e.id WHERE e.task_id = ti.id) AS exp_amount,
                         (SELECT COUNT(*) FROM {_P}.task_logs tl WHERE tl.task_instance_id = ti.id) AS log_count
                     FROM {_P}.task_instances ti WHERE ti.id = $1
                 """, t["id"])
@@ -1584,8 +1586,8 @@ async def get_project_archive_summary(project_id: str) -> dict | None:
             SELECT
                 (SELECT COUNT(*) FROM {_P}.image_assets WHERE project_id = $1) AS image_count,
                 (SELECT COUNT(*) FROM {_P}.events WHERE project_id = $1) AS event_count,
-                (SELECT COUNT(*) FROM {_P}.expense_records WHERE project_id = $1) AS expense_count,
-                COALESCE((SELECT SUM(amount) FROM {_P}.expense_records WHERE project_id = $1), 0) AS expense_amount
+                (SELECT COUNT(*) FROM {_P}.expense_items WHERE project_id = $1) AS expense_count,
+                COALESCE((SELECT SUM(paid_amount - refund_amount) FROM {_P}.expense_items WHERE project_id = $1), 0) AS expense_amount
         """, pid)
 
         # 4. 问题统计
@@ -1849,7 +1851,7 @@ def _build_expense_report(expense_summary: list) -> dict:
     D9.3: 费用总结增强
 
     基于 expense_summary（by_category 列表）生成费用报告：
-    - total_amount: 总费用
+    - total_amount: 实际总支出（兼容字段，= actual_amount）
     - max_category: 最大支出分类 {name, amount}
     - top5: TOP5 费用分类 [{category, amount, percent}]
     """
@@ -1860,7 +1862,7 @@ def _build_expense_report(expense_summary: list) -> dict:
             "top5": [],
         }
 
-    total_amount = sum(item.get("total_amount", 0) for item in expense_summary)
+    actual_amount = sum(item.get("actual_amount", 0) for item in expense_summary)
 
     # 最大支出分类
     max_category = None
@@ -1868,14 +1870,14 @@ def _build_expense_report(expense_summary: list) -> dict:
         top = expense_summary[0]  # by_category 已按金额降序
         max_category = {
             "name": top.get("category", ""),
-            "amount": top.get("total_amount", 0),
+            "amount": top.get("actual_amount", 0),
         }
 
     # TOP5 费用分类
     top5 = []
     for item in expense_summary[:5]:
-        amt = item.get("total_amount", 0)
-        pct = round(amt / total_amount * 100) if total_amount > 0 else 0
+        amt = item.get("actual_amount", 0)
+        pct = round(amt / actual_amount * 100) if actual_amount > 0 else 0
         top5.append({
             "category": item.get("category", ""),
             "amount": amt,
@@ -1883,7 +1885,7 @@ def _build_expense_report(expense_summary: list) -> dict:
         })
 
     return {
-        "total_amount": round(total_amount, 2),
+        "total_amount": round(actual_amount, 2),  # 返回字段名保持兼容
         "max_category": max_category,
         "top5": top5,
     }
@@ -1936,10 +1938,10 @@ def _generate_experience_summary(archive_data: dict | None, expense_summary: lis
 
     # 4. 费用经验
     if expense_summary:
-        total_amount = sum(item.get("total_amount", 0) for item in expense_summary)
+        total_amount = sum(item.get("actual_amount", 0) for item in expense_summary)
         if total_amount > 0 and len(expense_summary) >= 2:
             top_cat = expense_summary[0].get("category", "")
-            top_pct = round(expense_summary[0].get("total_amount", 0) / total_amount * 100)
+            top_pct = round(expense_summary[0].get("actual_amount", 0) / total_amount * 100)
             parts.append(f"最大支出为{top_cat}（占比{top_pct}%），建议提前规划大额支出预算")
 
     # 5. 进度完成度经验

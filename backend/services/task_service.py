@@ -141,8 +141,8 @@ async def get_task_detail(task_instance_id: str) -> dict | None:
 
         # D8.11: 关联费用总额
         expense_amount = await conn.fetchval(f"""
-            SELECT COALESCE(SUM(er.amount), 0) FROM {_P}.expense_records er
-            JOIN {_P}.events e ON er.event_id = e.id
+            SELECT COALESCE(SUM(ei.paid_amount - ei.refund_amount), 0) FROM {_P}.expense_items ei
+            JOIN {_P}.events e ON ei.event_id = e.id
             WHERE e.task_id = $1
         """, uuid.UUID(task_instance_id)) or 0
 
@@ -150,7 +150,7 @@ async def get_task_detail(task_instance_id: str) -> dict | None:
         execution_events = await conn.fetch(f"""
             SELECT e.id, e.title, e.event_type, e.event_time,
                    (SELECT COUNT(*) FROM {_P}.image_assets ia WHERE ia.event_id = e.id) AS img_count,
-                   (SELECT COALESCE(SUM(amount), 0) FROM {_P}.expense_records er WHERE er.event_id = e.id) AS exp_amount
+                   (SELECT COALESCE(SUM(ei.paid_amount - ei.refund_amount), 0) FROM {_P}.expense_items ei WHERE ei.event_id = e.id) AS exp_amount
             FROM {_P}.events e
             WHERE e.task_id = $1
             ORDER BY e.event_time DESC
@@ -269,9 +269,9 @@ async def get_stage_tasks(stage_instance_id: str) -> list:
            (SELECT count(*) FROM {_P}.material_records mr
                      JOIN {_P}.events e ON mr.event_id = e.id
                      WHERE e.task_id = ti.id) AS material_count,
-                   (SELECT COALESCE(SUM(er.amount), 0) FROM {_P}.expense_records er
-                     JOIN {_P}.events e ON er.event_id = e.id
-                     WHERE e.task_id = ti.id) AS expense_amount
+                    (SELECT COALESCE(SUM(ei.paid_amount - ei.refund_amount), 0) FROM {_P}.expense_items ei
+                      JOIN {_P}.events e ON ei.event_id = e.id
+                      WHERE e.task_id = ti.id) AS expense_amount
             FROM {_P}.task_instances ti
             WHERE ti.stage_instance_id = $1
             ORDER BY ti.template_id
