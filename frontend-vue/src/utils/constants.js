@@ -74,7 +74,7 @@ export const RENO_TYPES = {
 
 // ===== D11.5 档案模块常量（中文 key 与后端存储值一致，T0 审计验证） =====
 
-/** 费用分类（6类，后端 expense_records.category 中文值） */
+/** 费用分类（6类，后端 expense_items.category 中文值） */
 export const EXPENSE_CATEGORIES = [
   { key: '材料费', icon: '🧱', type: 'primary' },
   { key: '人工费', icon: '👷', type: 'info' },
@@ -84,14 +84,19 @@ export const EXPENSE_CATEGORIES = [
   { key: '其他费用', icon: '📌', type: 'info' },
 ]
 
-/** 费用状态（2类，后端 expense_records.status 中文值） */
+/** 费用状态（4类，后端 expense_items.status 中文值） */
 export const EXPENSE_STATUSES = [
-  { key: '待支付', icon: '📋', type: 'info' },
-  { key: '已支付', icon: '✅', type: 'success' },
+  { key: '预算中', icon: '📋', type: 'info' },
+  { key: '已确认', icon: '📝', type: 'primary' },
+  { key: '已完成', icon: '✅', type: 'success' },
+  { key: '已取消', icon: '❌', type: 'info' },
 ]
 
-/** 支付方式（后端 expense_records.payment_method 中文值） */
+/** 支付方式（后端 expense_payments.payment_method 中文值） */
 export const PAYMENT_METHODS = ['现金', '微信', '支付宝', '银行卡', '其他']
+
+/** 付款阶段（后端 expense_payments.payment_phase 中文值） */
+export const PAYMENT_PHASES = ['定金', '进度款', '尾款', '全款', '历史付款']
 
 /** 事件类型（6类，后端 events.event_type 中文值） */
 export const EVENT_TYPES = [

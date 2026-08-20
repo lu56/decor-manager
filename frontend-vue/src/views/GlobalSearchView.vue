@@ -80,7 +80,7 @@
                 <span v-if="item.time" class="meta-time">{{ formatDate(item.time) }}</span>
                 <el-tag v-if="item.status" :type="statusTagType(item.status)" size="small" effect="plain">{{ item.status }}</el-tag>
                 <el-tag v-if="item.category" size="small" effect="plain">{{ item.category }}</el-tag>
-                <span v-if="item.amount !== undefined" class="meta-amount">{{ formatMoney(item.amount) }}</span>
+                <span v-if="item.amount !== undefined" class="meta-amount">{{ formatMoney(item.budget_amount ?? item.amount) }}</span>
               </div>
             </div>
           </div>

@@ -169,7 +169,7 @@
                     v-for="(e, i) in ev.expense_summary"
                     :key="i"
                     class="resource-tag"
-                  >{{ e.name }} ¥{{ e.amount }}</span>
+                  >{{ e.name }} ¥{{ e.budget_amount ?? e.amount }}</span>
                   <span v-if="ev.expense_count > 3" class="more-count">+{{ ev.expense_count - 3 }}</span>
                 </div>
               </div>
