@@ -869,7 +869,10 @@ async def get_dashboard_stats(project_id: str) -> dict | None:
     today_actions = _build_today_actions(progress_summary, stage_navigation)
 
     # D9.3: 装修总结报告（复用 archive_summary + expense_summary + image_archive + progress_summary）
-    expense_report = _build_expense_report(expense_summary)
+    # V2.4.3: 新增按阶段 / 按月费用统计
+    expense_by_stage = await _get_expense_by_stage(project_id)
+    expense_by_month = await _get_expense_by_month(project_id)
+    expense_report = _build_expense_report(expense_summary, expense_by_stage, expense_by_month)
     experience = _generate_experience_summary(archive_summary, expense_summary, progress_summary)
     archive_report = _build_archive_report(archive_summary, expense_summary, image_archive, progress_summary, expense_report, experience)
 
@@ -1334,6 +1337,22 @@ async def get_dashboard_summary() -> dict:
             if my_project_status:
                 my_project_status["project_id"] = pid_str
                 my_project_status["project_name"] = recent_active_project["name"]
+                # V2.4.3: 首页资金状态（复用 get_expense_stats，含 V2.4.2 预算字段）
+                try:
+                    from services.expense_service import get_expense_stats
+                    _exp = await get_expense_stats(pid_str)
+                    my_project_status["expense_status"] = {
+                        "total_paid": _exp.get("total_paid", 0),
+                        "unpaid_amount": _exp.get("unpaid_amount", 0),
+                        "total_amount": _exp.get("total_amount", 0),
+                        "total_budget": _exp.get("total_budget", 0),
+                        "budget_total": _exp.get("budget_total"),
+                        "remaining_budget": _exp.get("remaining_budget"),
+                        "budget_usage_rate": _exp.get("budget_usage_rate"),
+                        "budget_status": _exp.get("budget_status"),
+                    }
+                except Exception as e:
+                    logging.warning(f"my_project_status expense_status failed: {e}")
 
         # D9.2: 首页今日行动（复用最近活跃项目的 progress_summary + stage_navigation）
         today_actions = _build_today_actions(my_project_status, stage_navigation) if recent_active_project else []
@@ -1880,7 +1899,64 @@ def _build_today_actions(progress_summary: dict | None,
 #  D9.3 装修复盘与成果沉淀
 # ------------------------------------------------------------------ #
 
-def _build_expense_report(expense_summary: list) -> dict:
+async def _get_expense_by_stage(project_id: str) -> list:
+    """
+    V2.4.3: 按阶段统计费用支出。
+    关联链路：expense_items.event_id → events.stage_id → stage_instances.name
+    口径：actual_amount = paid_amount - refund_amount（缓存字段）
+    """
+    pool = get_pool()
+    async with pool.acquire() as conn:
+        rows = await conn.fetch(f"""
+            SELECT si.name AS stage_name,
+                   COALESCE(SUM(ei.paid_amount - ei.refund_amount), 0) AS amount,
+                   COUNT(ei.id) AS count
+            FROM {_P}.expense_items ei
+            JOIN {_P}.events e ON e.id = ei.event_id
+            JOIN {_P}.stage_instances si ON si.id = e.stage_id
+            WHERE ei.project_id = $1
+            GROUP BY si.name
+            ORDER BY amount DESC
+        """, uuid.UUID(project_id))
+    return [
+        {
+            "stage_name": r["stage_name"],
+            "amount": round(float(r["amount"]), 2),
+            "count": r["count"],
+        }
+        for r in rows
+    ]
+
+
+async def _get_expense_by_month(project_id: str) -> list:
+    """
+    V2.4.3: 按月份统计费用支出（真实付款口径，取 expense_payments.payment_date）。
+    仅统计非退款付款（is_refund = false）。
+    """
+    pool = get_pool()
+    async with pool.acquire() as conn:
+        rows = await conn.fetch(f"""
+            SELECT to_char(ep.payment_date, 'YYYY-MM') AS month,
+                   COALESCE(SUM(ep.amount), 0) AS amount,
+                   COUNT(ep.id) AS count
+            FROM {_P}.expense_payments ep
+            JOIN {_P}.expense_items ei ON ei.id = ep.expense_item_id
+            WHERE ei.project_id = $1
+              AND ep.is_refund = false
+            GROUP BY month
+            ORDER BY month DESC
+        """, uuid.UUID(project_id))
+    return [
+        {
+            "month": r["month"],
+            "amount": round(float(r["amount"]), 2),
+            "count": r["count"],
+        }
+        for r in rows
+    ]
+
+
+def _build_expense_report(expense_summary: list, by_stage: list | None = None, by_month: list | None = None) -> dict:
     """
     D9.3: 费用总结增强
 
@@ -1888,12 +1964,16 @@ def _build_expense_report(expense_summary: list) -> dict:
     - total_amount: 实际总支出（兼容字段，= actual_amount）
     - max_category: 最大支出分类 {name, amount}
     - top5: TOP5 费用分类 [{category, amount, percent}]
+    - by_stage: 按阶段费用统计（V2.4.3）
+    - by_month: 按月份费用统计（V2.4.3）
     """
     if not expense_summary:
         return {
             "total_amount": 0,
             "max_category": None,
             "top5": [],
+            "by_stage": by_stage or [],
+            "by_month": by_month or [],
         }
 
     actual_amount = sum(item.get("actual_amount", 0) for item in expense_summary)
@@ -1922,6 +2002,8 @@ def _build_expense_report(expense_summary: list) -> dict:
         "total_amount": round(actual_amount, 2),  # 返回字段名保持兼容
         "max_category": max_category,
         "top5": top5,
+        "by_stage": by_stage or [],
+        "by_month": by_month or [],
     }
 
 

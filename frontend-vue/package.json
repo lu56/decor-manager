@@ -1,6 +1,6 @@
 {
   "name": "decor-manager-vue",
-  "version": "2.4.1",
+  "version": "2.4.3",
   "description": "新房装修数字管家 - Vue3 前端",
   "private": true,
   "type": "module",

@@ -169,8 +169,13 @@
                     v-for="(e, i) in ev.expense_summary"
                     :key="i"
                     class="resource-tag"
-                  >{{ e.name }} ¥{{ e.budget_amount ?? e.amount }}</span>
+                  >{{ e.name }} {{ formatMoney(e.actual_amount ?? e.paid_amount ?? e.budget_amount ?? e.amount) }}</span>
                   <span v-if="ev.expense_count > 3" class="more-count">+{{ ev.expense_count - 3 }}</span>
+                </div>
+                <!-- 事件费用总额（V2.4.3） -->
+                <div v-else-if="ev.expense_total > 0" class="resource-summary">
+                  <span class="resource-icon">💰</span>
+                  <span class="resource-tag">关联费用合计 {{ formatMoney(ev.expense_total) }}</span>
                 </div>
               </div>
 
@@ -226,7 +231,7 @@ import { imageApi } from '@/api/image'
 import { projectApi } from '@/api/project'
 import { useProjectStore } from '@/stores/project'
 import { EVENT_TYPES, EVENT_SOURCE_MAP } from '@/utils/constants'
-import { safeNumber, formatDateTime, formatDate } from '@/utils/format'
+import { safeNumber, formatDateTime, formatDate, formatMoney } from '@/utils/format'
 import EmptyState from '@/components/EmptyState.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import EventDialog from '@/components/EventDialog.vue'

@@ -129,7 +129,8 @@ async def get_events(project_id: str,
                    e.source, e.ref_id,
                     (SELECT count(*) FROM {_P}.image_assets ia WHERE ia.event_id = e.id) AS image_count,
                     (SELECT count(*) FROM {_P}.material_records mr WHERE mr.event_id = e.id) AS material_count,
-                    (SELECT count(*) FROM {_P}.expense_items ei WHERE ei.event_id = e.id) AS expense_count
+                    (SELECT count(*) FROM {_P}.expense_items ei WHERE ei.event_id = e.id) AS expense_count,
+                    (SELECT COALESCE(SUM(ei2.paid_amount - ei2.refund_amount), 0) FROM {_P}.expense_items ei2 WHERE ei2.event_id = e.id) AS expense_total
             FROM {_P}.events e
             WHERE {where}
             ORDER BY e.event_time DESC

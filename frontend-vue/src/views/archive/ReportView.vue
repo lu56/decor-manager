@@ -115,6 +115,36 @@
             </el-table-column>
           </el-table>
         </div>
+
+        <!-- V2.4.3: 按阶段统计 -->
+        <div v-if="(report.expense?.by_stage || []).length > 0" class="dim-section">
+          <h3 class="dim-title">🏗️ 按阶段统计</h3>
+          <div class="dim-list">
+            <div v-for="(s, i) in report.expense.by_stage" :key="s.stage_name" class="dim-row">
+              <span class="dim-rank">{{ i + 1 }}</span>
+              <span class="dim-name">{{ s.stage_name }}</span>
+              <span class="dim-amount">{{ formatMoney(s.amount) }}</span>
+              <div class="dim-bar-track">
+                <div class="dim-bar-fill" :style="{ width: stageBarPct(s) + '%' }"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- V2.4.3: 按月份统计 -->
+        <div v-if="(report.expense?.by_month || []).length > 0" class="dim-section">
+          <h3 class="dim-title">📅 按月份统计</h3>
+          <div class="dim-list">
+            <div v-for="(m, i) in report.expense.by_month" :key="m.month" class="dim-row">
+              <span class="dim-rank">{{ i + 1 }}</span>
+              <span class="dim-name">{{ m.month }}</span>
+              <span class="dim-amount">{{ formatMoney(m.amount) }}</span>
+              <div class="dim-bar-track">
+                <div class="dim-bar-fill" :style="{ width: monthBarPct(m) + '%' }"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </el-card>
 
       <!-- 4. 问题总结 -->
@@ -208,6 +238,24 @@ const issueRateColor = computed(() => {
   if (r >= 50) return 'var(--el-color-warning)'
   return 'var(--el-color-danger)'
 })
+
+// V2.4.3: 按阶段 / 按月进度条宽度（相对各自最大值）
+const maxStageAmount = computed(() => {
+  const list = report.value.expense?.by_stage || []
+  return list.length > 0 ? Math.max(...list.map(s => s.amount || 0)) : 0
+})
+const maxMonthAmount = computed(() => {
+  const list = report.value.expense?.by_month || []
+  return list.length > 0 ? Math.max(...list.map(m => m.amount || 0)) : 0
+})
+function stageBarPct(s) {
+  if (!maxStageAmount.value) return 0
+  return Math.round((s.amount || 0) / maxStageAmount.value * 100)
+}
+function monthBarPct(m) {
+  if (!maxMonthAmount.value) return 0
+  return Math.round((m.amount || 0) / maxMonthAmount.value * 100)
+}
 
 async function loadReport() {
   loading.value = true
@@ -360,6 +408,72 @@ onMounted(() => {
     min-width: 36px;
     text-align: right;
     font-size: $font-size-xs;
+  }
+}
+
+// V2.4.3: 按阶段 / 按月统计
+.dim-section {
+  margin-top: $spacing-4;
+
+  .dim-title {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    margin-bottom: $spacing-2;
+  }
+}
+
+.dim-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.dim-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: $spacing-2;
+
+  .dim-rank {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: $color-bg;
+    color: $color-text-secondary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-xs;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .dim-name {
+    font-size: $font-size-sm;
+    color: $color-text;
+  }
+
+  .dim-amount {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-text;
+    white-space: nowrap;
+  }
+
+  .dim-bar-track {
+    grid-column: 1 / -1;
+    height: 6px;
+    background: $color-bg;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 2px;
+  }
+
+  .dim-bar-fill {
+    height: 100%;
+    background: $color-primary;
+    border-radius: 3px;
+    transition: width 0.3s ease;
   }
 }
 

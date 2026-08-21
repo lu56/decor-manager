@@ -28,7 +28,7 @@ class Settings(BaseSettings):
 
     # 应用
     APP_ENV: str = "production"
-    APP_VERSION: str = "v2.4.1"
+    APP_VERSION: str = "v2.4.3"
 
     # Schema（生产用 decor_template / decor_project，本地验证可改为 hi_zigong）
     DB_TEMPLATE_SCHEMA: str = "decor_template"

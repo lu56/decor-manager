@@ -84,7 +84,45 @@
         </div>
       </el-card>
 
-      <!-- B. 下一步 -->
+      <!-- B. 资金状态（V2.4.3） -->
+      <el-card v-if="expenseStatus" class="section-card budget-status-card" shadow="never">
+        <template #header>
+          <div class="card-header-flex">
+            <span class="card-title">💰 资金状态</span>
+            <el-button text size="small" @click="router.push({ path: '/expense', query: { project_id: currentProjectId } })">费用详情 ></el-button>
+          </div>
+        </template>
+        <div class="budget-status-grid">
+          <div class="bs-item">
+            <div class="bs-label">已支付</div>
+            <div class="bs-value" style="color: #10b981">{{ formatMoney(expenseStatus.total_paid) }}</div>
+          </div>
+          <div class="bs-item">
+            <div class="bs-label">待支付</div>
+            <div class="bs-value" style="color: #2f6fed">{{ formatMoney(expenseStatus.unpaid_amount) }}</div>
+          </div>
+          <div class="bs-item">
+            <div class="bs-label">预算执行率</div>
+            <div class="bs-value" :style="{ color: budgetRateColor }">
+              <template v-if="hasBudget">{{ budgetUsageRate }}%</template>
+              <template v-else>--</template>
+            </div>
+          </div>
+        </div>
+        <el-progress
+          v-if="hasBudget"
+          :percentage="budgetUsageBar"
+          :color="budgetRateColor"
+          :stroke-width="8"
+          :show-text="false"
+          style="margin-top: 12px"
+        />
+        <div v-if="hasBudget && budgetStatusText" class="budget-risk-tip" :style="{ color: budgetRateColor }">
+          {{ budgetStatusText }}
+        </div>
+      </el-card>
+
+      <!-- C. 下一步 -->
       <NextStepPanel :items="nextStepItems" :project-id="currentProjectId" />
 
       <!-- C. 快速记录 -->
@@ -217,7 +255,7 @@ import StatusBadge from '@/components/StatusBadge.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import KnowledgeAlertCard from '@/components/KnowledgeAlertCard.vue'
 import NextStepPanel from '@/components/NextStepPanel.vue'
-import { formatDate, formatDateTime, safeNumber } from '@/utils/format'
+import { formatDate, formatDateTime, safeNumber, formatMoney } from '@/utils/format'
 import { PROJECT_STATUS, renoTypeText } from '@/utils/constants'
 
 const router = useRouter()
@@ -357,6 +395,31 @@ const stageStatusText = computed(() => {
   if (status === 'in_progress') return '进行中'
   if (status === 'completed') return '已完成'
   return '待开始'
+})
+
+// ===== V2.4.3 资金状态 =====
+const expenseStatus = computed(() => myProjectStatus.value?.expense_status || null)
+const hasBudget = computed(() => {
+  const es = expenseStatus.value
+  return !!(es && es.budget_total != null && es.budget_total !== '')
+})
+const budgetUsageRate = computed(() => {
+  if (!hasBudget.value) return 0
+  return safeNumber(expenseStatus.value?.budget_usage_rate)
+})
+const budgetUsageBar = computed(() => Math.min(Math.max(budgetUsageRate.value, 0), 100))
+const budgetStatus = computed(() => expenseStatus.value?.budget_status || 'normal')
+const budgetRateColor = computed(() => {
+  const map = { normal: '#10b981', approaching: '#f59e0b', over: '#ef4444' }
+  return map[budgetStatus.value] || '#10b981'
+})
+const budgetStatusText = computed(() => {
+  const map = {
+    normal: '预算充足，支出在可控范围',
+    approaching: '接近预算，请注意控制后续支出',
+    over: '已超预算，请检查费用明细',
+  }
+  return map[budgetStatus.value] || ''
 })
 
 // ===== 档案入口配置（6个，继承 D10.1 P2 新增问题管理入口） =====
@@ -500,6 +563,38 @@ onMounted(() => {
       .task-stat-label { font-size: $font-size-xs; color: $color-text-secondary; }
       .task-stat-value { font-size: $font-size-lg; font-weight: 700; }
     }
+  }
+}
+
+// ===== B. 资金状态（V2.4.3） =====
+.budget-status-card {
+  .budget-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-3;
+
+    @include respond-to(mobile) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .bs-item {
+      .bs-label {
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+        margin-bottom: $spacing-1;
+      }
+      .bs-value {
+        font-size: $font-size-xl;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+    }
+  }
+
+  .budget-risk-tip {
+    margin-top: $spacing-2;
+    font-size: $font-size-sm;
+    font-weight: 500;
   }
 }
 
