@@ -42,6 +42,40 @@ class ProjectError(Exception):
 
 
 # ------------------------------------------------------------------ #
+#  项目预算更新（V2.4.2）
+# ------------------------------------------------------------------ #
+
+async def update_project_budget(project_id: str, budget_total) -> dict:
+    """
+    更新项目总预算 projects.budget_total。
+    仅更新预算字段，不触碰其他项目信息。
+    budget_total 允许为 None（清空预算）或 >=0 数值。
+    """
+    if budget_total is not None:
+        try:
+            budget_total = float(budget_total)
+        except (TypeError, ValueError):
+            raise ProjectError(ErrorCode.PARAM_ENUM_INVALID, "budget_total 必须是数字")
+        if budget_total < 0:
+            raise ProjectError(ErrorCode.PARAM_ENUM_INVALID, "budget_total 不能为负数")
+
+    pool = get_pool()
+    async with pool.acquire() as conn:
+        # 校验项目存在
+        exists = await conn.fetchval(
+            f"SELECT 1 FROM {_P}.projects WHERE id = $1",
+            uuid.UUID(project_id))
+        if not exists:
+            raise ProjectError(ErrorCode.RECORD_NOT_FOUND, f"项目不存在: {project_id}")
+
+        await conn.execute(
+            f"UPDATE {_P}.projects SET budget_total = $1, updated_at = now() WHERE id = $2",
+            budget_total, uuid.UUID(project_id))
+
+    return {"id": project_id, "budget_total": budget_total}
+
+
+# ------------------------------------------------------------------ #
 #  项目创建 + 实例化引擎（单事务）
 # ------------------------------------------------------------------ #
 

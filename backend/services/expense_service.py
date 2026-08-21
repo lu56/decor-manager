@@ -475,6 +475,33 @@ async def get_expense_stats(project_id: str) -> dict:
         total_paid = float(summary["total_paid"])
         total_refund = float(summary["total_refund"])
 
+        # V2.4.2：读取项目总预算 projects.budget_total
+        # 注意区分：
+        #   total_budget       = SUM(expense_items.budget_amount)  费用项预算之和
+        #   budget_total       = projects.budget_total             项目级总预算（可为 NULL）
+        proj_row = await conn.fetchrow(
+            f"SELECT budget_total FROM {_P}.projects WHERE id = $1",
+            uuid.UUID(project_id),
+        )
+        budget_total = proj_row["budget_total"] if proj_row else None
+        budget_total = float(budget_total) if budget_total is not None else None
+
+    # 基于项目总预算的派生字段（budget_total 为 NULL 时返回 None，前端做兜底）
+    if budget_total is None:
+        remaining_budget = None
+        budget_usage_rate = None
+        budget_status = None
+    else:
+        remaining_budget = round(budget_total - total_paid, 2)
+        budget_usage_rate = round(total_paid / budget_total * 100, 1) if budget_total > 0 else 0.0
+        # 三态：<80% 正常 / 80%-100% 接近 / >=100% 超出
+        if budget_usage_rate >= 100:
+            budget_status = "over"
+        elif budget_usage_rate >= 80:
+            budget_status = "approaching"
+        else:
+            budget_status = "normal"
+
     return {
         "total": total,
         "total_amount": round(total_actual, 2),
@@ -485,6 +512,11 @@ async def get_expense_stats(project_id: str) -> dict:
         "by_status": by_status,
         "paid_amount": round(total_paid, 2),
         "unpaid_amount": round(max(total_budget - total_paid, 0), 2),
+        # V2.4.2 新增（项目总预算维度）
+        "budget_total": budget_total,
+        "remaining_budget": remaining_budget,
+        "budget_usage_rate": budget_usage_rate,
+        "budget_status": budget_status,
     }
 
 

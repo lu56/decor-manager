@@ -36,13 +36,97 @@
         <el-breadcrumb-item>费用档案</el-breadcrumb-item>
       </el-breadcrumb>
 
-      <!-- 统计卡片 -->
-      <div v-if="stats" class="stat-grid">
-        <StatCard label="费用总数" :value="String(stats.total || 0)" />
-        <StatCard label="预算总额" :value="formatMoney(totalBudget)" color="#f59e0b" />
-        <StatCard label="实际支出" :value="formatMoney(totalActual)" color="#2f6fed" />
-        <StatCard label="已付款" :value="formatMoney(totalPaid)" color="#10b981" />
-      </div>
+      <!-- 资金状态卡（V2.4.2） -->
+      <el-card v-if="stats" shadow="never" class="budget-card">
+        <template #header>
+          <div class="budget-card-header">
+            <span class="card-title">💰 资金状态</span>
+            <el-button
+              v-if="!hasProjectBudget"
+              size="small"
+              type="primary"
+              plain
+              @click="openBudgetDialog"
+            >设置装修预算</el-button>
+            <el-button
+              v-else
+              size="small"
+              text
+              @click="openBudgetDialog"
+            >修改预算</el-button>
+          </div>
+        </template>
+
+        <!-- 未设置预算引导 -->
+        <template v-if="!hasProjectBudget">
+          <div class="budget-empty">
+            <div class="budget-empty-text">请设置装修预算，即可查看预算执行情况</div>
+            <div class="budget-empty-sub">装修预算为空时，将无法计算预算执行率与剩余预算</div>
+          </div>
+        </template>
+
+        <!-- 已设置预算 -->
+        <template v-else>
+          <div class="budget-stats">
+            <div class="budget-stat-item">
+              <div class="budget-stat-label">装修预算</div>
+              <div class="budget-stat-value" style="color: #f59e0b">{{ formatMoney(projectBudget) }}</div>
+            </div>
+            <div class="budget-stat-item">
+              <div class="budget-stat-label">已支付</div>
+              <div class="budget-stat-value" style="color: #10b981">{{ formatMoney(totalPaid) }}</div>
+            </div>
+            <div class="budget-stat-item">
+              <div class="budget-stat-label">待支付</div>
+              <div class="budget-stat-value" style="color: #2f6fed">{{ formatMoney(unpaidAmount) }}</div>
+            </div>
+            <div class="budget-stat-item">
+              <div class="budget-stat-label">剩余预算</div>
+              <div class="budget-stat-value" style="color: #6366f1">{{ formatMoney(remainingBudget) }}</div>
+            </div>
+          </div>
+
+          <!-- 预算执行率进度条 -->
+          <div class="budget-progress">
+            <div class="budget-progress-header">
+              <span>预算执行率</span>
+              <span class="budget-rate" :style="{ color: budgetStatusColor }">{{ budgetUsageRate }}%</span>
+            </div>
+            <el-progress
+              :percentage="budgetUsageBar"
+              :color="budgetStatusColor"
+              :stroke-width="12"
+              :show-text="false"
+            />
+            <div class="budget-status-tip" :style="{ color: budgetStatusColor }">
+              {{ budgetStatusText }}
+            </div>
+          </div>
+        </template>
+
+        <!-- 辅助信息：费用总数 -->
+        <div class="budget-meta">共 {{ stats.total || 0 }} 项费用 · 费用项预算合计 {{ formatMoney(totalBudget) }}</div>
+      </el-card>
+
+      <!-- 预算编辑弹窗 -->
+      <el-dialog v-model="budgetDialogVisible" title="设置装修预算" width="420px" append-to-body>
+        <el-form label-width="90px">
+          <el-form-item label="装修预算">
+            <el-input-number
+              v-model="budgetInput"
+              :min="0"
+              :precision="2"
+              :controls="false"
+              placeholder="请输入装修总预算（元）"
+              style="width: 100%"
+            />
+          </el-form-item>
+        </el-form>
+        <template #footer>
+          <el-button @click="budgetDialogVisible = false">取消</el-button>
+          <el-button type="primary" :loading="budgetSaving" @click="saveBudget">保存</el-button>
+        </template>
+      </el-dialog>
 
       <!-- 费用分析卡片 -->
       <el-card v-if="categoryAnalysis.length > 0" shadow="never" class="analysis-card">
@@ -67,10 +151,17 @@
           <div v-for="cat in categoryAnalysis" :key="cat.category" class="cat-bar-item">
             <div class="cat-bar-header">
               <span class="cat-bar-name">{{ getCategoryIcon(cat.category) }} {{ cat.category }}</span>
-              <span class="cat-bar-amount">{{ formatMoney(cat.actual_amount) }} ({{ getPct(cat.actual_amount) }}%) · {{ cat.count }}笔</span>
+              <span class="cat-bar-amount">
+                <template v-if="cat.budget_amount > 0">
+                  实际 {{ formatMoney(cat.actual_amount) }} / 预算 {{ formatMoney(cat.budget_amount) }} · {{ getCatUsageRate(cat) }}%
+                </template>
+                <template v-else>
+                  {{ formatMoney(cat.actual_amount) }} ({{ getPct(cat.actual_amount) }}%) · {{ cat.count }}笔
+                </template>
+              </span>
             </div>
             <div class="cat-bar-track">
-              <div class="cat-bar-fill" :style="{ width: getBarPct(cat.actual_amount) + '%' }"></div>
+              <div class="cat-bar-fill" :style="{ width: getCatBarPct(cat) + '%', background: getCatBarColor(cat) }"></div>
             </div>
           </div>
         </div>
@@ -212,7 +303,6 @@ import { EXPENSE_CATEGORIES, EXPENSE_STATUSES } from '@/utils/constants'
 import { formatMoney, formatDate, safeNumber } from '@/utils/format'
 import EmptyState from '@/components/EmptyState.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
-import StatCard from '@/components/StatCard.vue'
 import ExpenseDialog from '@/components/ExpenseDialog.vue'
 import PaymentDialog from '@/components/PaymentDialog.vue'
 
@@ -259,6 +349,69 @@ const totalBudget = computed(() => safeNumber(stats.value?.total_budget ?? stats
 const totalActual = computed(() => safeNumber(stats.value?.total_actual ?? stats.value?.total_amount ?? stats.value?.actual_amount))
 const totalPaid = computed(() => safeNumber(stats.value?.total_paid ?? stats.value?.paid_amount))
 
+// ===== V2.4.2 资金状态 =====
+// 项目总预算（projects.budget_total），可能为 NULL（未设置）
+const projectBudget = computed(() => safeNumber(stats.value?.budget_total))
+const hasProjectBudget = computed(() => {
+  return stats.value?.budget_total != null && stats.value?.budget_total !== ''
+})
+const remainingBudget = computed(() => {
+  if (!hasProjectBudget.value) return 0
+  return safeNumber(stats.value?.remaining_budget)
+})
+const budgetUsageRate = computed(() => {
+  if (!hasProjectBudget.value) return 0
+  return safeNumber(stats.value?.budget_usage_rate)
+})
+// 进度条百分比（el-progress 要求 0-100）
+const budgetUsageBar = computed(() => {
+  const rate = budgetUsageRate.value
+  return Math.min(Math.max(rate, 0), 100)
+})
+const budgetStatus = computed(() => stats.value?.budget_status || 'normal')
+const budgetStatusColor = computed(() => {
+  const map = { normal: '#10b981', approaching: '#f59e0b', over: '#ef4444' }
+  return map[budgetStatus.value] || '#10b981'
+})
+const budgetStatusText = computed(() => {
+  const map = {
+    normal: '正常：预算充足',
+    approaching: '接近预算：请注意控制后续支出',
+    over: '已超预算：请检查费用明细',
+  }
+  return map[budgetStatus.value] || ''
+})
+// 待支付（费用项维度，保持与已有 unpaid_amount 口径一致）
+const unpaidAmount = computed(() => safeNumber(stats.value?.unpaid_amount))
+
+// 预算编辑弹窗
+const budgetDialogVisible = ref(false)
+const budgetInput = ref(null)
+const budgetSaving = ref(false)
+
+function openBudgetDialog() {
+  budgetInput.value = stats.value?.budget_total ?? null
+  budgetDialogVisible.value = true
+}
+
+async function saveBudget() {
+  if (budgetInput.value == null || budgetInput.value < 0) {
+    ElMessage.warning('请输入有效的装修预算')
+    return
+  }
+  budgetSaving.value = true
+  try {
+    await projectApi.updateBudget(projectId.value, budgetInput.value)
+    ElMessage.success('装修预算已保存')
+    budgetDialogVisible.value = false
+    await loadData()
+  } catch {
+    ElMessage.error('保存失败，请重试')
+  } finally {
+    budgetSaving.value = false
+  }
+}
+
 // 费用分析计算
 const categoryAnalysis = computed(() => {
   const cats = stats.value?.by_category
@@ -285,6 +438,30 @@ function getPct(amount) {
 function getBarPct(amount) {
   if (maxCatAmount.value === 0) return 0
   return Math.round(safeNumber(amount) / maxCatAmount.value * 100)
+}
+
+// V2.4.2：分类预算执行率（预算>0 时展示）
+function getCatUsageRate(cat) {
+  const budget = safeNumber(cat.budget_amount)
+  if (budget <= 0) return 0
+  return Math.round(safeNumber(cat.actual_amount) / budget * 100)
+}
+
+// V2.4.2：分类进度条宽度（有预算用执行率，无预算用实际占比）
+function getCatBarPct(cat) {
+  const budget = safeNumber(cat.budget_amount)
+  if (budget > 0) return Math.min(Math.max(getCatUsageRate(cat), 0), 100)
+  return getBarPct(cat.actual_amount)
+}
+
+// V2.4.2：分类进度条颜色（按预算执行率三态）
+function getCatBarColor(cat) {
+  const budget = safeNumber(cat.budget_amount)
+  if (budget <= 0) return '#2f6fed'
+  const rate = getCatUsageRate(cat)
+  if (rate >= 100) return '#ef4444'
+  if (rate >= 80) return '#f59e0b'
+  return '#10b981'
 }
 
 function getCategoryIcon(cat) {
@@ -403,13 +580,87 @@ onMounted(() => {
 .loading-wrapper { padding: $spacing-6; }
 .page-breadcrumb { margin-bottom: $spacing-2; }
 
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: $spacing-2;
+.budget-card {
+  .budget-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
-  @include respond-to(mobile) {
-    grid-template-columns: repeat(2, 1fr);
+    .card-title { font-weight: 600; }
+  }
+
+  .budget-empty {
+    padding: $spacing-4;
+    text-align: center;
+    background: $color-bg-secondary;
+    border-radius: $radius-sm;
+
+    .budget-empty-text {
+      font-size: $font-size;
+      font-weight: 600;
+      color: $color-text;
+    }
+    .budget-empty-sub {
+      margin-top: $spacing-1;
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+    }
+  }
+
+  .budget-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-3;
+
+    @include respond-to(mobile) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .budget-stat-item {
+      .budget-stat-label {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        margin-bottom: $spacing-1;
+      }
+      .budget-stat-value {
+        font-size: $font-size-2xl;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+    }
+  }
+
+  .budget-progress {
+    margin-top: $spacing-4;
+    padding: $spacing-3;
+    background: $color-bg-secondary;
+    border-radius: $radius-sm;
+
+    .budget-progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: $spacing-2;
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+
+      .budget-rate {
+        font-size: $font-size-lg;
+        font-weight: 700;
+      }
+    }
+
+    .budget-status-tip {
+      margin-top: $spacing-2;
+      font-size: $font-size-sm;
+      font-weight: 500;
+    }
+  }
+
+  .budget-meta {
+    margin-top: $spacing-3;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
   }
 }
 

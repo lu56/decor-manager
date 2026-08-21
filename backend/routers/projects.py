@@ -9,7 +9,7 @@ from fastapi import APIRouter, Request
 from pydantic import BaseModel, Field
 from typing import Optional
 from models.common import success, error, ErrorCode
-from services.project_service import create_project, get_project_list, get_project_detail, get_dashboard_stats, delete_project, ProjectError
+from services.project_service import create_project, get_project_list, get_project_detail, get_dashboard_stats, delete_project, update_project_budget, ProjectError
 
 router = APIRouter(prefix="/api/projects", tags=["projects"])
 
@@ -83,6 +83,26 @@ async def get_project_detail_route(project_id: str):
         return error(
             ErrorCode.DATABASE_ERROR,
             f"查询失败: {str(e)}",
+            http_status=500,
+        )
+
+
+class UpdateBudgetReq(BaseModel):
+    budget_total: Optional[float] = None
+
+
+@router.patch("/{project_id}/budget")
+async def update_project_budget_route(project_id: str, req: UpdateBudgetReq):
+    """更新项目总预算（V2.4.2）"""
+    try:
+        result = await update_project_budget(project_id, req.budget_total)
+        return success(data=result, msg="预算已更新")
+    except ProjectError as e:
+        return error(e.code, e.msg)
+    except Exception as e:
+        return error(
+            ErrorCode.DATABASE_ERROR,
+            f"预算更新失败: {str(e)}",
             http_status=500,
         )
 
