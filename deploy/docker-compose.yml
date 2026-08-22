@@ -1,0 +1,40 @@
+# ================================================================
+# 群晖 NAS 部署配置（docker-compose）
+# 用法：SSH 到 NAS，放到目标目录，先创建 .env 再启动
+# ================================================================
+
+version: "3.8"
+
+services:
+  decor-assistant:
+    image: lu56/decor-manager:latest
+    container_name: decor-assistant
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - APP_ENV=production
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data                  # 模板JSON文件挂载
+      - ./decor-data:/app/decor-data      # 装修图片存储挂载
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - decor-net
+
+networks:
+  decor-net:
+    driver: bridge

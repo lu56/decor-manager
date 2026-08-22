@@ -26,6 +26,13 @@ tmp/
 *.log
 
 frontend-vue/node_modules/
+frontend-vue/dist/
 frontend-vue/.temp-vite-stderr.txt
 frontend-vue/.temp-vite-stdout.txt
 backend/decor-data/
+
+# Docker
+*.local
+
+# 临时测试文件
+temp_*.py

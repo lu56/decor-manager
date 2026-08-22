@@ -1,3 +1,23 @@
+# ================================================================
+# 多阶段构建：Node 编译 Vue3 → Python 运行
+# ================================================================
+
+# ---------- 阶段 1：构建前端 ----------
+FROM node:20-slim AS frontend-builder
+
+WORKDIR /build
+
+# 先复制 package 文件，利用 Docker 层缓存
+COPY frontend-vue/package.json frontend-vue/package-lock.json ./
+
+RUN npm ci
+
+# 复制前端源码并构建
+COPY frontend-vue/ ./
+
+RUN npm run build
+
+# ---------- 阶段 2：Python 运行时 ----------
 FROM python:3.12-slim
 
 WORKDIR /app
@@ -12,10 +32,10 @@ COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # 复制后端代码
-COPY backend/ .
+COPY backend/ ./
 
-# 复制前端静态文件（frontend/ 是源目录，映射到容器的 static/）
-COPY frontend/ ./static/
+# 从阶段 1 复制 Vue3 构建产物到 static/ 目录
+COPY --from=frontend-builder /build/dist ./static
 
 # D8.1 装修图片存储目录（挂载到 NAS volume）
 ENV DECOR_DATA_ROOT=/app/decor-data

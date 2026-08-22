@@ -6,7 +6,12 @@ import { execSync } from 'child_process'
 
 // 构建时注入版本号和 Git 短哈希
 const pkg = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf-8'))
-const gitHash = execSync('git rev-parse --short HEAD', { encoding: 'utf-8' }).trim()
+let gitHash = 'unknown'
+try {
+  gitHash = execSync('git rev-parse --short HEAD', { encoding: 'utf-8' }).trim()
+} catch {
+  // Docker 多阶段构建时可能无 .git 目录，降级为占位符
+}
 
 export default defineConfig({
   plugins: [vue()],

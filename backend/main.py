@@ -10,7 +10,6 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import RedirectResponse
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
@@ -79,16 +78,6 @@ app.include_router(expenses.router)
 app.include_router(knowledge.router)
 app.include_router(search.router)
 
-# 前端入口重定向（pages/ 子目录结构适配）
-@app.get("/", include_in_schema=False)
-async def root_redirect():
-    return RedirectResponse(url="/pages/index.html", status_code=302)
-
-@app.get("/login.html", include_in_schema=False)
-async def login_redirect():
-    return RedirectResponse(url="/pages/login.html", status_code=302)
-
-
 # D8.6 首页跨项目汇总统计
 @app.get("/api/dashboard/summary", tags=["dashboard"])
 async def get_dashboard_summary_route():
@@ -114,5 +103,5 @@ async def get_smart_suggestions_route(project_id: str):
     except Exception as e:
         return error(ErrorCode.DATABASE_ERROR, f"智能建议查询失败: {str(e)}", http_status=500)
 
-# 静态文件（前端）
+# 静态文件（前端 Vue3 SPA）— 必须放在所有 API 路由之后
 app.mount("/", StaticFiles(directory="static", html=True), name="static")
