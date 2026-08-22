@@ -7,7 +7,7 @@ version: "3.8"
 
 services:
   decor-assistant:
-    image: lu56/decor-manager:latest
+    image: viplu56/decor-manager:latest
     container_name: decor-assistant
     restart: unless-stopped
     ports:
