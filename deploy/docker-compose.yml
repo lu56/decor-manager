@@ -1,6 +1,7 @@
 # ================================================================
-# 群晖 NAS 部署配置（docker-compose）
-# 用法：SSH 到 NAS，放到目标目录，先创建 .env 再启动
+# 群晖 NAS 部署配置（docker-compose，环境变量内联，无需 .env）
+# 用法：SSH 到 NAS → cd 到本目录 → docker compose up -d
+# 注意：DB_PASSWORD 和 API_KEY 请改成你的真实生产值
 # ================================================================
 
 version: "3.8"
@@ -11,16 +12,32 @@ services:
     container_name: decor-assistant
     restart: unless-stopped
     ports:
-      - "8000:8000"
-    env_file:
-      - .env
+      - "4000:8000"
     environment:
-      - APP_ENV=production
+      # 数据库（NAS 上若 PG 在宿主机，用 host.docker.internal）
+      DB_HOST: host.docker.internal
+      DB_PORT: 15432
+      DB_NAME: zgstat
+      DB_USER: hi_zigong
+      DB_PASSWORD: <你的生产数据库密码>
+      # 连接池
+      DB_POOL_MIN: 2
+      DB_POOL_MAX: 10
+      # 认证（生产务必改强随机串）
+      API_KEY: K7x9#mQ2!vL8@pW4$nR5&zT3*uY6^hJ1
+      # CORS
+      CORS_ORIGINS: "*"
+      # Schema
+      DB_TEMPLATE_SCHEMA: decor_template
+      DB_PROJECT_SCHEMA: decor_project
+      # 应用
+      APP_ENV: production
+      APP_VERSION: v2.4.3
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
-      - ./data:/app/data                  # 模板JSON文件挂载
-      - ./decor-data:/app/decor-data      # 装修图片存储挂载
+      - /volume1/docker/decor-manager/data:/app/data          # 模板JSON文件挂载
+      - /volume1/docker/decor-manager/decor-data:/app/decor-data   # 装修图片存储挂载
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
       interval: 30s
