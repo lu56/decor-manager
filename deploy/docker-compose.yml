@@ -19,12 +19,12 @@ services:
       DB_PORT: 15432
       DB_NAME: zgstat
       DB_USER: hi_zigong
-      DB_PASSWORD: <你的生产数据库密码>
+      DB_PASSWORD: "<你的生产数据库密码>"
       # 连接池
       DB_POOL_MIN: 2
       DB_POOL_MAX: 10
-      # 认证（生产务必改强随机串）
-      API_KEY: K7x9#mQ2!vL8@pW4$nR5&zT3*uY6^hJ1
+      # 认证（生产务必改强随机串；不要含 $ 符号，否则会被 compose 插值吃掉）
+      API_KEY: "Decor2026a7F3kQ9mZ2pL5wR8tY4nB6"
       # CORS
       CORS_ORIGINS: "*"
       # Schema
