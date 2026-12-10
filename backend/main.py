@@ -16,7 +16,7 @@ from fastapi.responses import JSONResponse
 from config import settings
 from database import init_pool, close_pool
 from middleware.auth import APIKeyMiddleware
-from routers import init, templates, projects, stages, tasks, checklists, issues, images, events, materials, expenses, knowledge, search, auth
+from routers import init, templates, projects, stages, tasks, checklists, issues, images, events, materials, expenses, knowledge, search, auth, payouts
 from services.project_service import get_dashboard_summary, get_smart_suggestions
 
 
@@ -78,6 +78,8 @@ app.include_router(materials.router)
 app.include_router(expenses.router)
 app.include_router(knowledge.router)
 app.include_router(search.router)
+# V2.6.0 支出台账独立子系统（认证在路由内自理）
+app.include_router(payouts.router)
 
 # D8.6 首页跨项目汇总统计
 @app.get("/api/dashboard/summary", tags=["dashboard"])

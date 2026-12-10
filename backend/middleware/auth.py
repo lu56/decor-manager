@@ -41,6 +41,10 @@ class APIKeyMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         path = request.url.path
 
+        # V2.6.0 支出台账独立子系统：/api/payout/* 由 payouts 路由内自建鉴权，本中间件整体放行
+        if path.startswith("/api/payout"):
+            return await call_next(request)
+
         # 静态文件（非 /api）与公开接口免认证
         if not path.startswith("/api") or path in PUBLIC_PATHS:
             return await call_next(request)

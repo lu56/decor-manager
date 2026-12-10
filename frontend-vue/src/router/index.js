@@ -9,6 +9,19 @@ const routes = [
     component: () => import('@/views/LoginView.vue'),
     meta: { title: '登录', public: true },
   },
+  // V2.6.0 支出台账独立子系统（独立布局/独立登录/独立账号，与主系统零关联）
+  {
+    path: '/payout',
+    name: 'Payout',
+    component: () => import('@/payout/views/PayoutView.vue'),
+    meta: { title: '支出台账', payout: true },
+  },
+  {
+    path: '/payout/login',
+    name: 'PayoutLogin',
+    component: () => import('@/payout/views/PayoutLogin.vue'),
+    meta: { title: '台账登录', payout: true },
+  },
   {
     path: '/',
     component: DefaultLayout,
@@ -39,9 +52,9 @@ const router = createRouter({
   routes,
 })
 
-// V2.5.0 路由守卫：非公开页面需登录；登录态只查一次，后续靠 401 兜底
+// V2.5.0 路由守卫：非公开页面需登录；V2.6.0 payout 子系统自带鉴权（页面内 checkSession），主系统守卫不干涉
 router.beforeEach(async (to) => {
-  if (to.meta.public) return true
+  if (to.meta.public || to.meta.payout) return true
   const { useAuthStore } = await import('@/stores/auth')
   const auth = useAuthStore()
   if (!auth.loginChecked) {
