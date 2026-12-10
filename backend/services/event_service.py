@@ -33,8 +33,8 @@ class EventError(Exception):
 
 async def create_event(project_id: str, stage_id: str | None, task_id: str | None,
                        event_type: str, title: str, description: str | None,
-                       event_time: str | None) -> dict:
-    """创建装修事件"""
+                       event_time: str | None, operator: str | None = None) -> dict:
+    """创建装修事件（V2.5.0 operator 留痕）"""
     if event_type not in EVENT_TYPES:
         raise EventError(ErrorCode.PARAM_ENUM_INVALID,
                          f"无效事件类型: {event_type}，可选: {', '.join(EVENT_TYPES)}")
@@ -77,15 +77,15 @@ async def create_event(project_id: str, stage_id: str | None, task_id: str | Non
 
         row = await conn.fetchrow(f"""
             INSERT INTO {_P}.events
-                (project_id, stage_id, task_id, event_type, title, description, event_time)
-            VALUES ($1, $2, $3, $4, $5, $6, COALESCE($7, now()))
+                (project_id, stage_id, task_id, event_type, title, description, event_time, operator)
+            VALUES ($1, $2, $3, $4, $5, $6, COALESCE($7, now()), $8)
             RETURNING id, project_id, stage_id, task_id, event_type, title,
-                      description, event_time, created_at, source, ref_id
+                      description, event_time, created_at, source, ref_id, operator
         """,
             uuid.UUID(project_id),
             uuid.UUID(stage_id) if stage_id else None,
             uuid.UUID(task_id) if task_id else None,
-            event_type, title, description, parsed_time,
+            event_type, title, description, parsed_time, operator,
         )
 
     return _row_to_dict(row)

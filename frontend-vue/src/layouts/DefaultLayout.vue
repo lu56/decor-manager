@@ -47,6 +47,15 @@
           </el-tooltip>
 
           <span class="version-badge">v{{ appVersion }} <span class="git-hash">{{ gitHash }}</span></span>
+
+          <!-- V2.5.0 当前登录用户 -->
+          <el-tooltip :content="'当前登录：' + (authStore.displayName || '未登录')" placement="bottom" :show-after="300">
+            <span class="user-badge">
+              <el-icon :size="14"><User /></el-icon>
+              {{ authStore.displayName || '未登录' }}
+            </span>
+          </el-tooltip>
+
           <el-button text @click="handleLogout">
             <el-icon><SwitchButton /></el-icon>
             退出
@@ -182,8 +191,9 @@ watch(() => route.path, () => {
 })
 
 function handleLogout() {
-  authStore.logout()
-  router.push('/home')
+  // V2.5.0：调后端清除 Cookie 后回登录页
+  authStore.doLogout()
+  router.push('/login')
 }
 </script>
 
@@ -263,6 +273,18 @@ function handleLogout() {
       opacity: 0.6;
       font-family: monospace;
     }
+  }
+
+  // V2.5.0 当前登录用户标识
+  .user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    padding: 2px 8px;
+    border-radius: $radius-sm;
+    background: $color-bg-secondary;
   }
 
   @include respond-to(mobile) {

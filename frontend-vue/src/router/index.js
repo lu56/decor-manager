@@ -2,6 +2,13 @@ import { createRouter, createWebHistory } from 'vue-router'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 
 const routes = [
+  // V2.5.0 登录页（无布局，独立页面）
+  {
+    path: '/login',
+    name: 'Login',
+    component: () => import('@/views/LoginView.vue'),
+    meta: { title: '登录', public: true },
+  },
   {
     path: '/',
     component: DefaultLayout,
@@ -30,6 +37,24 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
+})
+
+// V2.5.0 路由守卫：非公开页面需登录；登录态只查一次，后续靠 401 兜底
+router.beforeEach(async (to) => {
+  if (to.meta.public) return true
+  const { useAuthStore } = await import('@/stores/auth')
+  const auth = useAuthStore()
+  if (!auth.loginChecked) {
+    try {
+      const s = await auth.checkSession()
+      if (!s.loggedIn) return { name: 'Login' }
+    } catch {
+      // 后端不可用时放行（可能还在启动），由页面请求的 401 兜底
+    }
+  } else if (!auth.isAuthenticated) {
+    return { name: 'Login' }
+  }
+  return true
 })
 
 // 设置页面标题

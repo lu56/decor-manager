@@ -249,6 +249,9 @@
           <el-table-column label="付款对象" width="130">
             <template #default="{ row }">{{ row.payee || '-' }}</template>
           </el-table-column>
+          <el-table-column label="记录人" width="90">
+            <template #default="{ row }">{{ row.operator || '-' }}</template>
+          </el-table-column>
           <el-table-column label="操作" width="140" fixed="right">
             <template #default="{ row }">
               <el-button size="small" @click="showPayments(row)">💰</el-button>

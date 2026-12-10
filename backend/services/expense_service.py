@@ -61,10 +61,11 @@ class ExpenseError(Exception):
 #  费用项目 CRUD
 # ================================================================== #
 
-async def create_expense(project_id: str, data: dict) -> dict:
+async def create_expense(project_id: str, data: dict, operator: str | None = None) -> dict:
     """
     创建费用项目（expense_items）。
     事务内完成：INSERT expense_items → 内联创建 events → 回填 event_id。
+    V2.5.0：operator 留痕（未传时 NULL，兼容旧调用）
     """
     category = data.get("category", "")
     if category not in EXPENSE_CATEGORIES:
@@ -119,10 +120,10 @@ async def create_expense(project_id: str, data: dict) -> dict:
             row = await conn.fetchrow(f"""
                 INSERT INTO {_P}.expense_items
                     (project_id, event_id, material_id, name, category,
-                     budget_amount, paid_amount, refund_amount, status, remark)
-                VALUES ($1, $2, $3, $4, $5, $6, 0, 0, $7, $8)
+                     budget_amount, paid_amount, refund_amount, status, remark, operator)
+                VALUES ($1, $2, $3, $4, $5, $6, 0, 0, $7, $8, $9)
                 RETURNING id, project_id, event_id, material_id, name, category,
-                          budget_amount, paid_amount, refund_amount, status, remark,
+                          budget_amount, paid_amount, refund_amount, status, remark, operator,
                           created_at, updated_at
             """,
                 uuid.UUID(project_id),
@@ -133,6 +134,7 @@ async def create_expense(project_id: str, data: dict) -> dict:
                 budget_amount,
                 status,
                 data.get("remark"),
+                operator,
             )
 
             expense_item_id = str(row["id"])
@@ -146,12 +148,12 @@ async def create_expense(project_id: str, data: dict) -> dict:
 
             event_row = await conn.fetchrow(f"""
                 INSERT INTO {_P}.events
-                    (project_id, event_type, title, description, event_time, source, ref_id)
-                VALUES ($1, $2, $3, $4, now(), $5, $6)
+                    (project_id, event_type, title, description, event_time, source, ref_id, operator)
+                VALUES ($1, $2, $3, $4, now(), $5, $6, $7)
                 RETURNING id
             """,
                 uuid.UUID(project_id), "费用", event_title, event_desc,
-                "expense", uuid.UUID(expense_item_id),
+                "expense", uuid.UUID(expense_item_id), operator,
             )
 
             # 3. 若未指定 event_id，回填自动创建的事件
@@ -214,7 +216,7 @@ async def get_expenses(project_id: str,
         rows = await conn.fetch(f"""
             SELECT id, project_id, event_id, material_id, name, category,
                    budget_amount, paid_amount, refund_amount, status, remark,
-                   created_at, updated_at
+                   created_at, updated_at, operator
             FROM {_P}.expense_items
             WHERE {where}
             ORDER BY updated_at DESC, created_at DESC
@@ -232,7 +234,7 @@ async def get_expense_detail(expense_id: str) -> dict | None:
         row = await conn.fetchrow(f"""
             SELECT id, project_id, event_id, material_id, name, category,
                    budget_amount, paid_amount, refund_amount, status, remark,
-                   created_at, updated_at
+                   created_at, updated_at, operator
             FROM {_P}.expense_items
             WHERE id = $1
         """, uuid.UUID(expense_id))
@@ -245,7 +247,7 @@ async def get_expense_detail(expense_id: str) -> dict | None:
         # 查询付款流水
         pay_rows = await conn.fetch(f"""
             SELECT id, amount, payment_phase, payment_date, payment_method,
-                   is_refund, remark, created_at, updated_at
+                   is_refund, remark, created_at, updated_at, operator
             FROM {_P}.expense_payments
             WHERE expense_item_id = $1
             ORDER BY payment_date DESC, created_at DESC
@@ -524,10 +526,11 @@ async def get_expense_stats(project_id: str) -> dict:
 #  付款流水 CRUD
 # ================================================================== #
 
-async def create_payment(expense_item_id: str, data: dict) -> dict:
+async def create_payment(expense_item_id: str, data: dict, operator: str | None = None) -> dict:
     """
     创建付款流水（expense_payments），事务包裹。
     事务内完成：INSERT expense_payments → 内联创建 events → _recalc_paid_amount。
+    V2.5.0：operator 留痕
     """
     amount = data.get("amount")
     if amount is None:
@@ -583,10 +586,10 @@ async def create_payment(expense_item_id: str, data: dict) -> dict:
             row = await conn.fetchrow(f"""
                 INSERT INTO {_P}.expense_payments
                     (project_id, expense_item_id, amount, payment_phase,
-                     payment_date, payment_method, is_refund, remark)
-                VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+                     payment_date, payment_method, is_refund, remark, operator)
+                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
                 RETURNING id, project_id, expense_item_id, amount, payment_phase,
-                          payment_date, payment_method, is_refund, remark,
+                          payment_date, payment_method, is_refund, remark, operator,
                           created_at, updated_at
             """,
                 proj_id,
@@ -597,6 +600,7 @@ async def create_payment(expense_item_id: str, data: dict) -> dict:
                 payment_method,
                 is_refund,
                 data.get("remark"),
+                operator,
             )
 
             payment_id = str(row["id"])
@@ -607,13 +611,13 @@ async def create_payment(expense_item_id: str, data: dict) -> dict:
 
             await conn.fetchrow(f"""
                 INSERT INTO {_P}.events
-                    (project_id, event_type, title, description, event_time, source, ref_id)
-                    VALUES ($1, $2, $3, $4, now(), $5, $6)
+                    (project_id, event_type, title, description, event_time, source, ref_id, operator)
+                    VALUES ($1, $2, $3, $4, now(), $5, $6, $7)
                     ON CONFLICT DO NOTHING
                     RETURNING id
             """,
                 proj_id, event_type, event_title, None,
-                "expense_payment", uuid.UUID(payment_id),
+                "expense_payment", uuid.UUID(payment_id), operator,
             )
 
             # 3. 全量重算 paid_amount / refund_amount

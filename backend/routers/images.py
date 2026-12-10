@@ -6,7 +6,7 @@ routers/images.py - 图片档案路由
 """
 
 import os
-from fastapi import APIRouter, UploadFile, File, Form, Query
+from fastapi import APIRouter, UploadFile, File, Form, Query, Request
 from fastapi.responses import FileResponse
 from typing import Optional
 
@@ -17,6 +17,7 @@ from services.image_service import (
     update_image, delete_image, get_image_stats,
     get_file_path, ImageError,
 )
+from utils.request_user import get_operator
 
 router = APIRouter(tags=["images"])
 
@@ -26,6 +27,7 @@ MAX_UPLOAD_SIZE = 20 * 1024 * 1024
 
 @router.post("/api/projects/{project_id}/images/upload")
 async def upload_image_route(
+    request: Request,
     project_id: str,
     file: UploadFile = File(...),
     category: str = Form(...),
@@ -36,7 +38,7 @@ async def upload_image_route(
     description: Optional[str] = Form(default=None),
     taken_time: Optional[str] = Form(default=None),
 ):
-    """上传装修图片"""
+    """上传装修图片（V2.5.0 记录人留痕）"""
     try:
         file_data = await file.read()
         if len(file_data) > MAX_UPLOAD_SIZE:
@@ -55,6 +57,7 @@ async def upload_image_route(
             event_id=event_id,
             description=description,
             taken_time=taken_time,
+            operator=get_operator(request),
         )
         return success(data=result, msg="图片上传成功")
 

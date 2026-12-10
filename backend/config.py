@@ -22,13 +22,15 @@ class Settings(BaseSettings):
 
     # 认证
     API_KEY: str = ""
+    # JWT 签名密钥（V2.5.0；未配置时基于 API_KEY 派生）
+    JWT_SECRET: str = ""
 
     # CORS
     CORS_ORIGINS: str = "*"
 
     # 应用
     APP_ENV: str = "production"
-    APP_VERSION: str = "v2.4.3"
+    APP_VERSION: str = "v2.5.0"
 
     # Schema（生产用 decor_template / decor_project，本地验证可改为 hi_zigong）
     DB_TEMPLATE_SCHEMA: str = "decor_template"

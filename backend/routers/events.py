@@ -5,7 +5,7 @@ routers/events.py - 装修事件档案路由
 依据：D8 开发任务 — 装修事件档案模块
 """
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Request
 from typing import Optional
 
 from models.common import success, error, ErrorCode
@@ -14,13 +14,14 @@ from services.event_service import (
     create_event, get_events, get_event_detail,
     update_event, delete_event, get_event_stats, get_event_timeline, EventError,
 )
+from utils.request_user import get_operator
 
 router = APIRouter(tags=["events"])
 
 
 @router.post("/api/projects/{project_id}/events")
-async def create_event_route(project_id: str, req: CreateEventReq):
-    """创建装修事件"""
+async def create_event_route(request: Request, project_id: str, req: CreateEventReq):
+    """创建装修事件（V2.5.0 记录人留痕）"""
     try:
         result = await create_event(
             project_id=project_id,
@@ -30,6 +31,7 @@ async def create_event_route(project_id: str, req: CreateEventReq):
             title=req.title,
             description=req.description,
             event_time=req.event_time,
+            operator=get_operator(request),
         )
         return success(data=result, msg="事件创建成功")
     except EventError as e:

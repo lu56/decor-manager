@@ -6,7 +6,7 @@ routers/expenses.py - 费用档案路由
       V2.4.1 费用档案升级 — expense_items + expense_payments 双表模型
 """
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Request
 from typing import Optional
 
 from models.common import success, error, ErrorCode
@@ -19,6 +19,7 @@ from services.expense_service import (
     update_expense, delete_expense, get_expense_stats, ExpenseError,
     create_payment, update_payment, delete_payment, get_payments,
 )
+from utils.request_user import get_operator
 
 router = APIRouter(tags=["expenses"])
 
@@ -28,14 +29,14 @@ router = APIRouter(tags=["expenses"])
 # ---------------------------------------------------------------------------
 
 @router.post("/api/projects/{project_id}/expenses")
-async def create_expense_route(project_id: str, req: CreateExpenseReq):
-    """创建费用记录"""
+async def create_expense_route(request: Request, project_id: str, req: CreateExpenseReq):
+    """创建费用记录（V2.5.0 记录人留痕）"""
     try:
         data = req.model_dump()
         # 兼容旧前端：amount → budget_amount
         if "budget_amount" not in data or data["budget_amount"] is None:
             data["budget_amount"] = data.pop("amount", None)
-        result = await create_expense(project_id, data)
+        result = await create_expense(project_id, data, operator=get_operator(request))
         return success(data=result, msg="费用记录创建成功")
     except ExpenseError as e:
         return error(e.code, e.msg)
@@ -118,10 +119,10 @@ async def delete_expense_route(expense_id: str):
 # ---------------------------------------------------------------------------
 
 @router.post("/api/expenses/{expense_id}/payments")
-async def create_payment_route(expense_id: str, req: CreatePaymentReq):
-    """创建付款流水"""
+async def create_payment_route(request: Request, expense_id: str, req: CreatePaymentReq):
+    """创建付款流水（V2.5.0 记录人留痕）"""
     try:
-        result = await create_payment(expense_id, req.model_dump())
+        result = await create_payment(expense_id, req.model_dump(), operator=get_operator(request))
         return success(data=result, msg="付款流水创建成功")
     except ExpenseError as e:
         return error(e.code, e.msg)

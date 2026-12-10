@@ -77,9 +77,10 @@ async def upload_image(project_id: str, file_name: str, file_data: bytes,
                        event_id: str | None = None,
                        description: str | None = None,
                        taken_time: str | None = None,
-                       tags: list | None = None) -> dict:
+                       tags: list | None = None,
+                       operator: str | None = None) -> dict:
     """
-    上传图片：
+    上传图片（V2.5.0 operator 留痕）：
     1. 校验文件类型
     2. 保存到 NAS 目录 decor-data/{project_id}/images/{category_dir}/
     3. 元数据写入 image_assets 表
@@ -125,9 +126,9 @@ async def upload_image(project_id: str, file_name: str, file_data: bytes,
             INSERT INTO {_P}.image_assets
                 (project_id, stage_id, task_id, event_id, category, sub_category,
                  file_name, file_path, file_size, mime_type,
-                 taken_time, description, tags)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
-            RETURNING id, file_path, file_size, created_at
+                 taken_time, description, tags, operator)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+            RETURNING id, file_path, file_size, created_at, operator
         """,
             uuid.UUID(project_id),
             uuid.UUID(stage_id) if stage_id else None,
@@ -137,6 +138,7 @@ async def upload_image(project_id: str, file_name: str, file_data: bytes,
             file_name, rel_path, file_size, mime_type,
             parsed_taken, description,
             __import__("json").dumps(tags or []),
+            operator,
         )
 
     return {
@@ -145,6 +147,7 @@ async def upload_image(project_id: str, file_name: str, file_data: bytes,
         "file_path": rel_path,
         "file_size": file_size,
         "category": category,
+        "operator": row["operator"],
         "created_at": row["created_at"].isoformat() if row["created_at"] else None,
     }
 

@@ -16,7 +16,7 @@ from fastapi.responses import JSONResponse
 from config import settings
 from database import init_pool, close_pool
 from middleware.auth import APIKeyMiddleware
-from routers import init, templates, projects, stages, tasks, checklists, issues, images, events, materials, expenses, knowledge, search
+from routers import init, templates, projects, stages, tasks, checklists, issues, images, events, materials, expenses, knowledge, search, auth
 from services.project_service import get_dashboard_summary, get_smart_suggestions
 
 
@@ -63,7 +63,8 @@ app.add_middleware(
 )
 app.add_middleware(APIKeyMiddleware)
 
-# 路由注册
+# 路由注册（auth 在前，登录接口不依赖业务表）
+app.include_router(auth.router)
 app.include_router(init.router)
 app.include_router(templates.router)
 app.include_router(projects.router)
