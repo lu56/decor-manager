@@ -31,6 +31,16 @@ python migrate_v280_schema.py revert   # 回退：decor_* → hi_zigong
 - 新增：`backend/migrate_v280_schema.py`
 - 修改：`backend/config.py`（v2.8.0）、`deploy/docker-compose.yml`（APP_VERSION 同步 v2.8.0，schema 变量维持规划值 decor_template / decor_project）
 
+## 三、App 图标资源（并入 V2.8.0）
+
+全站此前未配置任何图标（public 目录为空、浏览器标签页 404、iOS 添加到主屏幕只能拿网页截图当图标）。本次补齐：
+
+- `frontend-vue/public/apple-touch-icon.png`（180×180）：iOS 主屏标准图标——房子轮廓 + 绿色对勾、深蓝黑底（#0f172a），与台账深色风格呼应，主系统/台账通用；不透明 RGB（iOS 不支持 alpha）
+- `frontend-vue/public/favicon-32x32.png` / `favicon-16x16.png`：浏览器标签页图标
+- `frontend-vue/index.html` 补 3 行 link 声明（16/32/180）
+
+> 加桌面指引：Safari 打开地址并登录好 → 底部分享按钮 → 「添加到主屏幕」。已添加过的旧图标是截图，删除后重新添加一次即可换为正式图标。
+
 ## NAS 更新（先搬表、后切配置，中断窗口约半分钟）
 
 ```bash
