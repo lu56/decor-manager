@@ -1,11 +1,14 @@
 """
 services/payout_service.py - 支出台账服务（V2.6.0 独立子系统）
-职责：条目/支付 CRUD、汇总统计、独立用户认证、设置、Excel 导出
+职责：条目/支付 CRUD、汇总统计、独立用户认证、设置、Excel 导出、凭证图片（V2.7.0）
 隔离约定：业务表 decor_payout_*、用户表独立、Cookie payout_session，与现有系统零关联
+文件存储：复用主系统 DECOR_DATA_ROOT 目录约定，但路径独立（payout/ 前缀，不混入项目图片）
 """
 
 import io
+import os
 import time
+import uuid
 from datetime import date, datetime, timedelta, timezone
 
 import bcrypt
@@ -14,6 +17,15 @@ from database import get_pool
 from config import settings
 
 _P = settings.DB_PROJECT_SCHEMA
+
+# ---------------- 凭证图片存储（V2.7.0，复用主系统 DECOR_DATA_ROOT 约定） ----------------
+_DATA_ROOT = os.environ.get("DECOR_DATA_ROOT", os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "decor-data",
+))
+_ALLOWED_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".heic"}
+_ALLOWED_MIME = {"image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp", "image/heic"}
+MAX_PAYOUT_IMAGE_SIZE = 20 * 1024 * 1024
 
 # ---------------- 独立 JWT 配置 ----------------
 JWT_ALGORITHM = "HS256"
@@ -242,6 +254,23 @@ async def list_records(item_id: str | None = None) -> list[dict]:
         params.append(item_id)
     sql += " ORDER BY r.payment_date DESC, r.created_at DESC"
     rows = await pool.fetch(sql, *params)
+    # V2.7.0：一次性取出所有相关凭证图，按 record 分组（避免 N+1）
+    rec_ids = [r["id"] for r in rows]
+    images_map: dict[str, list[dict]] = {}
+    if rec_ids:
+        img_rows = await pool.fetch(
+            f"SELECT id, record_id, file_name, file_path, file_size, created_at "
+            f"FROM {_P}.decor_payout_images WHERE record_id = ANY($1) "
+            f"ORDER BY created_at",
+            rec_ids,
+        )
+        for ir in img_rows:
+            rid = str(ir["record_id"])
+            images_map.setdefault(rid, []).append({
+                "id": str(ir["id"]),
+                "file_name": ir["file_name"],
+                "file_size": ir["file_size"],
+            })
     out = []
     for r in rows:
         d = dict(r)
@@ -252,6 +281,7 @@ async def list_records(item_id: str | None = None) -> list[dict]:
             d["payment_date"] = d["payment_date"].isoformat()
         if d["created_at"]:
             d["created_at"] = d["created_at"].isoformat()
+        d["images"] = images_map.get(d["id"], [])
         out.append(d)
     return out
 
@@ -414,3 +444,75 @@ def build_export(items: list[dict], records: list[dict], budget_total: float = 6
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()
+
+
+# ---------------- V2.7.0 凭证图片 ----------------
+
+def _validate_image(file_name: str, mime_type: str) -> str:
+    ext = os.path.splitext(file_name)[1].lower()
+    if ext not in _ALLOWED_EXT:
+        raise PayoutError(2301, f"不支持的文件类型: {ext}，仅支持 jpg/png/webp/gif/bmp/heic")
+    if mime_type and mime_type not in _ALLOWED_MIME:
+        raise PayoutError(2301, f"不支持的 MIME 类型: {mime_type}")
+    return ext
+
+
+async def upload_payout_image(record_id: str, file_name: str, file_data: bytes,
+                              mime_type: str) -> dict:
+    """上传支付凭证图：校验 → 存盘（payout/{record_id}/uuid.ext）→ 写表"""
+    if len(file_data) > MAX_PAYOUT_IMAGE_SIZE:
+        raise PayoutError(2302, f"文件过大（{len(file_data)}字节），最大 20MB")
+    ext = _validate_image(file_name, mime_type)
+
+    pool = get_pool()
+    exists = await pool.fetchval(
+        f"SELECT 1 FROM {_P}.decor_payout_records WHERE id = $1", record_id)
+    if not exists:
+        raise PayoutError(2203, f"支付记录不存在: {record_id}")
+
+    stored_name = f"{uuid.uuid4().hex}{ext}"
+    rel_path = f"payout/{record_id}/{stored_name}"
+    abs_dir = os.path.join(_DATA_ROOT, "payout", record_id)
+    os.makedirs(abs_dir, exist_ok=True)
+    abs_path = os.path.join(abs_dir, stored_name)
+    with open(abs_path, "wb") as f:
+        f.write(file_data)
+
+    row = await pool.fetchrow(f"""
+        INSERT INTO {_P}.decor_payout_images (record_id, file_name, file_path, file_size)
+        VALUES ($1, $2, $3, $4)
+        RETURNING id, file_name, file_size
+    """, record_id, file_name, rel_path, len(file_data))
+    d = dict(row)
+    d["id"] = str(d["id"])
+    return d
+
+
+async def get_payout_image(image_id: str) -> dict:
+    """查询图片元数据（含绝对路径）"""
+    pool = get_pool()
+    row = await pool.fetchrow(
+        f"SELECT id, file_path, file_name, file_size FROM {_P}.decor_payout_images WHERE id = $1",
+        uuid.UUID(image_id),
+    )
+    if not row:
+        raise PayoutError(2203, f"图片不存在: {image_id}")
+    d = dict(row)
+    d["id"] = str(d["id"])
+    d["abs_path"] = os.path.join(_DATA_ROOT, d["file_path"])
+    return d
+
+
+async def delete_payout_image(image_id: str):
+    """删除图片记录 + 物理文件（文件不存在也容忍）"""
+    pool = get_pool()
+    row = await pool.fetchrow(
+        f"SELECT file_path FROM {_P}.decor_payout_images WHERE id = $1", uuid.UUID(image_id))
+    if not row:
+        raise PayoutError(2203, f"图片不存在: {image_id}")
+    await pool.execute(f"DELETE FROM {_P}.decor_payout_images WHERE id = $1", uuid.UUID(image_id))
+    abs_path = os.path.join(_DATA_ROOT, row["file_path"])
+    try:
+        os.remove(abs_path)
+    except OSError:
+        pass

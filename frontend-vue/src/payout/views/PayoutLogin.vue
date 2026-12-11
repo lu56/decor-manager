@@ -74,25 +74,39 @@ async function handleSubmit() {
 </script>
 
 <style scoped>
+/* 深色金融风 · 与台账主页一致（移动优先） */
 .p-login-page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #2c3e50;
+  padding: 20px;
+  background: #0f172a;
 }
 
 .p-login-card {
-  width: 360px;
-  padding: 36px 32px 28px;
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 360px;
+  padding: 36px 28px 28px;
+  background: #1e293b;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 }
 
 .p-title { text-align: center; margin-bottom: 24px; }
-.p-title h2 { margin: 0 0 6px; font-size: 21px; color: #2c3e50; }
-.p-title p { margin: 0; font-size: 13px; color: #909399; }
+.p-title h2 { margin: 0 0 6px; font-size: 21px; color: #f8fafc; }
+.p-title p { margin: 0; font-size: 13px; color: #94a3b8; }
 
 .p-btn { width: 100%; margin-top: 6px; }
+</style>
+
+<style>
+/* 台账登录页的 el-input 暗色适配（组件挂载在页面内但非 scoped 元素） */
+.p-login-card .el-input__wrapper { background: #0f172a; box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.2) inset; }
+.p-login-card .el-input__inner { color: #e2e8f0; }
+.p-login-card .el-input__inner::placeholder { color: #64748b; }
+.p-login-card .el-form-item__label { color: #cbd5e1; }
+.p-login-card .el-button--primary { background: #3b82f6; border-color: #3b82f6; }
 </style>

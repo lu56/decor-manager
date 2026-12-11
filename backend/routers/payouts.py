@@ -1,6 +1,6 @@
 """
 routers/payouts.py - 支出台账路由（V2.6.0 独立子系统）
-职责：条目/支付 CRUD、汇总、独立登录/初始化、设置、Excel 导出
+职责：条目/支付 CRUD、汇总、独立登录/初始化、设置、Excel 导出、凭证图片（V2.7.0）
 隔离：不走现有 APIKeyMiddleware（中间件对该前缀整体放行），本路由内用 payout_user 依赖独立鉴权
 鉴权失败统一返回 JSONResponse 401（前端识别后跳台账登录页）
 """
@@ -9,8 +9,8 @@ import io
 from urllib.parse import quote
 from datetime import date as _date
 
-from fastapi import APIRouter, Request, Response
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi import APIRouter, File, Request, Response, UploadFile
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from models.common import success, error, ErrorCode
@@ -20,6 +20,7 @@ from services.payout_service import (
     list_items, create_item, update_item, delete_item,
     list_records, create_record, update_record, delete_record,
     get_summary, get_setting, set_setting, build_export,
+    upload_payout_image, get_payout_image, delete_payout_image,
 )
 
 router = APIRouter(tags=["payout"])
@@ -257,6 +258,53 @@ async def set_budget_route(request: Request, req: BudgetReq):
         return success(msg="总预算已更新")
     except Exception as e:
         return error(ErrorCode.DATABASE_ERROR, f"保存失败: {e}", http_status=500)
+
+
+# ---------------- 凭证图片（V2.7.0） ----------------
+
+@router.post(f"{PREFIX}/records/{{record_id}}/images")
+async def upload_image_route(request: Request, record_id: str, file: UploadFile = File(...)):
+    user = payout_user(request)
+    if not user:
+        return _unauthorized_response()
+    try:
+        data = await file.read()
+        result = await upload_payout_image(
+            record_id, file.filename or "unnamed", data,
+            file.content_type or "image/jpeg",
+        )
+        return success(data=result, msg="凭证已上传")
+    except PayoutError as e:
+        return error(e.code, e.msg)
+    except Exception as e:
+        return error(ErrorCode.DATABASE_ERROR, f"上传失败: {e}", http_status=500)
+
+
+@router.get(f"{PREFIX}/images/{{image_id}}/file")
+async def image_file_route(request: Request, image_id: str):
+    """凭证图访问：payout Cookie 鉴权（<img> 自动带），流式返回文件"""
+    if not payout_user(request):
+        return _unauthorized_response()
+    try:
+        meta = await get_payout_image(image_id)
+        if not os.path.isfile(meta["abs_path"]):
+            return error(ErrorCode.RECORD_NOT_FOUND, "文件不存在", http_status=404)
+        return FileResponse(meta["abs_path"], filename=meta["file_name"])
+    except PayoutError as e:
+        return error(e.code, e.msg, http_status=404)
+
+
+@router.delete(f"{PREFIX}/images/{{image_id}}")
+async def delete_image_route(request: Request, image_id: str):
+    if not payout_user(request):
+        return _unauthorized_response()
+    try:
+        await delete_payout_image(image_id)
+        return success(msg="凭证已删除")
+    except PayoutError as e:
+        return error(e.code, e.msg, http_status=404)
+    except Exception as e:
+        return error(ErrorCode.DATABASE_ERROR, f"删除失败: {e}", http_status=500)
 
 
 # ---------------- 导出 ----------------
