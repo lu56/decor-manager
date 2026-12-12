@@ -214,12 +214,14 @@ async def get_expenses(project_id: str,
 
         offset = (page - 1) * page_size
         rows = await conn.fetch(f"""
-            SELECT id, project_id, event_id, material_id, name, category,
-                   budget_amount, paid_amount, refund_amount, status, remark,
-                   created_at, updated_at, operator
-            FROM {_P}.expense_items
+            SELECT e.id, e.project_id, e.event_id, e.material_id, e.name, e.category,
+                   e.budget_amount, e.paid_amount, e.refund_amount, e.status, e.remark,
+                   e.created_at, e.updated_at, e.operator,
+                   COALESCE(NULLIF(u.display_name, ''), e.operator) AS operator_display
+            FROM {_P}.expense_items e
+            LEFT JOIN {_P}.users u ON u.username = e.operator
             WHERE {where}
-            ORDER BY updated_at DESC, created_at DESC
+            ORDER BY e.updated_at DESC, e.created_at DESC
             LIMIT ${idx} OFFSET ${idx + 1}
         """, *params, page_size, offset)
 
@@ -232,11 +234,13 @@ async def get_expense_detail(expense_id: str) -> dict | None:
     pool = get_pool()
     async with pool.acquire() as conn:
         row = await conn.fetchrow(f"""
-            SELECT id, project_id, event_id, material_id, name, category,
-                   budget_amount, paid_amount, refund_amount, status, remark,
-                   created_at, updated_at, operator
-            FROM {_P}.expense_items
-            WHERE id = $1
+            SELECT e.id, e.project_id, e.event_id, e.material_id, e.name, e.category,
+                   e.budget_amount, e.paid_amount, e.refund_amount, e.status, e.remark,
+                   e.created_at, e.updated_at, e.operator,
+                   COALESCE(NULLIF(u.display_name, ''), e.operator) AS operator_display
+            FROM {_P}.expense_items e
+            LEFT JOIN {_P}.users u ON u.username = e.operator
+            WHERE e.id = $1
         """, uuid.UUID(expense_id))
 
         if not row:
@@ -246,11 +250,13 @@ async def get_expense_detail(expense_id: str) -> dict | None:
 
         # 查询付款流水
         pay_rows = await conn.fetch(f"""
-            SELECT id, amount, payment_phase, payment_date, payment_method,
-                   is_refund, remark, created_at, updated_at, operator
-            FROM {_P}.expense_payments
-            WHERE expense_item_id = $1
-            ORDER BY payment_date DESC, created_at DESC
+            SELECT p.id, p.amount, p.payment_phase, p.payment_date, p.payment_method,
+                   p.is_refund, p.remark, p.created_at, p.updated_at, p.operator,
+                   COALESCE(NULLIF(u.display_name, ''), p.operator) AS operator_display
+            FROM {_P}.expense_payments p
+            LEFT JOIN {_P}.users u ON u.username = p.operator
+            WHERE p.expense_item_id = $1
+            ORDER BY p.payment_date DESC, p.created_at DESC
         """, uuid.UUID(expense_id))
 
         result["payments"] = [_payment_to_dict(r) for r in pay_rows]
@@ -796,12 +802,14 @@ async def get_payments(expense_item_id: str) -> dict:
     pool = get_pool()
     async with pool.acquire() as conn:
         rows = await conn.fetch(f"""
-            SELECT id, project_id, expense_item_id, amount, payment_phase,
-                   payment_date, payment_method, is_refund, remark,
-                   created_at, updated_at
-            FROM {_P}.expense_payments
-            WHERE expense_item_id = $1
-            ORDER BY payment_date DESC, created_at DESC
+            SELECT p.id, p.project_id, p.expense_item_id, p.amount, p.payment_phase,
+                   p.payment_date, p.payment_method, p.is_refund, p.remark,
+                   p.created_at, p.updated_at, p.operator,
+                   COALESCE(NULLIF(u.display_name, ''), p.operator) AS operator_display
+            FROM {_P}.expense_payments p
+            LEFT JOIN {_P}.users u ON u.username = p.operator
+            WHERE p.expense_item_id = $1
+            ORDER BY p.payment_date DESC, p.created_at DESC
         """, uuid.UUID(expense_item_id))
 
     items = [_payment_to_dict(r) for r in rows]

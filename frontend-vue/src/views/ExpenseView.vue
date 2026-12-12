@@ -250,7 +250,7 @@
             <template #default="{ row }">{{ row.payee || '-' }}</template>
           </el-table-column>
           <el-table-column label="记录人" width="90">
-            <template #default="{ row }">{{ row.operator || '-' }}</template>
+            <template #default="{ row }">{{ row.operator_display || row.operator || '-' }}</template>
           </el-table-column>
           <el-table-column label="操作" width="140" fixed="right">
             <template #default="{ row }">

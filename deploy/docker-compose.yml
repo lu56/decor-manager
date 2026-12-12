@@ -32,7 +32,7 @@ services:
       DB_PROJECT_SCHEMA: decor_project
       # 应用
       APP_ENV: production
-      APP_VERSION: v2.8.0
+      APP_VERSION: v2.8.1
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:

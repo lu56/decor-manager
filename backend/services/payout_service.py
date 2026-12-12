@@ -244,9 +244,11 @@ async def list_records(item_id: str | None = None) -> list[dict]:
     pool = get_pool()
     sql = f"""
         SELECT r.id, r.item_id, r.amount, r.payment_date, r.remark, r.operator,
+               COALESCE(NULLIF(u.display_name, ''), r.operator) AS operator_display,
                r.created_at, i.name AS item_name
         FROM {_P}.decor_payout_records r
         JOIN {_P}.decor_payout_items i ON i.id = r.item_id
+        LEFT JOIN {_P}.decor_payout_users u ON u.username = r.operator
     """
     params: list = []
     if item_id:
@@ -436,7 +438,7 @@ def build_export(items: list[dict], records: list[dict], budget_total: float = 6
         c.number_format = "#,##0"
         ws2.cell(row=row, column=4, value=r["payment_date"]).border = border
         ws2.cell(row=row, column=5, value=r["remark"] or "").border = border
-        ws2.cell(row=row, column=6, value=r["operator"] or "").border = border
+        ws2.cell(row=row, column=6, value=r.get("operator_display") or r["operator"] or "").border = border
     for col, w in {"A": 6, "B": 14, "C": 14, "D": 14, "E": 24, "F": 12}.items():
         ws2.column_dimensions[col].width = w
     ws2.freeze_panes = "A2"

@@ -101,7 +101,7 @@
               <div class="po-rec-row sub">
                 <span v-if="r.remark" class="po-rec-remark">{{ r.remark }}</span>
                 <span v-else class="po-rec-remark dim">无备注</span>
-                <span class="po-rec-meta">{{ r.operator || '-' }}</span>
+                <span class="po-rec-meta">{{ r.operator_display || r.operator || '-' }}</span>
               </div>
               <!-- 凭证图 -->
               <div v-if="r.images && r.images.length" class="po-rec-imgs">
