@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 from models.common import success, error, ErrorCode
 from services.auth_service import (
     AuthError, COOKIE_NAME, JWT_EXPIRE_DAYS,
+    get_user_by_username,
     login, user_count, create_user, update_password, verify_token,
 )
 from config import settings
@@ -87,7 +88,17 @@ async def me_route(request: Request):
     user = _current_user(request)
     if user is None:
         return success(data={"logged_in": False, "has_user": has_user})
-    return success(data={"logged_in": True, "has_user": has_user, **user})
+    # display_name 以库内为准（JWT 不携带，改库后刷新页面即可见）
+    display_name = user["username"]
+    try:
+        row = await get_user_by_username(user["username"])
+        if row:
+            display_name = row["display_name"] or row["username"]
+    except Exception:
+        pass  # 查库失败回退 username，不影响会话判断
+    return success(data={"logged_in": True, "has_user": has_user,
+                         "id": user["id"], "username": user["username"],
+                         "display_name": display_name})
 
 
 @router.post("/api/auth/logout")

@@ -10,11 +10,12 @@ const STORAGE_KEY = 'decor_api_key_v2'
 export const useAuthStore = defineStore('auth', () => {
   const apiKey = ref(localStorage.getItem(STORAGE_KEY) || DEFAULT_API_KEY)
   // V2.5.0：登录会话用户
-  const user = ref(null) // { id, username } | null
+  const user = ref(null) // { id, username, display_name } | null
   const loginChecked = ref(false) // 是否已向后端确认过登录态
 
   const isAuthenticated = computed(() => !!user.value)
-  const displayName = computed(() => user.value?.username || '')
+  // 顶栏展示名：优先 display_name（V2.8.0），无则回退 username
+  const displayName = computed(() => user.value?.display_name || user.value?.username || '')
 
   function setApiKey(key) {
     apiKey.value = key
@@ -44,7 +45,7 @@ export const useAuthStore = defineStore('auth', () => {
     const data = await request.get('/api/auth/me')
     loginChecked.value = true
     if (data?.logged_in) {
-      setUser({ id: data.id, username: data.username })
+      setUser({ id: data.id, username: data.username, display_name: data.display_name })
       return { loggedIn: true, hasUser: true }
     }
     setUser(null)

@@ -41,36 +41,16 @@ python migrate_v280_schema.py revert   # 回退：decor_* → hi_zigong
 
 > 加桌面指引：Safari 打开地址并登录好 → 底部分享按钮 → 「添加到主屏幕」。已添加过的旧图标是截图，删除后重新添加一次即可换为正式图标。
 
-## NAS 更新（先搬表、后切配置，中断窗口约半分钟）
+## 四、顶栏显示 display_name（V2.8.0）
 
-```bash
-cd /volume1/docker/decor-manager
-docker-compose pull                                            # 1. 拉新镜像（旧容器继续跑）
-docker exec decor-assistant python migrate_v280_schema.py dry  # 2. 试运行，核对搬迁清单
-docker exec decor-assistant python migrate_v280_schema.py     # 3. 正式搬表（秒级完成）
-# 4. 编辑 docker-compose.yml，确认两个 Schema 变量为：
-#    DB_TEMPLATE_SCHEMA=decor_template
-#    DB_PROJECT_SCHEMA=decor_project
-docker-compose up -d                                           # 5. 切新 schema 重启
-```
+**问题**：display_name 登录时存入库里，但界面顶栏（主系统徽标、台账用户名）只会显示登录账号 username——`/api/auth/me` 只从 JWT（不含 display_name）回 id+username，前端 store 也只取 username。
 
-> 第 3 步完成到第 5 步重启完成之间（约半分钟），应用按旧配置找不到表，页面短暂报错属预期。搬迁前建议在 PVE 上做一次 schema 备份：`pg_dump -h 127.0.0.1 -p 15432 -U hi_zigong -d zgstat --schema=hi_zigong > hi_zigong_backup_$(date +%F).sql`
+**修复**（口径维持原约定：**记录人/操作日志仍记 username**，保证留痕口径一致，仅顶栏展示变化）：
 
-## 验证清单
+- 后端：两处 `/me`（`routers/auth.py`、`routers/payouts.py`）登录态下查库取最新 display_name 一并返回；查库失败回退 username，不影响会话判断。display_name 不进 JWT——**直接改库后刷新页面即可见，无需重新登录、无需重签 token**
+- 前端：`stores/auth.js` 与 `payout/payoutStore.js` 的 displayName 计算属性改为 `display_name || username`，checkSession 透传 display_name；`PayoutView.vue` 顶栏改用 displayName；主系统 `DefaultLayout.vue` 用的就是 store 的 displayName，无需改动
+- `package.json` 版本号 2.7.0 → 2.8.0（顶栏版本徽标来源于此，与后端对齐）
 
-- 主系统登录正常（users 已在新 schema）
-- 台账登录、条目/付款/凭证图片正常（decor_payout_* 已在新 schema）
-- 主系统项目图片显示正常（image_assets）
-- 台账 Excel 导出正常
-- `hi_zigong` 下已无 decor / payout 相关表（DBeaver 刷新确认）
-
-## 回退
-
-```bash
-docker exec decor-assistant python migrate_v280_schema.py revert   # 表搬回 hi_zigong
-# compose 两个 Schema 变量改回 hi_zigong 后 docker-compose up -d
-```
-
-> 本地开发：`backend/.env` 两个 Schema 已同步改为 decor_template / decor_project（迁移执行后生效，与生产同一个库）。
+> 由于 /me 实时查库，你之前在库里改好的 display_name，升级后刷新页面（或退出重进）即生效，无需任何再次修改。
 
 > AI生成

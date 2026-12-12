@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 from models.common import success, error, ErrorCode
 from services.payout_service import (
     PayoutError, PAYOUT_COOKIE, JWT_EXPIRE_DAYS,
-    payout_login, payout_verify_token, user_count, create_first_user,
+    payout_login, payout_verify_token, user_count, create_first_user, get_user,
     list_items, create_item, update_item, delete_item,
     list_records, create_record, update_record, delete_record,
     get_summary, get_setting, set_setting, build_export,
@@ -128,7 +128,17 @@ async def payout_me_route(request: Request):
     user = payout_user(request)
     if not user:
         return success(data={"logged_in": False, "has_user": has_user})
-    return success(data={"logged_in": True, "has_user": has_user, **user})
+    # display_name 以库内为准（JWT 不携带，改库后刷新页面即可见）
+    display_name = user["username"]
+    try:
+        u = await get_user(user["username"])
+        if u:
+            display_name = u["display_name"] or u["username"]
+    except Exception:
+        pass  # 查库失败回退 username，不影响会话判断
+    return success(data={"logged_in": True, "has_user": has_user,
+                         "id": user["id"], "username": user["username"],
+                         "display_name": display_name})
 
 
 @router.post(f"{PREFIX}/auth/logout")

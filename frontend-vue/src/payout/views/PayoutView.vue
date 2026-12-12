@@ -7,7 +7,7 @@
         <span>装修支出台账</span>
       </div>
       <div class="po-header-right">
-        <span v-if="store.username" class="po-user">{{ store.username }}</span>
+        <span v-if="store.displayName" class="po-user">{{ store.displayName }}</span>
         <button class="po-btn-ghost sm" @click="doLogout">退出</button>
       </div>
     </header>

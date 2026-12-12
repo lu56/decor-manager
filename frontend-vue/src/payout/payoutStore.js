@@ -11,11 +11,15 @@ export const usePayoutStore = defineStore('payout-auth', () => {
 
   const isAuthed = computed(() => !!user.value)
   const username = computed(() => user.value?.username || '')
+  // 顶栏展示名：优先 display_name（V2.8.0），无则回退 username
+  const displayName = computed(() => user.value?.display_name || user.value?.username || '')
 
   async function checkSession() {
     const data = await payoutApi.get('/api/payout/auth/me')
     checked.value = true
-    user.value = data?.logged_in ? { id: data.id, username: data.username } : null
+    user.value = data?.logged_in
+      ? { id: data.id, username: data.username, display_name: data.display_name }
+      : null
     return { loggedIn: !!data?.logged_in, hasUser: !!data?.has_user }
   }
 
@@ -34,5 +38,5 @@ export const usePayoutStore = defineStore('payout-auth', () => {
     checked.value = false
   }
 
-  return { user, checked, isAuthed, username, checkSession, login, logout }
+  return { user, checked, isAuthed, username, displayName, checkSession, login, logout }
 })
