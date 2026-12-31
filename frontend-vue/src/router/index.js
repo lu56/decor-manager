@@ -9,12 +9,18 @@ const routes = [
     component: () => import('@/views/LoginView.vue'),
     meta: { title: '登录', public: true },
   },
-  // V2.6.0 支出台账独立子系统（独立布局/独立登录/独立账号，与主系统零关联）
+  // V3.0.0 支出台账独立子系统（独立布局/独立登录/独立账号，与主系统零关联）
   {
     path: '/payout',
-    name: 'Payout',
-    component: () => import('@/payout/views/PayoutView.vue'),
-    meta: { title: '支出台账', payout: true },
+    component: () => import('@/payout/layout/PayoutLayout.vue'),
+    meta: { payout: true },
+    children: [
+      { path: '', name: 'PayoutHome', component: () => import('@/payout/views/DashboardView.vue'), meta: { title: '费用概览', payout: true } },
+      { path: 'expenses', name: 'PayoutExpenses', component: () => import('@/payout/views/ExpenseListView.vue'), meta: { title: '费用记录', payout: true } },
+      { path: 'expenses/:id', name: 'PayoutExpenseDetail', component: () => import('@/payout/views/ExpenseDetailView.vue'), meta: { title: '费用详情', payout: true } },
+      { path: 'stats', name: 'PayoutStats', component: () => import('@/payout/views/StatsView.vue'), meta: { title: '统计分析', payout: true } },
+      { path: 'settings', name: 'PayoutSettings', component: () => import('@/payout/views/SettingsView.vue'), meta: { title: '台账设置', payout: true } },
+    ],
   },
   {
     path: '/payout/login',
@@ -70,9 +76,10 @@ router.beforeEach(async (to) => {
   return true
 })
 
-// 设置页面标题
+// 设置页面标题（台账子系统单独品牌后缀）
 router.afterEach((to) => {
-  document.title = (to.meta.title ? to.meta.title + ' - ' : '') + '新房装修数字管家'
+  const suffix = to.meta.payout ? '家庭装修费用台账' : '新房装修数字管家'
+  document.title = (to.meta.title ? to.meta.title + ' - ' : '') + suffix
 })
 
 export default router

@@ -1,0 +1,129 @@
+// payout-theme.scss — V3.0.0 奶油中古风（Creamy Vintage）主题
+// 作用域：.payout-app 容器（仅台账子系统渲染），类前缀 .po-，主系统零污染
+.payout-app {
+  // 色板
+  --po-bg: #F7F3EC;          // 页面背景 暖米白
+  --po-card: #FFFDF8;        // 卡片 奶油白
+  --po-main: #B69A7B;        // 主色 奶咖
+  --po-sub: #D8C5AC;         // 辅助 浅棕
+  --po-accent: #B9785C;      // 强调 陶土
+  --po-green: #7D9B76;       // 正向 低饱和绿
+  --po-red: #C08A6D;         // 负向 低饱和陶土红
+  --po-text: #51483F;        // 正文 深咖灰
+  --po-text-sub: #97897B;
+  --po-text-light: #F9F5EE;
+  --po-border: #E8DFD1;
+  --po-shadow: 0 2px 14px rgba(122, 103, 81, 0.10);
+  --po-radius: 16px;
+  --po-radius-sm: 10px;
+
+  min-height: 100vh;
+  background: var(--po-bg);
+  color: var(--po-text);
+  font-size: 14px;
+  line-height: 22px;
+  -webkit-font-smoothing: antialiased;
+
+  * { box-sizing: border-box; }
+
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  // ---- 通用卡片 ----
+  .po-card {
+    background: var(--po-card);
+    border-radius: var(--po-radius);
+    box-shadow: var(--po-shadow);
+    border: 1px solid rgba(232, 223, 209, 0.8);
+    padding: 16px;
+  }
+
+  .po-num { font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.2px; }
+  .po-num-main { font-size: 22px; color: var(--po-text); }
+  .po-num-accent { color: var(--po-accent); }
+  .po-num-green { color: var(--po-green); }
+  .po-num-red { color: var(--po-red); }
+
+  // ---- 按钮 ----
+  .po-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: none; cursor: pointer;
+    padding: 9px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 600;
+    background: var(--po-main); color: var(--po-text-light);
+    box-shadow: 0 3px 10px rgba(182, 154, 123, 0.35);
+    transition: transform .15s, box-shadow .15s, opacity .15s;
+    line-height: 20px;
+    &:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(182, 154, 123, 0.4); }
+    &:active { transform: translateY(0); }
+    &:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    &.po-btn-ghost {
+      background: var(--po-card); color: var(--po-text);
+      border: 1.5px solid var(--po-border); box-shadow: none;
+      &:hover { border-color: var(--po-main); color: var(--po-main); }
+    }
+    &.po-btn-accent { background: var(--po-accent); box-shadow: 0 3px 10px rgba(185, 120, 92, .35); }
+    &.po-btn-green { background: var(--po-green); box-shadow: 0 3px 10px rgba(125, 155, 118, .35); }
+    &.po-btn-sm { padding: 5px 13px; font-size: 12.5px; }
+  }
+
+  // ---- 胶囊/标签 ----
+  .po-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; line-height: 18px;
+    background: rgba(216, 197, 172, 0.35); color: var(--po-text);
+    &.po-pill-green { background: rgba(125, 155, 118, .18); color: var(--po-green); }
+    &.po-pill-red { background: rgba(192, 138, 109, .18); color: var(--po-red); }
+    &.po-pill-accent { background: rgba(185, 120, 92, .18); color: var(--po-accent); }
+    &.po-pill-off { background: rgba(151, 137, 123, .14); color: var(--po-text-sub); }
+  }
+
+  // ---- 表单 ----
+  .po-field { display: block; margin-bottom: 14px; }
+  .po-label { display: block; font-size: 12.5px; color: var(--po-text-sub); margin-bottom: 6px; }
+  .po-input, .po-select, .po-textarea {
+    width: 100%; padding: 10px 12px;
+    border: 1.5px solid var(--po-border); border-radius: var(--po-radius-sm);
+    background: var(--po-bg); color: var(--po-text);
+    font-size: 14px; outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    font-family: inherit;
+    &:focus { border-color: var(--po-main); box-shadow: 0 0 0 3px rgba(182, 154, 123, .18); }
+  }
+  .po-textarea { min-height: 64px; resize: vertical; }
+
+  .po-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+
+  // ---- 布局 ----
+  .po-page { max-width: 1080px; margin: 0 auto; padding: 16px 16px 90px; }
+  @media (min-width: 769px) { .po-page { padding-bottom: 32px; } }
+
+  .po-section-title {
+    font-size: 16px; font-weight: 700; margin: 20px 0 12px;
+    display: flex; align-items: center; gap: 8px;
+    &::before { content: ''; width: 4px; height: 16px; border-radius: 2px; background: var(--po-accent); }
+  }
+
+  // ---- 空状态 ----
+  .po-empty {
+    text-align: center; padding: 36px 12px; color: var(--po-text-sub);
+    font-size: 13px;
+  }
+
+  // ---- 弹窗适配（el-dialog 挂 body，需容器外全局类）----
+  .po-dialog {
+    border-radius: 18px !important;
+    background: var(--po-card) !important;
+    .el-dialog__title { color: #51483F; font-weight: 700; }
+    .el-dialog__body { color: #51483F; padding-top: 12px; }
+  }
+  .po-msg-box { border-radius: 16px !important; background: var(--po-card) !important; }
+
+  // element 控件在台账内的低饱和适配
+  .el-button { border-radius: 999px; }
+  .el-message-box { border-radius: 16px; }
+}
+
+// el-dialog 根节点挂在 body 下（脱离 .payout-app），单独兜底
+.po-dialog { --el-dialog-border-radius: 18px; }

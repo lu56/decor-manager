@@ -30,9 +30,9 @@ class Settings(BaseSettings):
 
     # 应用
     APP_ENV: str = "production"
-    APP_VERSION: str = "v2.8.1"
+    APP_VERSION: str = "v3.0.0"
 
-    # Schema（生产用 decor_template / decor_project，本地验证可改为 hi_zigong）
+    # Schema（V2.8.0 起：装修管家独立 schema，与 hi_zigong 工作表隔离）
     DB_TEMPLATE_SCHEMA: str = "decor_template"
     DB_PROJECT_SCHEMA: str = "decor_project"
 

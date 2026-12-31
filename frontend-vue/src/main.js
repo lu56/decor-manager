@@ -8,6 +8,7 @@ import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import App from './App.vue'
 import router from './router'
 import './styles/global.scss'
+import '@/payout/styles/payout-theme.scss'   // V3.0.0 台账奶油中古风（作用域 .payout-app）
 
 const app = createApp(App)
 

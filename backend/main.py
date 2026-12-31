@@ -18,7 +18,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from config import settings
 from database import init_pool, close_pool
 from middleware.auth import APIKeyMiddleware
-from routers import init, templates, projects, stages, tasks, checklists, issues, images, events, materials, expenses, knowledge, search, auth, payouts
+from routers import init, templates, projects, stages, tasks, checklists, issues, images, events, materials, expenses, knowledge, search, auth, payouts, payouts_v2
 from services.project_service import get_dashboard_summary, get_smart_suggestions
 
 
@@ -100,6 +100,8 @@ app.include_router(knowledge.router)
 app.include_router(search.router)
 # V2.6.0 支出台账独立子系统（认证在路由内自理）
 app.include_router(payouts.router)
+# V3.0.0 家庭装修费用管理（阶段/分类/费用/付款/退款/仪表盘/统计/导出）
+app.include_router(payouts_v2.router)
 
 # D8.6 首页跨项目汇总统计
 @app.get("/api/dashboard/summary", tags=["dashboard"])

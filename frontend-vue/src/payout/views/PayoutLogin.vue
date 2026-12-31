@@ -1,112 +1,100 @@
 <template>
-  <div class="p-login-page">
-    <div class="p-login-card">
-      <div class="p-title">
-        <h2>💰 装修支出台账</h2>
-        <p>{{ isInit ? '创建台账账号（首个）' : '台账登录' }}</p>
+  <div class="payout-app po-login-wrap">
+    <div class="po-login-card">
+      <div class="po-login-brand">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+        <h1>家庭装修费用台账</h1>
+        <p>{{ isInit ? '首次使用 · 创建台账账号' : '奶油中古风 · 装修季费用管家' }}</p>
       </div>
-
-      <el-form :model="form" label-position="top" @submit.prevent="handleSubmit">
-        <el-form-item v-if="isInit" label="昵称（可选）">
-          <el-input v-model="form.displayName" placeholder="如：陆老师" maxlength="100" />
-        </el-form-item>
-        <el-form-item label="用户名">
-          <el-input v-model="form.username" maxlength="50" :disabled="loading" @keyup.enter="handleSubmit" />
-        </el-form-item>
-        <el-form-item label="密码">
-          <el-input v-model="form.password" type="password" show-password maxlength="128"
-                    :disabled="loading" @keyup.enter="handleSubmit" />
-        </el-form-item>
-        <el-button type="primary" class="p-btn" :loading="loading" @click="handleSubmit">
-          {{ isInit ? '创建并登录' : '登 录' }}
-        </el-button>
-      </el-form>
+      <form @submit.prevent="submit">
+        <label v-if="isInit" class="po-field">
+          <span class="po-label">显示名（可选，展示在界面右上角）</span>
+          <input v-model.trim="displayName" class="po-input" maxlength="100" placeholder="例：陆老师">
+        </label>
+        <label class="po-field">
+          <span class="po-label">账号</span>
+          <input v-model.trim="username" class="po-input" autocomplete="username" :disabled="loading" placeholder="台账账号">
+        </label>
+        <label class="po-field">
+          <span class="po-label">密码</span>
+          <input v-model="password" type="password" class="po-input" autocomplete="current-password" :disabled="loading" placeholder="密码">
+        </label>
+        <p v-if="hint" class="po-login-hint">{{ hint }}</p>
+        <button class="po-btn po-login-btn" type="submit" :disabled="loading">
+          {{ loading ? '请稍候…' : (isInit ? '创建并进入' : '进入台账') }}
+        </button>
+        <p v-if="!isInit" class="po-login-tip">忘记密码？在 NAS 上执行<br><code>docker exec decor-assistant python reset_password.py list</code></p>
+      </form>
     </div>
   </div>
 </template>
 
 <script setup>
-import { reactive, ref, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
 import payoutApi from '@/payout/api'
 import { usePayoutStore } from '@/payout/payoutStore'
 
 const router = useRouter()
 const store = usePayoutStore()
 
+const username = ref('')
+const password = ref('')
+const displayName = ref('')
 const loading = ref(false)
 const isInit = ref(false)
-const form = reactive({ username: '', password: '', displayName: '' })
+const hint = ref('')
 
 onMounted(async () => {
   try {
     const s = await store.checkSession()
-    if (s.loggedIn) {
-      router.replace('/payout')
-      return
-    }
+    if (s.loggedIn) { router.replace('/payout'); return }
     isInit.value = !s.hasUser
   } catch { /* 停留本页 */ }
 })
 
-async function handleSubmit() {
-  if (!form.username.trim() || !form.password) {
-    ElMessage.warning('请输入用户名和密码')
-    return
-  }
+async function submit() {
+  const u = username.value.trim(), p = password.value
+  if (!u || !p) { hint.value = '请输入账号和密码'; return }
+  if (isInit.value && p.length < 6) { hint.value = '初始密码至少 6 位'; return }
   loading.value = true
+  hint.value = ''
   try {
     if (isInit.value) {
       await payoutApi.post('/api/payout/auth/init', {
-        username: form.username.trim(),
-        password: form.password,
-        display_name: form.displayName.trim() || null,
+        username: u, password: p, display_name: displayName.value || null,
       })
     }
-    await store.login(form.username.trim(), form.password)
-    ElMessage.success('登录成功')
+    await store.login(u, p)
     router.replace('/payout')
-  } catch { /* 拦截器已提示 */ } finally {
-    loading.value = false
-  }
+  } catch (e) {
+    hint.value = e?.response?.data?.msg || e?.message || '登录失败'
+  } finally { loading.value = false }
 }
 </script>
 
 <style scoped>
-/* 深色金融风 · 与台账主页一致（移动优先） */
-.p-login-page {
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: #0f172a;
+.po-login-wrap {
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(216, 197, 172, .25), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(185, 120, 92, .12), transparent 50%),
+    var(--po-bg);
 }
-
-.p-login-card {
-  width: 100%;
-  max-width: 360px;
-  padding: 36px 28px 28px;
-  background: #1e293b;
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+.po-login-card {
+  width: 100%; max-width: 380px; padding: 34px 30px 26px;
+  background: var(--po-card); border-radius: 22px;
+  box-shadow: 0 10px 40px rgba(122, 103, 81, .16);
+  border: 1px solid rgba(232, 223, 209, .9);
 }
-
-.p-title { text-align: center; margin-bottom: 24px; }
-.p-title h2 { margin: 0 0 6px; font-size: 21px; color: #f8fafc; }
-.p-title p { margin: 0; font-size: 13px; color: #94a3b8; }
-
-.p-btn { width: 100%; margin-top: 6px; }
-</style>
-
-<style>
-/* 台账登录页的 el-input 暗色适配（组件挂载在页面内但非 scoped 元素） */
-.p-login-card .el-input__wrapper { background: #0f172a; box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.2) inset; }
-.p-login-card .el-input__inner { color: #e2e8f0; }
-.p-login-card .el-input__inner::placeholder { color: #64748b; }
-.p-login-card .el-form-item__label { color: #cbd5e1; }
-.p-login-card .el-button--primary { background: #3b82f6; border-color: #3b82f6; }
+.po-login-brand { text-align: center; margin-bottom: 26px;
+  svg { color: var(--po-accent); }
+  h1 { font-size: 20px; margin: 10px 0 4px; letter-spacing: .5px; color: var(--po-text); }
+  p { margin: 0; font-size: 12px; color: var(--po-text-sub); } }
+.po-login-hint { color: var(--po-red); font-size: 12.5px; margin: 0 0 10px; }
+.po-login-btn { width: 100%; justify-content: center; padding: 12px; font-size: 15px; margin-top: 4px; }
+.po-login-tip { margin: 16px 0 0; font-size: 11.5px; color: var(--po-text-sub); text-align: center; line-height: 17px;
+  code { background: rgba(216,197,172,.25); padding: 1px 5px; border-radius: 6px; font-size: 10.5px; user-select: all; } }
 </style>
