@@ -39,7 +39,12 @@
           </span>
           <strong class="po-row-name">{{ s.name }}</strong>
           <div class="po-row-right">
-            <b class="po-num" :class="s.net > 0 ? 'po-num-accent' : 'po-row-zero'">{{ money(s.net) }}</b>
+            <span class="po-row-amt">
+              <b class="po-num" :class="s.net > 0 ? 'po-num-accent' : 'po-row-zero'">{{ money(s.net) }}</b>
+              <i class="po-row-sub po-row-sub-pay" v-if="s.n_contract > 0 && s.n_contract - s.n_paid > 0">待付 {{ money(s.n_contract - s.n_paid) }}</i>
+              <i class="po-row-sub po-row-sub-done" v-else-if="s.n_contract > 0">已付清</i>
+              <i class="po-row-sub po-row-sub-off" v-else>无费用</i>
+            </span>
             <span class="po-pill" :class="progressClass(s)" @click.stop="toggleProgress(s)" title="点击切换装修进度">
               {{ s.progress_status === '进行中' ? '进行中' : '未开始' }}
             </span>
@@ -145,8 +150,13 @@ onMounted(load)
   &.on { background: rgba(185, 120, 92, .16); color: var(--po-accent); }
 }
 .po-row-name { flex: 1; min-width: 0; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.po-row-right { display: flex; align-items: center; gap: 10px; flex: none;
+.po-row-right { display: flex; align-items: center; gap: 10px; flex: none; }
+.po-row-amt { display: flex; flex-direction: column; align-items: flex-end; gap: 1px;
   b { font-size: 16px; line-height: 21px; } }
+.po-row-sub { font-style: normal; font-size: 10.5px; color: var(--po-text-sub); font-weight: 400; line-height: 13px; }
+.po-row-sub-pay { color: var(--po-accent); }
+.po-row-sub-done { color: var(--po-green); }
+.po-row-sub-off { opacity: .5; }
 .po-row-zero { color: var(--po-text-sub); opacity: .55; }
 .po-pano-tip { margin: 10px 0 0; font-size: 11.5px; color: var(--po-text-sub); text-align: center; }
 
