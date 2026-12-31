@@ -76,6 +76,20 @@ router.beforeEach(async (to) => {
   return true
 })
 
+// V3.0.1 冷启动回概览：新会话初次进入（主屏图标/外部链接，navigation type=navigate）时，
+// 若落在台账子页（统计/费用/设置等）则回到「费用概览」；页面内刷新（reload）保留当前页。
+let firstNavDone = false
+router.beforeEach((to) => {
+  if (firstNavDone) return true
+  firstNavDone = true
+  const navType = (performance.getEntriesByType('navigation')[0] || {}).type
+  if (navType !== 'navigate') return true
+  if (to.path.startsWith('/payout') && to.path !== '/payout' && to.path !== '/payout/login') {
+    return { path: '/payout', replace: true }
+  }
+  return true
+})
+
 // 设置页面标题（台账子系统单独品牌后缀）
 router.afterEach((to) => {
   const suffix = to.meta.payout ? '家庭装修费用台账' : '新房装修数字管家'
