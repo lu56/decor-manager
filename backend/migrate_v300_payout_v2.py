@@ -161,8 +161,11 @@ async def run(mode):
                                 f"ON {S}.decor_payout_images(owner_type, owner_id)")
             print("  = 图片表 owner_type/owner_id 扩展就绪")
 
-        # 3. 预置阶段与分类（仅当空表时插入，幂等）
-        n_stages = await conn.fetchval(f"SELECT count(*) FROM {S}.decor_payout_stages")
+        # 3. 预置阶段与分类（仅当空表时插入，幂等；dry 首跑表未建，跳过查询不报错）
+        try:
+            n_stages = await conn.fetchval(f"SELECT count(*) FROM {S}.decor_payout_stages")
+        except asyncpg.UndefinedTableError:
+            n_stages = None
         if not dry and n_stages == 0:
             for i, (stage_name, cats) in enumerate(PRESET_STAGES, 1):
                 sid = await conn.fetchval(
@@ -176,6 +179,9 @@ async def run(mode):
                   f"{sum(len(c) for _, c in PRESET_STAGES)} 个分类")
         elif n_stages:
             print(f"  = stages 已有 {n_stages} 行，跳过预置")
+        else:
+            print(f"  [dry] 新表未建：将预置 {len(PRESET_STAGES)} 个阶段、"
+                  f"{sum(len(c) for _, c in PRESET_STAGES)} 个分类")
 
         # 4. 旧条目/支付迁移（幂等：settings 标记）
         done = await get_setting(conn, "v3_migrated_items")
