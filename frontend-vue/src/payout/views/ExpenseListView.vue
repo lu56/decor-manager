@@ -1,5 +1,21 @@
 <template>
   <div class="po-page">
+    <!-- V3.0.1 环节详情：从全景进入某阶段时显示阶段统计头 -->
+    <div v-if="curStage" class="po-card po-stage-head-card">
+      <button class="po-back" @click="router.push('/payout')">← 返回全景</button>
+      <div class="po-stage-head-top">
+        <h2 class="po-stage-head-name">{{ curStage.name }}</h2>
+        <button class="po-btn po-btn-sm po-btn-accent" @click="openCreate()">新增本环节费用</button>
+      </div>
+      <div class="po-stage-head-nums">
+        <div><i>累计付款</i><b class="po-num po-num-accent">{{ money(stagePaid) }}</b></div>
+        <div><i>累计退款</i><b class="po-num po-num-green">{{ money(stageRefund) }}</b></div>
+        <div><i>实际净支出</i><b class="po-num">{{ money(stagePaid - stageRefund) }}</b></div>
+        <div><i>费用记录</i><b class="po-num">{{ list.length }} 笔</b></div>
+      </div>
+      <p class="po-stage-head-tip">新增费用已自动归属本环节；以下为该环节全部费用明细，仍可自由增删改、记付款退款与上传凭证</p>
+    </div>
+
     <div class="po-list-head">
       <h2 class="po-page-title">费用记录 <span class="po-count">{{ list.length }} 笔</span></h2>
       <div class="po-list-actions">
@@ -108,6 +124,11 @@ const filters = ref({ stage_id: '', category_id: '', status: '', q: '', date_fro
 const hasFilter = computed(() => Object.entries(filters.value).some(([, v]) => v))
 const curCategories = computed(() =>
   (stages.value.find(s => s.id === filters.value.stage_id)?.categories) || [])
+// V3.0.1：当前环节（从全景 stage_id 直达时）
+const curStage = computed(() =>
+  filters.value.stage_id ? stages.value.find(s => s.id === filters.value.stage_id) : null)
+const stagePaid = computed(() => list.value.reduce((a, e) => a + e.paid, 0))
+const stageRefund = computed(() => list.value.reduce((a, e) => a + e.refund, 0))
 
 async function loadStages() {
   stages.value = await payoutV2.stages()
@@ -139,7 +160,9 @@ function paidPct(e) {
 }
 function goDetail(e) { router.push(`/payout/expenses/${e.id}`) }
 
-function openCreate(item = null) { dlg.value.open(item) }
+function openCreate(item = null) {
+  dlg.value.open(item, item ? null : { stage_id: filters.value.stage_id || '' })
+}
 
 async function onDelete(e) {
   try {
@@ -156,12 +179,28 @@ function exportExcel() { location.href = payoutV2.exportUrl() }
 
 onMounted(async () => {
   await loadStages()
+  // V3.0.1：全景/详情直达某环节
+  if (route.query.stage_id) {
+    filters.value.stage_id = String(route.query.stage_id)
+  }
   await load()
   if (route.query.new === '1') openCreate()
 })
 </script>
 
 <style scoped>
+/* V3.0.1 环节详情头 */
+.po-stage-head-card { margin-top: 12px; padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.po-back { border: none; background: none; color: var(--po-text-sub); cursor: pointer; font-size: 12.5px; padding: 0; align-self: flex-start;
+  &:hover { color: var(--po-accent); } }
+.po-stage-head-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.po-stage-head-name { font-size: 18px; font-weight: 800; margin: 0; }
+.po-stage-head-nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 8px; margin-top: 2px;
+  div { display: flex; flex-direction: column;
+    i { font-style: normal; font-size: 11px; color: var(--po-text-sub); }
+    b { font-size: 16px; } } }
+@media (min-width: 600px) { .po-stage-head-nums { grid-template-columns: repeat(4, 1fr); } }
+.po-stage-head-tip { margin: 2px 0 0; font-size: 11.5px; color: var(--po-text-sub); }
 .po-list-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 .po-page-title { font-size: 18px; font-weight: 800; margin: 0; }
 .po-count { font-size: 12px; color: var(--po-text-sub); font-weight: 500; margin-left: 4px; }

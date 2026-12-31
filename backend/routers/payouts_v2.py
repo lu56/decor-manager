@@ -45,6 +45,8 @@ class StageUpdateReq(BaseModel):
     sort_order: int | None = None
     is_active: bool | None = None
     remark: str | None = Field(default=None, max_length=200)
+    # V3.0.1 装修进度状态（与费用状态分开管理）：未开始 / 进行中；"已发生支出"由付款数据自动推导，不接受手设
+    progress_status: str | None = Field(default=None, max_length=20)
 
 
 class CategoryReq(BaseModel):
@@ -148,6 +150,8 @@ async def update_stage_route(request: Request, stage_id: str, req: StageUpdateRe
     user, resp = _guard(request)
     if not user:
         return resp
+    if req.progress_status and req.progress_status not in ("未开始", "进行中"):
+        return error(3303, "进度状态仅支持：未开始 / 进行中（已发生支出由付款记录自动判定）", http_status=400)
     try:
         await update_stage(stage_id, req.model_dump(exclude_none=True))
         return success(msg="阶段已更新")

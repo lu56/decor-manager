@@ -83,7 +83,7 @@
   .po-field { display: block; margin-bottom: 14px; }
   .po-label { display: block; font-size: 12.5px; color: var(--po-text-sub); margin-bottom: 6px; }
   .po-input, .po-select, .po-textarea {
-    width: 100%; padding: 10px 12px;
+    width: 100%; min-width: 0; padding: 10px 12px;
     border: 1.5px solid var(--po-border); border-radius: var(--po-radius-sm);
     background: var(--po-bg); color: var(--po-text);
     font-size: 14px; outline: none;
@@ -93,7 +93,11 @@
   }
   .po-textarea { min-height: 64px; resize: vertical; }
 
-  .po-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .po-grid-2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px;
+    // 原生 date/select 控件有固有最小宽度，须清零防止越界压到右列（移动端弹窗实测）
+    > * { min-width: 0; }
+  }
 
   // ---- 布局 ----
   .po-page { max-width: 1080px; margin: 0 auto; padding: 16px 16px 90px; }

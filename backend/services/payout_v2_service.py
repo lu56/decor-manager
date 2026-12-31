@@ -31,7 +31,8 @@ async def list_stages(include_inactive: bool = False) -> list[dict]:
     pool = get_pool()
     where = "" if include_inactive else "WHERE s.is_active"
     rows = await pool.fetch(f"""
-        SELECT s.id, s.name, s.sort_order, s.is_active, s.remark, s.created_at, s.updated_at
+        SELECT s.id, s.name, s.sort_order, s.is_active, s.remark,
+               s.progress_status, s.created_at, s.updated_at
         FROM {_S}.decor_payout_stages s
         {where}
         ORDER BY s.sort_order, s.created_at
@@ -76,7 +77,7 @@ async def create_stage(name: str, sort_order: int | None, operator: str | None) 
 async def update_stage(stage_id: str, data: dict) -> None:
     pool = get_pool()
     sets, params, idx = [], [], 1
-    for col in ("name", "sort_order", "is_active", "remark"):
+    for col in ("name", "sort_order", "is_active", "remark", "progress_status"):
         if col in data and data[col] is not None:
             sets.append(f"{col} = ${idx}")
             params.append(data[col])
@@ -617,7 +618,7 @@ async def dashboard() -> dict:
 
     # 阶段统计（含占比）
     stage_rows = await pool.fetch(f"""
-        SELECT s.id, s.name, s.sort_order,
+        SELECT s.id, s.name, s.sort_order, s.progress_status,
                COALESCE(e.n_exp, 0) AS n_exp, COALESCE(e.n_contract, 0) AS n_contract,
                COALESCE(p.n_paid, 0) AS n_paid, COALESCE(r.n_refund, 0) AS n_refund
         FROM {_S}.decor_payout_stages s
@@ -632,7 +633,8 @@ async def dashboard() -> dict:
         WHERE s.is_active ORDER BY s.sort_order""")
     stages_stat = []
     for r in stage_rows:
-        item = {k: (str(r[k]) if k == "id" else float(r[k]) if k != "name" and k != "sort_order" else r[k])
+        item = {k: (str(r[k]) if k == "id" else float(r[k])
+                    if k not in ("name", "sort_order", "progress_status") else r[k])
                 for k in r.keys()}
         item["net"] = round(item["n_paid"] - item["n_refund"], 2)
         item["share"] = round(item["net"] / net * 100, 1) if net else 0.0
@@ -721,7 +723,7 @@ async def stats() -> dict:
                         "n_exp": r["n_exp"]} for r in cat_rows]
     # 月度趋势（付款+退款）
     trend = await pool.fetch(f"""
-        SELECT to_char(d, 'YYYY-MM') AS ym, SUM(pay) AS paid, SUM(ref) AS refund FROM (
+        SELECT to_char(d, 'YYYY-MM') AS ym, SUM(pay) AS paid, SUM(refund) AS refund FROM (
             (SELECT pay_date AS d, amount AS pay, 0::numeric AS refund FROM {_S}.decor_payout_payments)
             UNION ALL
             (SELECT refund_date AS d, 0::numeric AS pay, amount AS refund FROM {_S}.decor_payout_refunds)

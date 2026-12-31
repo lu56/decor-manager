@@ -79,15 +79,21 @@ const curCategories = computed(() =>
 
 watch(() => form.value.stage_id, () => { hint.value = '' })
 
-function open(item = null) {
+function open(item = null, preset = null) {
   isEdit.value = !!item
   editId.value = item?.id || ''
-  form.value = item ? {
-    name: item.name, vendor: item.vendor || '',
-    stage_id: item.stage_id || '', category_id: item.category_id || '',
-    contract_amount: item.contract_amount, expense_date: item.expense_date || todayStr(),
-    remark: item.remark || '',
-  } : blank()
+  if (item) {
+    form.value = {
+      name: item.name, vendor: item.vendor || '',
+      stage_id: item.stage_id || '', category_id: item.category_id || '',
+      contract_amount: item.contract_amount, expense_date: item.expense_date || todayStr(),
+      remark: item.remark || '',
+    }
+  } else {
+    form.value = { ...blank() }
+    // V3.0.1：从环节详情新增时自动填充所属阶段
+    if (preset?.stage_id) form.value.stage_id = preset.stage_id
+  }
   visible.value = true
 }
 
