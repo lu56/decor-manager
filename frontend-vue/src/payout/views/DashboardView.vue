@@ -1,6 +1,6 @@
 <template>
   <div class="po-page">
-    <!-- 紧凑统计条（V3.0.1：全景为核心，统计压缩为一行小卡） -->
+    <!-- 紧凑统计条 -->
     <section class="po-stats-strip">
       <div class="po-strip-item"><i>总预算</i><b class="po-num">{{ money(d.budget_total) }}</b></div>
       <div class="po-strip-item"><i>合同总额</i><b class="po-num">{{ money(d.contract_total) }}</b></div>
@@ -26,7 +26,7 @@
       </div>
     </div>
 
-    <!-- ═══ 装修费用全景（V3.0.1 主视觉） ═══ -->
+    <!-- ═══ 装修费用全景（清单式：A 清晰直观 + B 视觉风格） ═══ -->
     <section class="po-panorama">
       <div class="po-pano-head po-card">
         <h3 class="po-section-title" style="margin:0">装修费用全景</h3>
@@ -40,53 +40,46 @@
         </div>
       </div>
 
-      <div class="po-pano-grid">
-        <article v-for="s in activeStages" :key="s.id" class="po-card po-stagecard"
+      <div class="po-stage-list">
+        <article v-for="s in activeStages" :key="s.id" class="po-card po-stagerow"
                  :class="{ 'is-empty': s.n_exp === 0 }" @click="goStage(s)">
-          <div class="po-stage-top">
-            <strong class="po-stage-name">{{ s.name }}</strong>
-            <span class="po-pill" :class="progressClass(s)" @click.stop="toggleProgress(s)" title="点击切换装修进度">
-              {{ s.progress_status === '进行中' ? '进行中' : '未开始' }}
-            </span>
+          <span class="po-row-ic" :class="{ on: s.progress_status === '进行中' }">
+            <StageIcon :name="s.name" :size="21" />
+          </span>
+          <div class="po-row-main">
+            <div class="po-row-head">
+              <strong class="po-stage-name">{{ s.name }}</strong>
+              <span class="po-pill" :class="progressClass(s)" @click.stop="toggleProgress(s)" title="点击切换装修进度">
+                {{ s.progress_status === '进行中' ? '进行中' : '未开始' }}
+              </span>
+            </div>
+            <div class="po-row-sub">
+              <span v-if="s.n_paid > 0" class="po-pill po-pill-green">已发生支出</span>
+              <span v-if="s.n_exp === 0" class="po-pill po-pill-off">尚无费用记录</span>
+              <span class="po-row-meta">
+                付款 {{ money(s.n_paid) }}<template v-if="s.n_refund > 0"> · 退款 {{ money(s.n_refund) }}</template> · {{ s.n_exp }} 笔记录
+              </span>
+            </div>
           </div>
-          <div class="po-stage-fee">
-            <span v-if="s.n_paid > 0" class="po-pill po-pill-green">已发生支出</span>
-            <span v-if="s.n_exp === 0" class="po-pill po-pill-off">尚无费用记录</span>
-          </div>
-          <div class="po-stage-nums">
+          <div class="po-row-amt">
             <b class="po-num" :class="s.net > 0 ? 'po-num-accent' : ''">{{ money(s.net) }}</b>
-            <span class="po-stage-sub">
-              付款 {{ money(s.n_paid) }}<template v-if="s.n_refund > 0"> · 退款 {{ money(s.n_refund) }}</template>
-            </span>
-            <span class="po-stage-rec">{{ s.n_exp }} 笔记录<template v-if="s.share"> · 占比 {{ s.share }}%</template></span>
+            <i v-if="s.share">占比 {{ s.share }}%</i>
           </div>
+          <div class="po-row-bar"><div class="po-row-fill" :style="{ width: (s.share || 0) + '%' }" /></div>
         </article>
       </div>
-      <p class="po-pano-tip">点击环节卡片查看该环节全部费用明细；卡片右上角徽标可切换装修进度（与费用状态分开管理）</p>
+      <p class="po-pano-tip">点击环节行查看该环节全部费用明细；右侧徽标可切换装修进度（与费用状态分开管理）</p>
     </section>
 
-    <!-- 最近动态 + 凭证 -->
-    <div class="po-two-col">
-      <div class="po-card">
-        <h3 class="po-section-title" style="margin-top:4px">最近费用变动</h3>
-        <ul class="po-changes">
-          <li v-for="(c, i) in d.recent_changes" :key="i">
-            <span class="po-pill" :class="c.kind === 'refund' ? 'po-pill-green' : (c.kind === 'payment' ? 'po-pill-accent' : 'po-pill-off')">
-              {{ c.kind === 'payment' ? '付款' : c.kind === 'refund' ? '退款' : '新增' }}
-            </span>
-            <span class="po-chg-name">{{ c.expense_name }}</span>
-            <b class="po-num" :class="c.amount >= 0 ? 'po-num-accent' : 'po-num-green'">
-              {{ c.amount >= 0 ? '+' : '' }}{{ money(Math.abs(c.amount)) }}
-            </b>
-            <span class="po-chg-date">{{ c.date }}</span>
-          </li>
-          <li v-if="!d.recent_changes.length" class="po-empty" style="padding:10px">暂无动态</li>
-        </ul>
-        <h3 class="po-section-title">快捷操作</h3>
+    <!-- 底部：快捷操作 + 票据凭证（最近费用变动已移至「统计」页） -->
+    <div class="po-two-col po-bottom">
+      <div class="po-card po-quickcard">
+        <h3 class="po-section-title" style="margin-top:4px">快捷操作</h3>
         <div class="po-quick">
           <button class="po-btn" @click="router.push('/payout/expenses?new=1')">记一笔费用</button>
           <button class="po-btn po-btn-ghost" @click="exportExcel">导出 Excel</button>
         </div>
+        <p class="po-quick-note">近期动态与流水已收纳至「统计」页</p>
       </div>
       <div class="po-card">
         <h3 class="po-section-title" style="margin-top:4px">最近票据凭证</h3>
@@ -107,6 +100,7 @@ import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { payoutV2, imgUrl } from '@/payout/api'
 import { money } from '@/payout/format'
+import StageIcon from '@/payout/components/StageIcon.vue'
 
 const router = useRouter()
 
@@ -179,32 +173,40 @@ onMounted(load)
 .po-pano-stat { display: flex; flex-direction: column; gap: 1px; align-items: center; text-align: center;
   b { font-size: 15px; } i { font-style: normal; font-size: 11px; color: var(--po-text-sub); } }
 
-.po-pano-grid { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 10px; }
-@media (min-width: 600px) { .po-pano-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .po-pano-grid { grid-template-columns: repeat(3, 1fr); } }
-.po-stagecard {
-  padding: 14px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+/* 清单式环节列表（A 为主 + B 视觉） */
+.po-stage-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.po-stagerow {
+  position: relative; cursor: pointer; padding: 12px 16px 16px;
+  display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: 'ic main amt' 'bar bar bar';
+  column-gap: 12px; align-items: center; overflow: hidden;
   transition: box-shadow .2s, transform .15s;
   &:hover { box-shadow: 0 5px 18px rgba(122, 103, 81, .16); transform: translateY(-1px); }
   &.is-empty { background: rgba(255, 253, 248, .6); }
 }
-.po-stage-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.po-row-ic {
+  grid-area: ic; width: 38px; height: 38px; border-radius: 12px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(216, 197, 172, .32); color: var(--po-main);
+  transition: background .25s, color .25s;
+  &.on { background: rgba(185, 120, 92, .16); color: var(--po-accent); }
+}
+.po-row-main { grid-area: main; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.po-row-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.po-row-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.po-row-meta { font-size: 11.5px; color: var(--po-text-sub); }
 .po-stage-name { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.po-stage-fee { display: flex; gap: 6px; flex-wrap: wrap; min-height: 20px; }
-.po-stage-nums { display: flex; flex-direction: column; gap: 2px;
-  b { font-size: 18px; line-height: 24px; } }
-.po-stage-sub { font-size: 11.5px; color: var(--po-text-sub); }
-.po-stage-rec { font-size: 11px; color: var(--po-text-sub); opacity: .85; }
+.po-row-amt { grid-area: amt; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex: none;
+  b { font-size: 17.5px; line-height: 22px; }
+  i { font-style: normal; font-size: 10.5px; color: var(--po-text-sub); } }
+.po-row-bar { grid-area: bar; margin-top: 10px; height: 4px; border-radius: 999px; background: rgba(216, 197, 172, .25); overflow: hidden;
+  .po-row-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--po-sub), var(--po-main)); transition: width .5s ease; } }
 .po-pano-tip { margin: 12px 0 0; font-size: 11.5px; color: var(--po-text-sub); text-align: center; }
 
-.po-two-col { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 769px) { .po-two-col { grid-template-columns: 1.2fr 1fr; } }
-.po-changes { list-style: none; padding: 0; margin: 0 0 4px; display: flex; flex-direction: column; gap: 11px; }
-.po-changes li { display: flex; align-items: center; gap: 8px; font-size: 13px; flex-wrap: wrap; }
-.po-chg-name { max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.po-chg-date { margin-left: auto; color: var(--po-text-sub); font-size: 11.5px; }
-.po-quick { display: flex; flex-wrap: wrap; gap: 10px; }
+.po-bottom { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 769px) { .po-bottom { grid-template-columns: 1fr 1.2fr; } }
+.po-quickcard .po-quick { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.po-quick-note { margin: 0; font-size: 11.5px; color: var(--po-text-sub); }
 .po-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
   img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; cursor: zoom-in;
-       border: 1px solid var(--po-border); } }
+        border: 1px solid var(--po-border); } }
 </style>

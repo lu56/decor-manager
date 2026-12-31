@@ -51,6 +51,23 @@
       </table>
       <p v-else class="po-empty">太好了，没有待付款项目</p>
     </div>
+
+    <div class="po-card">
+      <h3 class="po-section-title" style="margin-top:4px">最近费用变动</h3>
+      <ul class="po-changes">
+        <li v-for="(c, i) in recentChanges" :key="i">
+          <span class="po-pill" :class="c.kind === 'refund' ? 'po-pill-green' : (c.kind === 'payment' ? 'po-pill-accent' : 'po-pill-off')">
+            {{ c.kind === 'payment' ? '付款' : c.kind === 'refund' ? '退款' : '新增' }}
+          </span>
+          <span class="po-chg-name">{{ c.expense_name }}</span>
+          <b class="po-num" :class="c.amount >= 0 ? 'po-num-accent' : 'po-num-green'">
+            {{ c.amount >= 0 ? '+' : '' }}{{ money(Math.abs(c.amount)) }}
+          </b>
+          <span class="po-chg-date">{{ c.date }}</span>
+        </li>
+        <li v-if="!recentChanges.length" class="po-empty" style="padding:10px 0">暂无动态</li>
+      </ul>
+    </div>
   </div>
 </template>
 
@@ -67,6 +84,7 @@ let charts = []
 
 const topCats = computed(() => (s.value.categories || []).filter(c => c.paid > 0).slice(0, 12))
 const pendingList = computed(() => s.value.pending_list || [])
+const recentChanges = ref([])
 function catPct(c) {
   const max = Math.max(...topCats.value.map(x => x.paid), 1)
   return (c.paid / max * 100).toFixed(1) + '%'
@@ -83,6 +101,7 @@ function mk(el, option) {
 
 async function load() {
   s.value = await payoutV2.stats()
+  payoutV2.dashboard().then(d => { recentChanges.value = d.recent_changes || [] }).catch(() => {})
   await nextTick()
   const d = s.value
   if (barEl.value) mk(barEl.value, {
@@ -149,4 +168,8 @@ onBeforeUnmount(() => { window.removeEventListener('resize', onResize); charts.f
   th { text-align: left; color: var(--po-text-sub); font-weight: 600; padding: 6px 8px; border-bottom: 1.5px solid var(--po-border); }
   td { padding: 9px 8px; border-bottom: 1px dashed var(--po-border); } }
 .po-td-name { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.po-changes { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 11px; }
+.po-changes li { display: flex; align-items: center; gap: 8px; font-size: 13px; flex-wrap: wrap; }
+.po-chg-name { max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.po-chg-date { margin-left: auto; color: var(--po-text-sub); font-size: 11.5px; }
 </style>

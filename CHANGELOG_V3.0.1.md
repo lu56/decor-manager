@@ -40,11 +40,20 @@
 2. **统计页 500 报错**：月度趋势 SQL 手误 `SUM(ref)` 应为 `SUM(refund)`，导致 asyncpg `UndefinedColumnError`。修复后统计页恢复正常。
 3. （已先行推送 `b46b733`）`migrate_v300_payout_v2.py` dry 模式在表未建时即查询导致报错，正式迁移不受影响。
 
+## 三、界面精修（同期迭代，随本版一并发布）
+
+1. **iOS 主屏图标**：`apple-touch-icon.png` 换为奶油中古风小房子（暖米白底 + 陶土色线稿，与顶栏品牌图标同款）。
+2. **首页全景改清单式**：14 个环节从上到下逐行排列（A 方案的清晰直观）+ B 方案视觉风格——每行左侧环节专属小图标（15 个手绘线稿：设计图纸/锤子/闪电/水滴/梯子/滚筒刷/门/花洒/汤锅/灯泡/WiFi/沙发/树/纸箱/账本，`StageIcon.vue`），右侧净支出金额与占比，底部净支出占比细条；「进行中」环节图标高亮为陶土色。0 费用环节显示 0.00 +「尚无费用记录」，不隐藏。
+3. **「最近费用变动」移出首页**：收纳至「统计」页末尾（数据与明细一致）；首页底部保留快捷操作与票据凭证。
+4. **登录页精简**：副标题去掉「奶油中古风」字样；不再展示忘记密码的 NAS 重置命令。
+
 ## 修改文件
 
 - 后端新增：`migrate_v301_payout_panorama.py`
 - 后端修改：`services/payout_v2_service.py`（BUG②修复 + progress_status 三处）、`routers/payouts_v2.py`（StageUpdateReq 加字段与校验）、`config.py`（v3.0.1）
-- 前端修改：`views/DashboardView.vue`（全景重写）、`views/ExpenseListView.vue`（环节直达）、`components/ExpenseDialog.vue`（preset 预填）、`styles/payout-theme.scss`（BUG① min-width 修复）、`package.json`（3.0.1）
+- 前端新增：`components/StageIcon.vue`（环节图标）
+- 前端修改：`views/DashboardView.vue`（全景清单式重写）、`views/ExpenseListView.vue`（环节直达）、`views/StatsView.vue`（收纳最近费用变动）、`views/PayoutLogin.vue`（登录页精简）、`components/ExpenseDialog.vue`（preset 预填）、`styles/payout-theme.scss`（BUG① min-width 修复）、`package.json`（3.0.1）
+- 静态资源：`public/apple-touch-icon.png`（iOS 主屏图标）
 - `deploy/docker-compose.yml`：APP_VERSION v3.0.1
 
 ## NAS 更新（含数据库迁移，约 3 分钟）
@@ -66,11 +75,13 @@ docker exec decor-assistant python migrate_v301_payout_panorama.py       # 正�
 
 ## 验证清单
 
-- 首页出现「装修费用全景」：14 个环节卡 + 历史账环节全部可见，无费用环节显示 0.00 + 「尚无费用记录」
-- 点环节卡右上角徽标：「未开始 ↔ 进行中」切换成功，且不触发页面跳转
-- 点「水电工程」类有费用的环节卡：进入费用列表，仅显示该环节费用，顶部统计头数字与明细一致
+- 首页出现「装修费用全景」：14 个环节从上到下清单式排列 + 历史账环节全部可见，无费用环节显示 0.00 + 「尚无费用记录」，每行左侧图标正常
+- 点环节行右侧徽标：「未开始 ↔ 进行中」切换成功，且不触发页面跳转
+- 点「水电工程」类有费用的环节行：进入费用列表，仅显示该环节费用，顶部统计头数字与明细一致
 - 环节详情点「新增本环节费用」：弹窗「装修阶段」已预填当前环节
-- 手机端打开首页：环节卡单列、无横向溢出；付款弹窗两列不再重叠
+- 「统计」页末尾出现「最近费用变动」；首页不再有该模块
+- 登录页副标题无「奶油中古风」字样，无忘记密码命令
+- iPhone 上用 Safari「添加到主屏幕」：图标为奶油底小房子；打开后首页环节清单、付款弹窗两列均不重叠
 - 统计页正常打开（不再 500），月度趋势图有数据
 - 回退：`python migrate_v301_payout_panorama.py revert`
 

@@ -4,7 +4,7 @@
       <div class="po-login-brand">
         <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
         <h1>家庭装修费用台账</h1>
-        <p>{{ isInit ? '首次使用 · 创建台账账号' : '奶油中古风 · 装修季费用管家' }}</p>
+        <p>{{ isInit ? '首次使用 · 创建台账账号' : '装修季费用管家' }}</p>
       </div>
       <form @submit.prevent="submit">
         <label v-if="isInit" class="po-field">
@@ -23,7 +23,6 @@
         <button class="po-btn po-login-btn" type="submit" :disabled="loading">
           {{ loading ? '请稍候…' : (isInit ? '创建并进入' : '进入台账') }}
         </button>
-        <p v-if="!isInit" class="po-login-tip">忘记密码？在 NAS 上执行<br><code>docker exec decor-assistant python reset_password.py list</code></p>
       </form>
     </div>
   </div>
@@ -95,6 +94,4 @@ async function submit() {
   p { margin: 0; font-size: 12px; color: var(--po-text-sub); } }
 .po-login-hint { color: var(--po-red); font-size: 12.5px; margin: 0 0 10px; }
 .po-login-btn { width: 100%; justify-content: center; padding: 12px; font-size: 15px; margin-top: 4px; }
-.po-login-tip { margin: 16px 0 0; font-size: 11.5px; color: var(--po-text-sub); text-align: center; line-height: 17px;
-  code { background: rgba(216,197,172,.25); padding: 1px 5px; border-radius: 6px; font-size: 10.5px; user-select: all; } }
 </style>
