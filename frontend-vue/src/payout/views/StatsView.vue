@@ -52,21 +52,32 @@
       <p v-else class="po-empty">太好了，没有待付款项目</p>
     </div>
 
-    <div class="po-card">
-      <h3 class="po-section-title" style="margin-top:4px">最近费用变动</h3>
-      <ul class="po-changes">
-        <li v-for="(c, i) in recentChanges" :key="i">
-          <span class="po-pill" :class="c.kind === 'refund' ? 'po-pill-green' : (c.kind === 'payment' ? 'po-pill-accent' : 'po-pill-off')">
-            {{ c.kind === 'payment' ? '付款' : c.kind === 'refund' ? '退款' : '新增' }}
-          </span>
-          <span class="po-chg-name">{{ c.expense_name }}</span>
-          <b class="po-num" :class="c.amount >= 0 ? 'po-num-accent' : 'po-num-green'">
-            {{ c.amount >= 0 ? '+' : '' }}{{ money(Math.abs(c.amount)) }}
-          </b>
-          <span class="po-chg-date">{{ c.date }}</span>
-        </li>
-        <li v-if="!recentChanges.length" class="po-empty" style="padding:10px 0">暂无动态</li>
-      </ul>
+    <div class="po-recent">
+      <div class="po-card">
+        <h3 class="po-section-title" style="margin-top:4px">最近费用变动</h3>
+        <ul class="po-changes">
+          <li v-for="(c, i) in recentChanges" :key="i">
+            <span class="po-pill" :class="c.kind === 'refund' ? 'po-pill-green' : (c.kind === 'payment' ? 'po-pill-accent' : 'po-pill-off')">
+              {{ c.kind === 'payment' ? '付款' : c.kind === 'refund' ? '退款' : '新增' }}
+            </span>
+            <span class="po-chg-name">{{ c.expense_name }}</span>
+            <b class="po-num" :class="c.amount >= 0 ? 'po-num-accent' : 'po-num-green'">
+              {{ c.amount >= 0 ? '+' : '' }}{{ money(Math.abs(c.amount)) }}
+            </b>
+            <span class="po-chg-date">{{ c.date }}</span>
+          </li>
+          <li v-if="!recentChanges.length" class="po-empty" style="padding:10px 0">暂无动态</li>
+        </ul>
+      </div>
+      <div class="po-card">
+        <h3 class="po-section-title" style="margin-top:4px">最近票据凭证</h3>
+        <div class="po-gallery">
+          <template v-for="g in recentImages" :key="g.id">
+            <img :src="imgUrl(g.id)" :alt="g.file_name" @error="onImgErr($event)" @click="previewImg(g)">
+          </template>
+          <p v-if="!recentImages.length" class="po-empty" style="padding:10px 0">还没有上传凭证</p>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -74,7 +85,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import * as echarts from 'echarts'
-import { payoutV2 } from '@/payout/api'
+import { payoutV2, imgUrl } from '@/payout/api'
 import { money } from '@/payout/format'
 
 const s = ref({ stages: [], categories: [], trend: [], pending_list: [],
@@ -85,6 +96,10 @@ let charts = []
 const topCats = computed(() => (s.value.categories || []).filter(c => c.paid > 0).slice(0, 12))
 const pendingList = computed(() => s.value.pending_list || [])
 const recentChanges = ref([])
+const recentImages = ref([])
+
+function previewImg(g) { window.open(imgUrl(g.id), '_blank') }
+function onImgErr(e) { e.target.style.display = 'none' }
 function catPct(c) {
   const max = Math.max(...topCats.value.map(x => x.paid), 1)
   return (c.paid / max * 100).toFixed(1) + '%'
@@ -101,7 +116,7 @@ function mk(el, option) {
 
 async function load() {
   s.value = await payoutV2.stats()
-  payoutV2.dashboard().then(d => { recentChanges.value = d.recent_changes || [] }).catch(() => {})
+  payoutV2.dashboard().then(d => { recentChanges.value = d.recent_changes || []; recentImages.value = d.recent_images || [] }).catch(() => {})
   await nextTick()
   const d = s.value
   if (barEl.value) mk(barEl.value, {
@@ -172,4 +187,9 @@ onBeforeUnmount(() => { window.removeEventListener('resize', onResize); charts.f
 .po-changes li { display: flex; align-items: center; gap: 8px; font-size: 13px; flex-wrap: wrap; }
 .po-chg-name { max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .po-chg-date { margin-left: auto; color: var(--po-text-sub); font-size: 11.5px; }
+.po-recent { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+@media (min-width: 769px) { .po-recent { grid-template-columns: 1.15fr 1fr; } }
+.po-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; cursor: zoom-in;
+        border: 1px solid var(--po-border); } }
 </style>
